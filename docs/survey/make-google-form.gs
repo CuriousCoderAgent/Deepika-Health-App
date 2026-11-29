@@ -14,74 +14,67 @@
  *   4. The link to send, the link to edit and the link to the answers are in
  *      the Execution log at the bottom.
  *
- * The questions live in SURVEY below and nowhere else. docs/SURVEY.md says why
- * each one is worded the way it is. Running this again makes a second form; it
- * never changes one that already exists.
+ * The questions live in SURVEY below and nowhere else. They are Deepika's final
+ * questionnaire of 29 November 2026, word for word: docs/SURVEY.md says what
+ * each one is for. Running this again makes a second form; it never changes
+ * one that already exists.
  *
- * An earlier version was run against Google once, on 28 November 2026, and made
- * the form without an error. That version put the name and the number on a
- * second page, which cost anyone answering "No, thanks" an extra click on an
+ * An earlier version, with an earlier set of questions, was run against Google
+ * once, on 28 November 2026, and made its form without an error. That version
+ * put the name and the number on a second page, which cost an extra click on an
  * almost empty page; this one keeps everything on one page. This version has
- * not been run against Google. `node docs/survey/check.mjs` runs it against a
- * stand-in that knows the method names used here, which catches a typo and
- * nothing more.
+ * not been run against Google. It uses the calls that one did, less the second
+ * page, plus one it did not: the line of text above the name, which is a
+ * "title and description" block (addSectionHeaderItem). `node
+ * docs/survey/check.mjs` runs it against a stand-in that knows the method
+ * names used here, which catches a typo and nothing more.
  */
 
 var SURVEY = {
   "title": "Your health, and what gets in the way",
-  "intro": "Hi, I'm Deepika. I'm designing a health programme for busy women juggling work, home and family, and I'd love your input on your health goals, struggles and what gets in the way. It takes about 3 minutes and is mostly taps. No name needed: your answers are anonymous unless you choose to leave your number at the end. Thank you!",
+  "intro": "Hi, I'm Deepika. I'm designing a health programme for busy women juggling work and family, and I'd love your input on your health goals, struggles and what gets in the way. It takes about 2 minutes, and your answers will directly shape what I build. No name needed: your answers are anonymous unless you choose to leave your details at the end. Thank you!",
   "thanks": "Thank you. This really helps. Deepika",
   "questions": [
     {
       "id": "age",
       "kind": "one",
       "title": "What is your age? (pick one)",
-      "options": ["Under 30", "30-34", "35-39", "40-44", "45-49", "50 or above"],
+      "options": [
+        "30-35",
+        "35-40",
+        "40-45",
+        "45-50",
+        "50+"
+      ],
       "required": true
     },
     {
-      "id": "work",
-      "kind": "one",
-      "title": "What does your work look like right now? (pick one)",
+      "id": "describe",
+      "kind": "many",
+      "title": "Which of these describe you? (pick all that apply)",
       "options": [
         "Working full-time",
-        "Working part-time or freelance",
-        "Running my own business",
-        "Homemaker",
-        "On a career break"
-      ],
-      "other": true,
-      "required": true
-    },
-    {
-      "id": "youngest",
-      "kind": "one",
-      "title": "How old is your youngest child? (pick one)",
-      "options": [
-        "Under 1 year",
-        "1 to 5 years",
-        "6 to 12 years",
-        "13 to 18 years",
-        "Over 18",
-        "I don't have children"
+        "Working part-time",
+        "On a break",
+        "Child under 5",
+        "Child above 5",
+        "No children"
       ],
       "required": true
     },
     {
-      "id": "struggle",
-      "kind": "one",
-      "title": "What is your biggest health struggle right now? (pick one)",
+      "id": "struggles",
+      "kind": "many",
+      "max": 3,
+      "title": "What are your biggest health struggles right now? (pick up to 3)",
       "options": [
-        "Losing weight",
-        "Gaining weight",
-        "Low energy - tired most of the day",
+        "Want to lose weight",
+        "Always tired or low on energy",
+        "Feel unfit in daily life",
+        "Not eating well",
         "Poor sleep",
-        "Poor overall fitness impacting daily activities",
-        "Building strength",
-        "Eating well",
-        "Hormonal changes (periods / PCOS / thyroid / perimenopause)",
-        "Aches and pains",
-        "Stress"
+        "Hormonal changes (periods, mood, perimenopause)",
+        "Managing a health condition (thyroid, PCOS/PCOD, diabetes)"
       ],
       "other": true,
       "required": true
@@ -93,13 +86,11 @@ var SURVEY = {
       "title": "What gets in the way of working on your health? (pick up to 3)",
       "options": [
         "No time",
-        "Too much conflicting advice adding to confusion",
-        "Don't have anyone to guide me",
-        "Hard to stay consistent",
-        "Family or work comes first",
-        "Too tired by the end of the day",
-        "A health issue or pain holds me back",
-        "It costs too much"
+        "Don't know where to start",
+        "I start but cannot stay consistent",
+        "Not a priority - Family or work comes first",
+        "Too tired or low on energy",
+        "A pain or health issue holds me back"
       ],
       "other": true,
       "required": true
@@ -111,56 +102,50 @@ var SURVEY = {
       "options": [
         "Gym",
         "Personal trainer",
-        "Yoga or group classes",
+        "Yoga",
         "Dietitian or nutritionist",
         "App or online programme",
-        "Self-guided (YouTube / Instagram / walking)",
-        "Nothing has worked for long",
-        "I haven't tried anything yet"
+        "Self-guided (YouTube, Instagram)",
+        "Nothing has worked so far",
+        "Have not tried anything"
       ],
       "other": true,
       "required": true
     },
     {
       "id": "why",
-      "kind": "line",
-      "title": "Why did it work - or why not? (optional)",
-      "help": "One line is enough.",
+      "kind": "long",
+      "title": "Why did it work? Or did not work? (optional)",
       "required": false
     },
     {
-      "id": "missing",
-      "kind": "many",
-      "max": 3,
-      "title": "Looking back, what was missing from the help you've had so far? (pick up to 3)",
+      "id": "next",
+      "kind": "one",
+      "title": "Over the next few months, how would you most like to work on your health? (pick one)",
       "options": [
-        "It wasn't personalised to me",
-        "No one followed up to keep me on track",
-        "Food, exercise and sleep were handled separately",
-        "It was too strict to keep up",
-        "It didn't fit into my day",
-        "The results didn't last once I stopped",
-        "It cost too much",
-        "I haven't had any help so far"
+        "On my own (YouTube, Instagram)",
+        "Yoga class",
+        "With a personal trainer",
+        "With a nutritionist",
+        "With a health coach who guides me across food, exercise and lifestyle",
+        "With a simple app focusing on food, exercise and lifestyle",
+        "I'm not planning to focus on my health right now"
       ],
-      "other": true,
       "required": true
     },
     {
-      "id": "coach",
+      "id": "difference",
       "kind": "many",
       "max": 3,
-      "title": "Top 3 things a health coach must give you for you to succeed (pick up to 3)",
+      "title": "What would make the biggest difference for you this time? (pick up to 3)",
       "options": [
-        "Regular check-ins and accountability",
+        "Regular check-ins to keep me on track",
         "Seeing results I can measure",
-        "A plan built around my schedule",
-        "One person looking at food, exercise and sleep together",
-        "Someone who understands women's health at my stage",
-        "No judgement when I slip",
+        "A plan built around my life",
         "Small changes I can keep up",
-        "Knowing why - not just being told what to do",
-        "Being told exactly what to eat"
+        "Holistic approach across food, exercise and lifestyle",
+        "Help me navigate perimenopause and menopause",
+        "Genuine care without judgement"
       ],
       "other": true,
       "required": true
@@ -172,14 +157,11 @@ var SURVEY = {
       "title": "Six months from now, what would make you say \"this was worth it\"? (pick up to 3)",
       "options": [
         "Weight or inches down",
-        "Clothes fitting better",
-        "Feeling stronger (lifting more, climbing stairs easily)",
-        "More energy through the day",
-        "Sleeping better",
+        "Feeling stronger and fitter in daily life",
+        "Better blood reports",
         "Healthy habits that have stuck",
-        "Better health reports (sugar / thyroid / cholesterol)",
-        "Less pain",
-        "Feeling calmer and less stressed"
+        "Feeling good about myself and my body again",
+        "Confident I'm set up to age well"
       ],
       "other": true,
       "required": true
@@ -189,52 +171,34 @@ var SURVEY = {
       "kind": "one",
       "title": "How would you prefer to exercise? (pick one)",
       "options": [
-        "Group class, online live",
-        "Group class, in person",
+        "Group class, online",
         "1:1 with a trainer, online",
-        "1:1 with a trainer, in person",
         "On my own with a recording"
       ],
       "other": true,
       "required": true
     },
     {
-      "id": "time",
-      "kind": "one",
-      "title": "On a normal weekday, how much time can you give to your health? (pick one)",
-      "options": [
-        "Less than 15 minutes",
-        "15 to 30 minutes",
-        "30 to 45 minutes",
-        "45 to 60 minutes",
-        "More than an hour"
-      ],
-      "required": true
-    },
-    {
-      "id": "else",
+      "id": "more",
       "kind": "long",
       "title": "Anything else you'd like me to know? (optional)",
       "required": false
     },
     {
-      "id": "hear",
-      "kind": "one",
-      "title": "Would you like to hear more about the programme when I launch it next year?",
-      "options": ["Yes, please share details", "Maybe, keep me posted", "No, thanks"],
-      "required": true
+      "id": "details",
+      "kind": "note",
+      "title": "I'm building a health programme for women. If you would like to know more, please share your details below."
     },
     {
       "id": "name",
       "kind": "line",
-      "title": "Your name (only if you said Yes or Maybe)",
+      "title": "Name",
       "required": false
     },
     {
-      "id": "phone",
+      "id": "contact",
       "kind": "line",
-      "title": "Your WhatsApp number (only if you said Yes or Maybe)",
-      "help": "I'll use it only to tell you about the programme, and I won't share it with anyone.",
+      "title": "Phone no / email id",
       "required": false
     }
   ]
@@ -253,9 +217,10 @@ function makeSurvey() {
     form.setRequireLogin(false);
   } catch (e) {}
 
-  // One page, on purpose. Sending "No, thanks" straight to the end of the form
-  // was tried: Google keeps the button as Next and then shows a page with only
-  // a Submit button on it, and whoever closes the tab there has sent nothing.
+  // One page, on purpose. A second page for the name and the number was tried:
+  // Google keeps the button as Next and, for anyone who skips that page, shows
+  // one with only a Submit button on it. Whoever closes the tab there has sent
+  // nothing.
   SURVEY.questions.forEach(function (q) {
     addQuestion(form, q);
   });
@@ -293,8 +258,14 @@ function addQuestion(form, q) {
     }
   } else if (q.kind === "line") {
     item = form.addTextItem();
-  } else {
+  } else if (q.kind === "long") {
     item = form.addParagraphTextItem();
+  } else {
+    // A line of text between questions. It asks nothing, so it cannot be required.
+    item = form.addSectionHeaderItem();
+    item.setTitle(q.title);
+    if (q.help) item.setHelpText(q.help);
+    return item;
   }
   item.setTitle(q.title);
   if (q.help) item.setHelpText(q.help);

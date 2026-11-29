@@ -28,7 +28,7 @@ check("SURVEY is one object written as JSON", Boolean(literal));
 const survey = JSON.parse(literal[1]);
 const everything = survey.questions;
 // The two that are a person's own, and so are asked last and never required.
-const PERSONAL = ["name", "phone"];
+const PERSONAL = ["name", "contact"];
 
 const ids = everything.map((q) => q.id);
 check("every question has its own id", new Set(ids).size === ids.length, ids.join(" "));
@@ -38,6 +38,10 @@ check("no two questions share a title", new Set(titles).size === titles.length);
 
 for (const q of everything) {
   const choice = q.kind === "one" || q.kind === "many";
+  if (q.kind === "note") {
+    check(`${q.id}: a line of text asks nothing`, q.options === undefined && q.required === undefined);
+    continue;
+  }
   if (!choice) {
     check(`${q.id}: a typed answer has no options`, q.options === undefined && (q.kind === "line" || q.kind === "long"));
     continue;
@@ -50,9 +54,12 @@ for (const q of everything) {
     options.every((o) => o === o.trim() && o.toLowerCase() !== "other"),
   );
   if (q.kind === "many") {
-    check(`${q.id}: says how many to pick, and the title says the same`, q.max > 0 && q.title.includes(`pick up to ${q.max}`));
+    check(
+      `${q.id}: the title says how many to pick, and the form holds it to that`,
+      q.max > 0 ? q.title.includes(`(pick up to ${q.max})`) : q.max === undefined && q.title.includes("(pick all that apply)"),
+    );
   }
-  if (q.kind === "one" && q.id !== "hear") {
+  if (q.kind === "one") {
     check(`${q.id}: the title says pick one`, q.title.includes("(pick one)"));
   }
   // An answer that looks like a date gets turned into one by a spreadsheet.
@@ -63,24 +70,27 @@ for (const q of everything) {
   );
 }
 
-const tail = survey.questions.slice(-3).map((q) => q.id);
-check("the name and the number come last, straight after the question that offers to keep in touch", tail.join() === ["hear", ...PERSONAL].join(), tail.join());
-const personal = survey.questions.filter((q) => PERSONAL.includes(q.id));
-check("the name and the number are both optional, and say who they are for", personal.length === 2 && personal.every((q) => q.required === false && /only if you said Yes or Maybe/.test(q.title)));
-check("the number says what it will be used for", /only to tell you about the programme/.test(personal[1].help ?? ""));
+const tail = survey.questions.slice(-3);
+check(
+  "the name and the contact come last, under a line that says what they are for",
+  tail.map((q) => q.id).join() === ["details", ...PERSONAL].join() && tail[0].kind === "note" && /would like to know more/.test(tail[0].title),
+  tail.map((q) => q.id).join(),
+);
+check("the name and the contact are both optional", tail.slice(1).every((q) => q.required === false));
 
 // ── The script, run against a stand-in for Google ───────────────────────────
 
 const METHODS = {
   form: [
     "setDescription", "setConfirmationMessage", "setCollectEmail", "setShowLinkToRespondAgain", "setRequireLogin",
-    "addMultipleChoiceItem", "addCheckboxItem", "addTextItem", "addParagraphTextItem",
+    "addMultipleChoiceItem", "addCheckboxItem", "addTextItem", "addParagraphTextItem", "addSectionHeaderItem",
     "setDestination", "setPublished", "getPublishedUrl", "shortenFormUrl", "getEditUrl",
   ],
   one: ["setChoiceValues", "showOtherOption", "setTitle", "setHelpText", "setRequired"],
   many: ["setChoiceValues", "showOtherOption", "setValidation", "setTitle", "setHelpText", "setRequired"],
   line: ["setTitle", "setHelpText", "setRequired"],
   long: ["setTitle", "setHelpText", "setRequired"],
+  note: ["setTitle", "setHelpText"],
 };
 
 const built = { items: [], log: [] };
@@ -115,6 +125,7 @@ const form = standIn("form", {
   addCheckboxItem: () => item("many"),
   addTextItem: () => item("line"),
   addParagraphTextItem: () => item("long"),
+  addSectionHeaderItem: () => item("note"),
   setDescription: (text) => void (built.description = text),
   setConfirmationMessage: (text) => void (built.thanks = text),
   setDestination: (type, id) => void (built.destination = { type, id }),
@@ -170,7 +181,7 @@ check(
   }),
 );
 check(
-  "each pick-up-to question refuses one more than its limit",
+  "each pick-up-to question refuses one more than its limit, and pick-all has none",
   built.items.every((i, n) => survey.questions[n].kind !== "many" || i.validation?.atMost === survey.questions[n].max),
 );
 check("the answers go to a spreadsheet", built.destination?.type === "SPREADSHEET" && built.destination?.id === "sheet-stand-in");
@@ -180,14 +191,16 @@ check("the log gives three links", built.log.length === 3 && built.log.every((li
 
 if (process.argv.includes("--text")) {
   const lines = [survey.title, "", survey.intro, ""];
-  survey.questions.forEach((q, n) => {
-    lines.push(PERSONAL.includes(q.id) ? `    ${q.title}` : `${n + 1}. ${q.title}`);
+  let number = 0;
+  for (const q of survey.questions) {
+    if (q.kind === "note") lines.push(q.title);
+    else if (PERSONAL.includes(q.id)) lines.push(`    ${q.title}`);
+    else lines.push(`${(number += 1)}. ${q.title}`);
     if (q.options) for (const option of q.options) lines.push(`   - ${option}`);
     if (q.other) lines.push("   - Other");
-    if (PERSONAL.includes(q.id) && q.help) lines.push(`    (${q.help})`);
-    if (!PERSONAL.includes(q.id) || q.id === "phone") lines.push("");
-  });
-  lines.push(`After sending: ${survey.thanks}`);
+    if (!PERSONAL.includes(q.id) && q.kind !== "note") lines.push("");
+  }
+  lines.push("", `After sending: ${survey.thanks}`);
   console.log(`\n${lines.join("\n")}`);
 }
 
