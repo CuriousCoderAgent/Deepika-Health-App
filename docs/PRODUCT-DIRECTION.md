@@ -200,7 +200,8 @@ research, not taste:
 - **Badges and points.** Extrinsic motivation crowds out the intrinsic kind,
   which is the only kind that lasts twelve weeks.
 - **Wearable dependency.** Do not require a device to get value. Optional
-  integration later is fine; a gate is not.
+  integration later is fine; a gate is not. When it comes, the rules are
+  already set: `docs/decisions/ADR-001-wearable-integration.md`.
 - **Any UI implying AI exists before it does.** No fake "AI insights" panels.
 
 ---

@@ -101,6 +101,11 @@ colour, no streaks, marigold reserved for Deepika's voice, provenance chips,
 Radar rules being plain-language and switchable, no wearable dependency, Today
 as a decision screen rather than a dashboard. All open to revisit.
 
+Decisions with their reasons live in `docs/decisions/`, one file each. Read the
+relevant one before changing what it covers, and write a new one whenever a
+decision is made or reversed. Watch data, for instance, is deferred past the
+pilot with its design rules already set (ADR-001), not ruled out.
+
 **One item is not on that list — see below.**
 
 ## Scope of practice: the one thing I'm holding on

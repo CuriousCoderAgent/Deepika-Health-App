@@ -79,8 +79,11 @@ of 43.6%. Coaching is the differentiator, not the software.
 
 **India specifics that constrain the build:**
 - Wearables are dominated by cheap domestic brands (Noise, boAt, Fire-Boltt —
-  ~75% of shipments) with little or no API access. Do not architect around
-  wearable auto-capture.
+  ~75% of shipments) with little or no API access. Apple Watch (HealthKit) and
+  Android (Health Connect) do share their data, but only with a native app,
+  and this is a web app. Watch data is deferred past the pilot, not ruled out:
+  the reasons, and the rules for when it is built, are in
+  `docs/decisions/ADR-001-wearable-integration.md`.
 - WhatsApp is the dominant channel for this demographic. A WhatsApp-first
   delivery layer may out-retain a native app and is worth testing in V1.
 - Pricing anchor: Elda Health's comparable 3-month programme runs
@@ -171,8 +174,9 @@ Member 360, Radar, member Journey, member Today). Assessment:
 - **"Suggested next actions ✨"** — the sparkle implies AI that does not exist
   and that §18 defers.
 - **No provenance treatment anywhere** — dual-entry is a hard requirement.
-- **"Sleep 5h 45m ↓45m"** — implies wearable data this cohort's devices will
-  not supply.
+- **"Sleep 5h 45m ↓45m"** — implies wearable data most of this cohort's devices
+  will not supply, and a sleep figure with a falling arrow is exactly the
+  number to fail at that ADR-001 rules out.
 - **Adherence shown as a single 72% grade** — acceptable on the coach side with
   care; it must not reach the member, where it becomes a report card.
 - **Stock photographs of real women's faces** attached to fictional members with
