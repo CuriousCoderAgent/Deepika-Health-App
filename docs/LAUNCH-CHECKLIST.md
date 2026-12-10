@@ -9,7 +9,7 @@ and the short list of things only the owner can do.
 
 | | State |
 | --- | --- |
-| **The app** (Vercel, `deepika-health-app`) | Running on its own Neon database with `AUTH_SECRET`, `COACH_PASSWORD` and `MEMBERS` set; no demo credentials shown. Sign-up is **open to anyone with the link**. |
+| **The app** (Vercel, `deepika-health-app`) | Running on its own Neon database with `AUTH_SECRET`, `COACH_PASSWORD` and `MEMBERS` set; no demo credentials shown. Sign-up is **open to anyone with the link**, with no join code (decided 10 December 2026). |
 | **The website** (Vercel, `deepika-health-site`) | Live at **https://deepika-health-site.vercel.app** since 17 October 2026 — its own project, separate from the app and its database, built from `website/` on every push to `main`. Vercel Authentication is off on it, as on the app, so the link opens for anyone. `noindex` until the name is final. |
 | **The Android app** | The pipeline builds a real bundle (`.github/workflows/android.yml`), signed with a throwaway key until the owner adds the upload-key secrets. **Nothing is published.** |
 
@@ -201,14 +201,15 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
    settings once the name is chosen, then set `WEBSITE_PUBLIC_URL` there and
    redeploy. Optionally set its build ignore command to
    `git diff --quiet HEAD^ HEAD -- .` so it only rebuilds when the site changes.
-2. **Decide whether sign-up is open or invitation-only.** Right now anyone with
-   the link can create an account and appear in Deepika's console. For a first
-   cohort of twenty this is the one decision with real consequences. **Recommend:**
-   set `SIGNUP_CODE` in Vercel (Production — and Preview too, for as long as
-   previews share the live database), redeploy, and the code is
-   shown to Deepika on the Members page and written into the invite message
-   automatically. The website's FAQ already says to enter an invitation code if
-   you have one.
+2. **Sign-up is open, with no join code: decided 10 December 2026**, on the
+   owner's word. `SIGNUP_CODE` stays unset. Anyone with the link can create an
+   account and appears in Deepika's console, where the Radar flags a new member
+   nobody has greeted yet. The website no longer mentions an invitation code.
+   To change this later: set `SIGNUP_CODE` in Vercel (Production, and Preview
+   too for as long as previews share the live database) and redeploy. The code
+   is then shown to Deepika on the Members page and written into the invite
+   message, and the website's "How do I join?" needs its sentence about a code
+   back.
 3. **Set `SUPPORT_EMAIL`** (app, in Vercel) **and `WEBSITE_SUPPORT_EMAIL`** (website)
    to an inbox someone reads. Play also requires a developer contact address.
 4. **Sign in as Deepika → Members → *Remove sample members*** when you are ready
