@@ -231,11 +231,14 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
    *App content → App access*.
 9. **When the name is final**, set `WEBSITE_INDEXABLE=1`, `WEBSITE_PUBLIC_URL` and
    `WEBSITE_PLAY_URL` on the website project and redeploy.
-10. **Set `CRON_SECRET`** on the app project in Vercel (Production): any long
-    random string, e.g. from `openssl rand -base64 32`, then redeploy. Vercel then
-    sends it to the scheduled reminder job, and nobody else can trigger it.
-    Reminders work without it; this only closes the door on a stranger sending
-    members their due reminder a little early (`docs/DEPLOYMENT.md` → *Reminders*).
+10. **`CRON_SECRET` is set: done 10 December 2026.** A random 64-character
+    value, stored in Vercel as a sensitive variable (it cannot be read back),
+    for Production and Preview, and production redeployed. Vercel sends it to
+    the scheduled reminder job, and the job refuses any call without it. Preview
+    is included because previews share the live database: a preview built before
+    that day still has no secret, which is one more reason to take the database
+    off previews. To change it, replace the value in Vercel and redeploy;
+    nothing else holds it (`docs/DEPLOYMENT.md` → *Reminders*).
 11. **Try a reminder on your own phone.** Sign in as a member, check in, accept
     the reminder offer, and wait for the 7:30 run. Delivery to a real phone could
     not be tested from the build environment (see *Not tested here*).
