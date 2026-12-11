@@ -2,13 +2,13 @@
  * Where the app's server is: one origin for the API and for the pages the app
  * links to (privacy, deleting an account, support).
  *
- * EXPO_PUBLIC_WEB_ORIGIN moves it — an EAS environment variable, or a local
- * .env — which is how the app moves to the product's own domain once Eshan has
- * bought it (docs/decisions/ADR-002-native-apps.md). Only a bare https origin
- * is accepted, or plain http on this computer for development, so a typo can
+ * The product's own domain since 12 December 2026, so no store build depends
+ * on a Vercel address. EXPO_PUBLIC_WEB_ORIGIN moves it (an EAS environment
+ * variable, or a local .env for development). Only a bare https origin is
+ * accepted, or plain http on this computer for development, so a typo can
  * never send a store build somewhere else.
  */
-export const DEFAULT_ORIGIN = "https://deepika-health-app.vercel.app";
+export const DEFAULT_ORIGIN = "https://app.projectyoubydeepika.com";
 
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1|10\.0\.2\.2)(:\d{1,5})?$/;
 const HTTPS = /^https:\/\/([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}[a-z0-9](:\d{1,5})?$/;

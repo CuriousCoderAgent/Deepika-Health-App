@@ -35,8 +35,9 @@ the record after it, already rolled forward to today. A few of the website's
 pure modules are shared rather than copied (`metro.config.cjs`); the test
 `tests/shared.test.ts` keeps anything else out.
 
-The server it uses is `src/config.ts`: the live app today, and the product's
-own domain once it is bought (`EXPO_PUBLIC_WEB_ORIGIN`).
+The server it uses is `src/config.ts`: `https://app.projectyoubydeepika.com`,
+the product's own domain, since 12 December 2026 (`EXPO_PUBLIC_WEB_ORIGIN`
+moves it for development).
 
 ## Running it
 

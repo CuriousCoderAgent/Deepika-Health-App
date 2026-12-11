@@ -251,13 +251,20 @@ built the way FitRocks Friends was, and the website and web app on their own
 domain. `docs/decisions/ADR-002-native-apps.md` has the reasons and the order.
 It replaces the web wrapper for Android, which is retired.
 
+**Live on the domain since 12 December 2026:** the website at
+https://projectyoubydeepika.com (`www.` redirects there) and the app at
+https://app.projectyoubydeepika.com. The four DNS records were added in
+Cloudflare through its API connector, DNS only, each with a comment saying
+what it is for. The phone app's server is the app's address.
+
 **Waiting on Eshan:**
 
-1. **The domain's DNS.** projectyoubydeepika.com is bought (11 December) and
-   attached in Vercel: the website at the bare address, the web app at `app.`.
-   It opens once four records are added in Cloudflare (A `@` 216.198.79.1 and
-   64.29.17.1, CNAME `www` and `app` to the values Vercel shows), with the
-   proxy off.
+1. **Google sign-in on the app's own address.** In the Google Cloud console
+   (project deepika-app-signin, the "Bharosa web" OAuth client), add
+   `https://app.projectyoubydeepika.com/api/auth/google/callback` to the
+   authorised redirect addresses. Until then the website's "Open the app"
+   links stay on the Vercel address, where Google sign-in works; password
+   sign-in works on both.
 2. **The app ID is settled:** `com.projectyoubydeepika.app` on both stores.
 3. **A support address on the domain** for both listings: Cloudflare Email
    Routing, `support@projectyoubydeepika.com` to an inbox he reads.

@@ -7,6 +7,7 @@ test("a bare https origin is used as given, tidied", () => {
   assert.equal(parseOrigin("https://ProjectYouApp.com/"), "https://projectyouapp.com");
   assert.equal(parseOrigin(" https://deepika-health-app.vercel.app "), "https://deepika-health-app.vercel.app");
   assert.equal(parseOrigin(DEFAULT_ORIGIN), DEFAULT_ORIGIN);
+  assert.equal(DEFAULT_ORIGIN, "https://app.projectyoubydeepika.com", "store builds use the product's own domain");
 });
 
 test("plain http only on this computer, for development", () => {
