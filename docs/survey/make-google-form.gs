@@ -29,9 +29,9 @@
  * questionnaire as revised on 11 December 2026, word for word: docs/SURVEY.md
  * says what each one is for and what changed.
  *
- * What is known about it against Google: an earlier version ran once, on 28
- * November 2026, and made its form without an error. Updating a form in place
- * is new and has not been run against Google. `node docs/survey/check.mjs`
+ * What is known about it against Google: this version made Deepika's form on
+ * 12 December 2026 without an error, and the form, read back, matched SURVEY.
+ * Updating a form in place has not been run against Google yet. `node docs/survey/check.mjs`
  * runs this file against a stand-in that knows the method names used here,
  * which catches a typo and nothing more.
  */

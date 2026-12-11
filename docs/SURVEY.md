@@ -5,13 +5,14 @@ is research for the programme she plans to open next year, not a feature of
 this app. It is written down here because what comes back is one of the three
 inputs to what the app becomes next (`docs/NEXT-STEPS.md`).
 
-**State on 11 December 2026:** Deepika revised the questionnaire. The revision
-is hers, word for word, and is what the script below builds. The form that
-exists was made from the 29 November questions, so it has to be brought up to
-date: the script can do that in place, keeping its link, as long as nobody has
-answered it yet (*Making the form*). Once it is, the website shows it at
-`/survey`, so a link sent to a group opens on the programme's own site
-(*On the website*). Nothing in the app was built for it.
+**State on 12 December 2026:** the form with Deepika's revised questions of 11
+December exists and is on the website at https://projectyoubydeepika.com/survey.
+It was made by the script below, run on 12 December from an iPad in the FitRocks
+Google account, the same account that made the 28 November form; its answers go
+to a new spreadsheet there. The live form was read back the same night and
+matches the script question for question, option for option, and opens
+without a Google sign-in. The 28 November form was sent to nobody and can be
+moved to the bin. Nothing in the app was built for it.
 
 ---
 
@@ -246,14 +247,15 @@ sheet keeps a column for every old question. Move the old sheet to the bin
 afterwards. If there are answers worth keeping, leave that form as it is,
 stop it accepting answers, and make a new one.
 
-**What is known about the script against Google.** An earlier version ran
-once, on 28 November, from a desktop browser, and made its form without an
-error; that is the report of the session that ran it, and nothing in this
+**What is known about the script against Google.** This version made the
+12 December form without an error, and that form, read back, matches it. An
+earlier version ran once, on 28 November, from a desktop browser, and made its
+form without an error; that is the report of the session that ran it, and nothing in this
 repository's build can reach Google to check it again. That run also showed
 that a second page for the name and number costs an extra click on an almost
 empty page, which is why everything is on one page now. Updating in place
-(`FormApp.openByUrl`, deleting the items, a new destination) has not been run
-against Google. `node docs/survey/check.mjs` runs both paths against a
+(`FormApp.openByUrl`, deleting the items, a new destination) has still not been
+run against Google; the 12 December form was made new. `node docs/survey/check.mjs` runs both paths against a
 stand-in, which catches a mistake in the questions or a mistyped call and
 nothing more. If Google stops on a line, the line number is all that is
 needed to fix it.

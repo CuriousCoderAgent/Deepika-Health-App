@@ -294,21 +294,19 @@ this repository, with `mobile` as its base directory.
 
 ## 4a. Deepika's survey, revised 11 December
 
-Her revised questions are in `docs/survey/make-google-form.gs`, and the
-website has a page for the form, `/survey`, that appears once the form's
-address is set (`docs/SURVEY.md`, *Making the form* and *On the website*).
+**Live since 12 December 2026** at https://projectyoubydeepika.com/survey, with
+her revised questions (`docs/SURVEY.md`). The answers go to a spreadsheet in
+the FitRocks Google account.
 
-1. **Update the form** (whoever signs in to the practice's Google account):
-   paste the form's /edit address into `EXISTING_FORM` at the top of the
-   script, then run it at script.new. It keeps the form's link, and refuses if
-   the form already has answers. Then the three checks by hand in
-   *Making the form*.
-2. **Send Claude the line *For the website* from the script's log.** It goes in
-   as `SURVEY_URL`, and `/survey` appears on the next deploy.
-3. **Deepika reads the website** before the link goes out: sending it makes
-   the whole site public (`website/README.md`, *What the page says*).
-4. **The link to send** is `https://projectyoubydeepika.com/survey` once the
-   domain's DNS records are in (section 4).
+Before the link goes to a group:
+
+1. **Deepika reads the website**: sending the link makes the whole site
+   public (`website/README.md`, *What the page says*).
+2. **The three checks by hand** in `docs/SURVEY.md`, *Making the form*: one
+   test answer with a name and one without (then delete both), shuffle the
+   options on questions 3, 4 and 8, and the settings.
+3. **The 28 November form and its sheet** go to the bin, so the old link
+   cannot be sent by mistake.
 
 ## 5. Small things waiting on the owner
 
