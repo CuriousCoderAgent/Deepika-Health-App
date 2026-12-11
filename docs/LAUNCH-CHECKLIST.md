@@ -9,8 +9,8 @@ and the short list of things only the owner can do.
 
 | | State |
 | --- | --- |
-| **The app** (Vercel, `deepika-health-app`) | Running on its own Neon database with `AUTH_SECRET`, `COACH_PASSWORD` and `MEMBERS` set; no demo credentials shown. Sign-up is **open to anyone with the link**, with no join code (decided 10 December 2026). |
-| **The website** (Vercel, `deepika-health-site`) | Live at **https://deepika-health-site.vercel.app** since 17 October 2026 — its own project, separate from the app and its database, built from `website/` on every push to `main`. Vercel Authentication is off on it, as on the app, so the link opens for anyone. `noindex` until the name is final. |
+| **The app** (Vercel, `deepika-health-app`) | Running on its own Neon database with `AUTH_SECRET`, `COACH_PASSWORD` and `MEMBERS` set; no demo credentials shown. Sign-up is **open to anyone with the link**, with no join code (decided 10 December 2026). Previews of other branches need a Vercel sign-in (since 10 December 2026); the production address stays open to everyone. |
+| **The website** (Vercel, `deepika-health-site`) | Live at **https://deepika-health-site.vercel.app** since 17 October 2026 — its own project, separate from the app and its database, built from `website/` on every push to `main`. Vercel Authentication is off on it, previews included, so any link to it opens for anyone; it has no database and no secrets to protect. `noindex` until the name is final. |
 | **The Android app** | The pipeline builds a real bundle (`.github/workflows/android.yml`), signed with a throwaway key until the owner adds the upload-key secrets. **Nothing is published.** |
 
 ## Fixed in the launch pass
@@ -235,9 +235,10 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
     value, stored in Vercel as a sensitive variable (it cannot be read back),
     for Production and Preview, and production redeployed. Vercel sends it to
     the scheduled reminder job, and the job refuses any call without it. Preview
-    is included because previews share the live database: a preview built before
-    that day still has no secret, which is one more reason to take the database
-    off previews. To change it, replace the value in Vercel and redeploy;
+    is included because previews share the live database. A preview built before
+    that day still has no secret, but since the same day no preview opens
+    without a Vercel sign-in (see *Known limits*). To change it, replace the
+    value in Vercel and redeploy;
     nothing else holds it (`docs/DEPLOYMENT.md` → *Reminders*).
 11. **Try a reminder on your own phone.** Sign in as a member, check in, accept
     the reminder offer, and wait for the 7:30 run. Delivery to a real phone could
@@ -290,11 +291,15 @@ Honest, so nobody is surprised later:
   Development alike, with the same passwords. So a preview reads and writes
   the members' real records, and opening `/api/health` on one applies that
   branch's database changes to the live database before anything is merged.
-  Until the database is taken off Preview — one setting, on the database's
-  connection in Vercel → Storage; `docs/DEPLOYMENT.md`, *Before real members*,
-  has the steps and the one order they must not be done in — treat a preview
-  link as the live app: do not sign up test accounts on it, and do not pass it
-  around.
+  Since 10 December 2026 a preview asks for a Vercel sign-in before it opens,
+  so a stranger who comes across a preview link gets Vercel's sign-in page,
+  not the app. That keeps strangers out; it does not make a preview safe for
+  whoever is signed in. Until the database is taken off Preview — one
+  setting, on the database's connection in Vercel → Storage;
+  `docs/DEPLOYMENT.md`, *Before real members*, has the steps and the one
+  order they must not be done in — treat a preview link as the live app: do
+  not sign up test accounts on it, and send a Vercel share link for one (it
+  skips the sign-in) to Deepika and nobody else.
 - **Not tested here:** the Android build on a real phone, the website's web fonts
   (this environment cannot reach Google Fonts), the live deployment's sign-up
   with real email-less devices, and a reminder arriving on a real phone. The

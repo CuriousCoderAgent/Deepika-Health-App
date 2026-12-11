@@ -255,6 +255,8 @@ Not in `docs/LAUNCH-CHECKLIST.md`, or easy to lose there.
   line can be switched on (`WEBSITE_GOOGLE_SIGN_IN`). Checklist item 12.
 - **Take the database off preview deployments.** Every preview still reads and
   writes the live database (`docs/DEPLOYMENT.md`, *Before real members*).
+  Since 10 December a preview needs a Vercel sign-in, which keeps strangers
+  out of it but leaves the database where it is.
 - **Six branches left over from closed sessions** can be deleted on GitHub's
   branches page: `claude/eloquent-lovelace-absrff`, `claude/friendly-pasteur-gijc03`,
   `claude/inspiring-hawking-a4a367`, `claude/brave-goodall-32ntya`,

@@ -41,8 +41,22 @@ public — it would open the real records to anyone who has read this
 repository. So if Preview is ever unticked for those three, the database
 comes off Preview first.
 
+**Previews need a Vercel sign-in** (since 10 December 2026): the project's
+Settings → Deployment Protection → Vercel Authentication, on for preview
+deployments only (`ssoProtection.deploymentType` is `"preview"` in Vercel's
+API). Anyone not signed in to Vercel with access to the project gets
+Vercel's sign-in page instead of the app, and that holds for previews built
+before the change too. Production is not covered, so the app's address, the
+scheduled reminder job, Google sign-in and the Android app are untouched;
+Vercel's *Standard Protection* would also have covered production's
+per-deployment addresses, and was not chosen because previews-only cannot
+reach production at all. A share link made in Vercel skips the sign-in for
+whoever holds it until it expires or is revoked, so one for a preview goes to
+Deepika and nobody else. This keeps strangers out of previews; it does not
+take the database off them.
+
 (This page used to say to tick Production, Preview and Development for
-everything. As of 24 November 2026 the database is still connected to all
+everything. As of 10 December 2026 the database is still connected to all
 three — see *Known limits* in `docs/LAUNCH-CHECKLIST.md`.)
 
 | Variable | What it is |
