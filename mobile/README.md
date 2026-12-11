@@ -1,4 +1,4 @@
-# Project YOU — the phone app
+# Project You — the phone app
 
 The members' app for the App Store and Google Play: one Expo (React Native)
 project, built in the cloud with EAS, the way FitRocks Friends was. Deepika's

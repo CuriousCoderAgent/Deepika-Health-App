@@ -1,6 +1,6 @@
-# Project YOU — V0 Vision Prototype
+# Project You — V0 Vision Prototype
 
-*Project YOU, with YOU in capitals, is the product name as of 11 Dec 2026. It
+*Project You, as Deepika's logo writes it, is the product name as of 11 Dec 2026. It
 was Bharosa from 19 Aug 2026, and before that "Deepika Wellness", which was
 dropped so the app could stand as its own brand rather than on the founder's
 personal practice name. Deepika is still the coach inside it, and the copy

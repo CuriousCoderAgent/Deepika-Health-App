@@ -1,4 +1,4 @@
-# Project YOU — product direction
+# Project You — product direction
 
 Product direction for **this** app — Deepika's coaching practice. Written
 19 Aug 2026, revised 21 Aug.
@@ -214,7 +214,7 @@ Copy is product surface, not filler.
   *"Skipped"*. *"Needs attention"* not *"Non-compliant"*.
 - **Never write anything that makes a woman feel behind.**
 - Deepika is a person in this app, not a brand. Copy naming her as the coach
-  stays. The product is Project YOU; the coach is Deepika.
+  stays. The product is Project You; the coach is Deepika.
 - Minimum is a real, valid success — not a consolation. The effort ramp is
   Minimum / Target / Stretch and Minimum is styled as a genuine win.
 

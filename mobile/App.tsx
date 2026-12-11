@@ -1,5 +1,5 @@
 /**
- * Project YOU for members, on the phone. Deepika's console stays on the
+ * Project You for members, on the phone. Deepika's console stays on the
  * website (docs/decisions/ADR-002-native-apps.md).
  *
  * What it holds: whether someone is signed in, and her record as the server
@@ -33,6 +33,8 @@ import { NotSetUp } from "./src/screens/NotSetUp";
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const CACHE = "project-you:record";
+/** The white Deepika's logo was made on, so the sign-in screen shows no edge round it. */
+const LOGO_WHITE = "#FEFEFE";
 type Phase = "loading" | "signedOut" | "in";
 type Tab = "today" | "you";
 
@@ -132,7 +134,7 @@ function Shell() {
 
   if (phase === "signedOut" || !doc) {
     return (
-      <SafeAreaView style={styles.app}>
+      <SafeAreaView style={[styles.app, { backgroundColor: LOGO_WHITE }]}>
         <StatusBar style="dark" />
         <SignIn onSignedIn={refresh} />
       </SafeAreaView>

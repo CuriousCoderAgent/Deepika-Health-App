@@ -2,7 +2,7 @@
 
 > **Superseded on 11 December 2026.** The web wrapper described here was
 > retired, and `android/twa-manifest.json` and its build with it. The app,
-> now called Project YOU, goes to Google Play and the App Store as a native
+> now called Project You, goes to Google Play and the App Store as a native
 > app instead (`docs/decisions/ADR-002-native-apps.md`). This page is kept for
 > what it says about Play's own rules, the closed test above all, which still
 > apply.

@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: BRAND,
     // What sits under the launcher icon. Anything longer than about 12
-    // characters gets truncated on an Android home screen — "Project YOU" fits.
+    // characters gets truncated on an Android home screen — "Project You" fits.
     short_name: BRAND,
     description:
       "Strength, energy and steadiness — built around your actual life, with someone who actually knows you.",

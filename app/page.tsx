@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { Sprout } from "lucide-react";
 import {
   demoCredentials,
   readSessionToken,
@@ -75,12 +74,20 @@ export default async function Home(props: {
 
       <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-14">
         <header className="animate-rise text-center">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-effort-tint text-effort-stretch">
-            <Sprout size={21} strokeWidth={1.8} />
-          </span>
-          <h1 className="mt-5 font-display text-[2.1rem] leading-[1.1] tracking-tight">
-            {BRAND}
-          </h1>
+          {/* Deepika's logo, exactly as she made it (brand/), on the white it
+              was made on. A plain <img>: next/image stays off (CLAUDE.md,
+              "Two doors stay shut"). */}
+          <div className="card mx-auto w-60 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo.webp"
+              alt="Project You by Deepika. Your journey to better health."
+              width={512}
+              height={512}
+              className="block h-auto w-full"
+            />
+          </div>
+          <h1 className="sr-only">{BRAND}</h1>
           {/* Deliberately names no age and no gender. The practice is built
               around women in midlife and the coaching reflects that, but the
               first line anyone reads should not turn away someone who came

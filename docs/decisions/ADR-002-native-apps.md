@@ -7,8 +7,12 @@ Home Screen.
 
 ## What was decided
 
-- **The name is Project YOU**, with YOU in capitals: not "Project You", not
-  "Project U". It is in `lib/brand.ts` and `website/site.config.json`.
+- **The name is Project You**, as Deepika's logo writes it (first decided as
+  "Project YOU" and changed the same day). It is in `lib/brand.ts` and
+  `website/site.config.json`. The logo is hers and the only one
+  (`brand/project-you-logo.png`); the icons are made from it.
+- **The domain is projectyoubydeepika.com**: the website at the bare address,
+  the web app at `app.projectyoubydeepika.com`.
   Deepika is still the coach inside it, never the brand.
 - **Proper apps on Google Play and the Apple App Store**, built the way
   FitRocks Friends was (`CuriousCoderAgent/fitrocks-friends`, branch
@@ -71,10 +75,9 @@ Apple often rejects an app that is a website in a frame.
 
 The App Store already lists two apps called "Project You" (Kliq's wellness app
 and Playwaze's), and Apple normally refuses a name another app is using, so
-the store title will most likely need more words, such as "Project YOU:
-Health Coaching". The name on screen
-and under the icon stays "Project YOU". Google Play has no "Project You" app
-and does not require a unique name.
+both store listings use the logo's own line, "Project You by Deepika" (22
+characters of the 30 allowed). The name on screen and under the icon stays
+"Project You".
 
 The **bundle ID** (Apple) and **package name** (Google) are permanent once
 used in a store, and Apple ties the bundle ID to the developer account at

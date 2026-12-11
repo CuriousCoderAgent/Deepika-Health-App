@@ -4,24 +4,32 @@ Operational guidance for Claude Code working on this repository.
 Read `docs/PROJECT-BRIEF.md` before making product decisions — it holds the
 business context, the research the design rests on, and the prioritised backlog.
 
-## The name is Project YOU (decided 11 Dec 2026)
+## The name is Project You (decided 11 Dec 2026)
 
-**Project YOU, written with YOU in capitals**: not "Project You", not "Project
-U". It replaced the working name Bharosa, which Deepika did not like. The app
-reads it from `lib/brand.ts` and the site from `website/site.config.json`, so
-anything new that shows the name takes it from there. "Bharosa" survives only
-as history: old feedback logs, decision records, commit messages.
+**Project You**, written as Deepika's logo writes it: not "Project YOU", not
+"Project U". It replaced the working name Bharosa, which Deepika did not like.
+The app reads it from `lib/brand.ts` and the site from
+`website/site.config.json`, so anything new that shows the name takes it from
+there. "Bharosa" survives only as history: old feedback logs, decision
+records, commit messages.
 
-The App Store already has apps called "Project You", so the store titles may
-need more words; the name on screen and under the icon stays Project YOU. The
-app is going to both stores as a native app, with the website on its own
-domain (`docs/decisions/ADR-002-native-apps.md`). Its bundle ID and package
-name are permanent once used in a store, so nothing is recorded in a store,
-uploaded or signed for iOS until Eshan has confirmed them.
+**The logo is Deepika's, and it is the only one** (`brand/project-you-logo.png`:
+"Project You by Deepika — Your journey to better health."). It is never
+redrawn, recoloured or replaced with another mark. Every icon and image of it
+is made from that file by `brand/make-assets.mjs`, which only scales it, or
+takes the figure above the lettering for icons too small to read it.
 
-**Deepika is the coach, not the brand.** Whatever the product ends up being
-called, every line of copy naming her as the person doing the coaching stays
-exactly as it is. She is not a brand in the app; she is the human on the other
+The App Store already has apps called "Project You", so both store listings
+use the logo's own line, "Project You by Deepika"; the name on screen and under
+the icon stays Project You. The app is going to both stores as a native app,
+with the website on its own domain, projectyoubydeepika.com
+(`docs/decisions/ADR-002-native-apps.md`). Its bundle ID and package name are
+permanent once used in a store, so nothing is recorded in a store, uploaded or
+signed for iOS until Eshan has confirmed them.
+
+**Deepika is the coach, not a brand inside the app.** Her name is on the logo
+("by Deepika") by her own choice; inside the app, every line of copy naming her
+as the person doing the coaching stays exactly as it is. She is not a brand in the app; she is the human on the other
 end of it, and that is the whole thesis.
 
 ---
@@ -69,7 +77,7 @@ the relationship here. That is the other app's premise, not this one's.
 
 ## What this is
 
-A **V0 Vision Prototype** for Project YOU: coaching software for a women's
+A **V0 Vision Prototype** for Project You: coaching software for a women's
 midlife health practice in India, built around Deepika's practice. Two surfaces — a member app and a coach
 console — built so the founder (Deepika) can use them and react, rather than
 answer more discovery questions.

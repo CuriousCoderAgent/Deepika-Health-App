@@ -66,7 +66,7 @@ export function You({ doc, onSignOut, onDelete }: Props) {
       </Card>
 
       <Txt variant="small" style={styles.footnote}>
-        Project YOU is coaching, not medical care. Nothing in the app is a diagnosis or a treatment plan. If something
+        Project You is coaching, not medical care. Nothing in the app is a diagnosis or a treatment plan. If something
         about your health worries you, please see a doctor.
       </Txt>
     </ScrollView>

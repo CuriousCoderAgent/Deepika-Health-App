@@ -218,7 +218,7 @@ Two things from that day:
   has been through its verification, which this has not — that was not
   checked against Google's own pages. When the app moves to its own domain,
   that address joins the client's redirect addresses, and the consent screen's
-  app name should be set to Project YOU.
+  app name should be set to Project You.
 
 **The steps**, for the next time — another address, another Google account.
 Use an account that belongs to the practice rather than to one person's

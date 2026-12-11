@@ -1,5 +1,5 @@
 /**
- * Domain model for Project YOU.
+ * Domain model for Project You.
  * Mirrors §13 of the V0 Product Architecture (data model + dual-entry).
  *
  * The rule that shapes everything here: every observed value carries its own

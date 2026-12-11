@@ -3,9 +3,7 @@
  * username and password works in both.
  */
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from "react-native";
-import { Sprout } from "lucide-react-native";
-import { BRAND } from "../../../lib/brand";
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { api, ApiError } from "../api";
 import { color, font, size, TAP } from "../theme";
 import { Button, Txt } from "../ui";
@@ -46,12 +44,14 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        <View style={styles.mark}>
-          <Sprout size={24} color={color.stretch} strokeWidth={1.8} />
-        </View>
-        <Txt variant="display" style={styles.brand} accessibilityRole="header">
-          {BRAND}
-        </Txt>
+        {/* Deepika's logo, exactly as she made it (brand/). This screen is
+            white, the colour the logo was made on. */}
+        <Image
+          source={require("../../assets/logo.png")}
+          style={styles.logo}
+          accessibilityRole="header"
+          accessibilityLabel="Project You by Deepika. Your journey to better health."
+        />
         <Txt style={styles.lede}>
           Strength, energy and steadiness — built around your actual life, with someone who actually knows you.
         </Txt>
@@ -141,16 +141,7 @@ function Field(props: {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 40 },
-  mark: {
-    alignSelf: "center",
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: color.effortTint,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  brand: { textAlign: "center", marginTop: 16, fontSize: 34, lineHeight: 40 },
+  logo: { alignSelf: "center", width: 240, height: 240 },
   lede: { textAlign: "center", color: color.inkSoft, marginTop: 10, marginBottom: 18 },
   fieldLabel: { fontFamily: font.medium, fontSize: 15, marginBottom: 6 },
   input: {

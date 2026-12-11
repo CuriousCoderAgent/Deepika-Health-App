@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Project YOU",
+    "name": "Project You",
     "slug": "project-you",
     "owner": "curiouscoderagent",
     "version": "1.0.0",
@@ -20,7 +20,7 @@
       "package": "com.projectyouapp.member",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#3F6B57"
+        "backgroundColor": "#FEFEFE"
       },
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
@@ -38,9 +38,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F4EE",
+          "backgroundColor": "#FEFEFE",
           "image": "./assets/splash-icon.png",
-          "imageWidth": 120,
+          "imageWidth": 260,
           "resizeMode": "contain"
         }
       ],

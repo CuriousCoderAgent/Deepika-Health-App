@@ -214,7 +214,7 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
    to an inbox someone reads. Play also requires a developer contact address.
 4. **Sign in as Deepika → Members → *Remove sample members*** when you are ready
    for the console to show only real people.
-5. **The name is Project YOU** (11 December 2026). The app, the site's settings
+5. **The name is Project You**, as Deepika's logo writes it (11 December 2026). The app, the site's settings
    and the docs were renamed in one pass. The store identifiers follow the
    domain and wait for Eshan's yes (`docs/decisions/ADR-002-native-apps.md`).
 6. **Deepika: replace the "Meet Deepika" paragraph on the website** with her own

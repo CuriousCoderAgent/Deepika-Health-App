@@ -40,8 +40,8 @@ B1, C1, D1, F1 and I1.
 
 ### A. The name, and who it is for
 
-- **A1, decided 11 December 2026:** the app is called **Project YOU**, with YOU
-  in capitals, and the website gives the programme the same name. The rename
+- **A1, decided 11 December 2026:** the app is called **Project You**, as
+  Deepika's logo writes it, and the website gives the programme the same name. The rename
   is done (`CLAUDE.md`).
 - **A2 (D)** By age, it is for: 30 and over · 35 and over · 38 to 50, as the
   brief says · wait for the survey.
@@ -269,7 +269,8 @@ reviewer account per store. Then the Claude on Eshan's PC fills in both
 consoles, once Eshan says yes.
 
 The App Store already has apps called "Project You", so the App Store title
-needs more words. The name on screen stays Project YOU.
+uses the logo's line, "Project You by Deepika". The name on screen stays
+Project You. The domain is projectyoubydeepika.com, bought on 11 December.
 
 **Started 11 December 2026, iPhone first:** the server applies a member's
 changes for the phone (`POST /api/member/ops`), and `mobile/` has sign-in,

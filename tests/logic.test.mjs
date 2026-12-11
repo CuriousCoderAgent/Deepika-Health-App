@@ -758,7 +758,7 @@ const decide = (d, lastSentOn = null, slot = "evening") => rem.decideReminder(sl
 test("a reminder goes out when she has not checked in today", () => {
   const r = decide(remDoc({ pulses: [-1] }));
   assert.equal(r.send, true);
-  assert.equal(r.title, "Project YOU");
+  assert.equal(r.title, "Project You");
   assert.match(r.body, /check-in/);
   assert.match(decide(remDoc({ pulses: [-1] }), null, "morning").body, /Good morning/);
 });
