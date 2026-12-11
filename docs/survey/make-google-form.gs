@@ -1,34 +1,43 @@
 /**
- * Makes Deepika's survey as a Google Form, with a spreadsheet for the answers.
+ * Makes Deepika's survey as a Google Form, or brings an existing one up to
+ * date, with a spreadsheet for the answers.
  *
  * How to use it
- *   1. Sign in to the Google account that should own the answers: the
+ *   1. Sign in to the Google account that owns the form, or should own it: the
  *      practice's own, not a personal one. Whoever owns the form can read every
  *      name and phone number left on it. With more than one Google account
  *      signed in, use a private window signed in to that one alone.
- *   2. Open https://script.new, delete what is there, paste this whole file.
- *   3. Press Run. Google asks for permission the first time, because the script
- *      makes a form and a spreadsheet in your Drive. It is your own script, so
- *      the "Google hasn't verified this app" screen is expected: Advanced, then
- *      "Go to" followed by whatever the project is called.
- *   4. The link to send, the link to edit and the link to the answers are in
- *      the Execution log at the bottom.
+ *   2. To update the form that already exists, so that its link keeps working,
+ *      open it, copy the address from the browser (it ends in /edit) and paste
+ *      it between the quotes of EXISTING_FORM below. To make a new form
+ *      instead, leave EXISTING_FORM empty.
+ *   3. Open https://script.new, delete what is there, paste this whole file.
+ *   4. Press Run. Google asks for permission the first time, because the script
+ *      makes or changes a form and a spreadsheet in your Drive. It is your own
+ *      script, so the "Google hasn't verified this app" screen is expected:
+ *      Advanced, then "Go to" followed by whatever the project is called.
+ *   5. The links are in the Execution log at the bottom: the one to send, the
+ *      one for the website, the one to edit and the one to the answers.
  *
- * The questions live in SURVEY below and nowhere else. They are Deepika's final
- * questionnaire of 29 November 2026, word for word: docs/SURVEY.md says what
- * each one is for. Running this again makes a second form; it never changes
- * one that already exists.
+ * Updating replaces every question on the form and gives it a fresh answers
+ * spreadsheet, so the old sheet's columns for the old questions are left
+ * behind (move that sheet to the bin). It refuses a form that already has
+ * answers: changing the questions under them would mix two surveys in one
+ * sheet. Make a new form for the new questions in that case.
  *
- * An earlier version, with an earlier set of questions, was run against Google
- * once, on 28 November 2026, and made its form without an error. That version
- * put the name and the number on a second page, which cost an extra click on an
- * almost empty page; this one keeps everything on one page. This version has
- * not been run against Google. It uses the calls that one did, less the second
- * page, plus one it did not: the line of text above the name, which is a
- * "title and description" block (addSectionHeaderItem). `node
- * docs/survey/check.mjs` runs it against a stand-in that knows the method
- * names used here, which catches a typo and nothing more.
+ * The questions live in SURVEY below and nowhere else. They are Deepika's
+ * questionnaire as revised on 11 December 2026, word for word: docs/SURVEY.md
+ * says what each one is for and what changed.
+ *
+ * What is known about it against Google: an earlier version ran once, on 28
+ * November 2026, and made its form without an error. Updating a form in place
+ * is new and has not been run against Google. `node docs/survey/check.mjs`
+ * runs this file against a stand-in that knows the method names used here,
+ * which catches a typo and nothing more.
  */
+
+/** The form to update, as its /edit address. Empty: make a new form. */
+var EXISTING_FORM = "";
 
 var SURVEY = {
   "title": "Your health, and what gets in the way",
@@ -68,13 +77,14 @@ var SURVEY = {
       "max": 3,
       "title": "What are your biggest health struggles right now? (pick up to 3)",
       "options": [
-        "Want to lose weight",
-        "Always tired or low on energy",
+        "Weight management",
         "Feel unfit in daily life",
+        "Want to build strength",
+        "Want to feel good in my body",
         "Not eating well",
         "Poor sleep",
-        "Hormonal changes (periods, mood, perimenopause)",
-        "Managing a health condition (thyroid, PCOS/PCOD, diabetes)"
+        "Perimenopause or Menopause",
+        "Managing a health condition (Thyroid, PCOS/PCOD, Diabetes)"
       ],
       "other": true,
       "required": true
@@ -85,12 +95,14 @@ var SURVEY = {
       "max": 3,
       "title": "What gets in the way of working on your health? (pick up to 3)",
       "options": [
-        "No time",
+        "No time after work and family",
         "Don't know where to start",
         "I start but cannot stay consistent",
-        "Not a priority - Family or work comes first",
-        "Too tired or low on energy",
-        "A pain or health issue holds me back"
+        "I find it difficult to eat healthy",
+        "I don't like exercising",
+        "I find gym, fitness classes intimidating",
+        "A pain or health issue holds me back",
+        "Not a priority for me"
       ],
       "other": true,
       "required": true
@@ -103,6 +115,8 @@ var SURVEY = {
         "Gym",
         "Personal trainer",
         "Yoga",
+        "Dance or Zumba",
+        "Swimming",
         "Dietitian or nutritionist",
         "App or online programme",
         "Self-guided (YouTube, Instagram)",
@@ -124,13 +138,14 @@ var SURVEY = {
       "title": "Over the next few months, how would you most like to work on your health? (pick one)",
       "options": [
         "On my own (YouTube, Instagram)",
-        "Yoga class",
+        "With a yoga teacher",
         "With a personal trainer",
         "With a nutritionist",
-        "With a health coach who guides me across food, exercise and lifestyle",
-        "With a simple app focusing on food, exercise and lifestyle",
+        "With a health coach focusing on holistic health",
+        "With an app at my pace",
         "I'm not planning to focus on my health right now"
       ],
+      "other": true,
       "required": true
     },
     {
@@ -139,29 +154,13 @@ var SURVEY = {
       "max": 3,
       "title": "What would make the biggest difference for you this time? (pick up to 3)",
       "options": [
-        "Regular check-ins to keep me on track",
+        "Someone truly invested to keep me on track",
         "Seeing results I can measure",
-        "A plan built around my life",
-        "Small changes I can keep up",
+        "A plan built around my life and goals",
+        "Easy with small baby steps",
         "Holistic approach across food, exercise and lifestyle",
         "Help me navigate perimenopause and menopause",
-        "Genuine care without judgement"
-      ],
-      "other": true,
-      "required": true
-    },
-    {
-      "id": "worth",
-      "kind": "many",
-      "max": 3,
-      "title": "Six months from now, what would make you say \"this was worth it\"? (pick up to 3)",
-      "options": [
-        "Weight or inches down",
-        "Feeling stronger and fitter in daily life",
-        "Better blood reports",
-        "Healthy habits that have stuck",
-        "Feeling good about myself and my body again",
-        "Confident I'm set up to age well"
+        "Safe space with no judgement"
       ],
       "other": true,
       "required": true
@@ -171,7 +170,7 @@ var SURVEY = {
       "kind": "one",
       "title": "How would you prefer to exercise? (pick one)",
       "options": [
-        "Group class, online",
+        "Small group class, online",
         "1:1 with a trainer, online",
         "On my own with a recording"
       ],
@@ -187,7 +186,7 @@ var SURVEY = {
     {
       "id": "details",
       "kind": "note",
-      "title": "I'm building a health programme for women. If you would like to know more, please share your details below."
+      "title": "Thank you for your thoughtful input. If you'd like to hear when the programme launches, please leave your details below."
     },
     {
       "id": "name",
@@ -205,7 +204,28 @@ var SURVEY = {
 };
 
 function makeSurvey() {
-  var form = FormApp.create(SURVEY.title);
+  var form;
+  if (EXISTING_FORM) {
+    form = FormApp.openByUrl(EXISTING_FORM);
+    var answered = form.getResponses().length;
+    if (answered > 0) {
+      Logger.log(
+        "Stopped: this form already has " + answered + " answer(s). Changing its questions would mix two " +
+          "surveys in one sheet. Empty EXISTING_FORM and run again to make a new form for the new questions."
+      );
+      return;
+    }
+    form.getItems().forEach(function (item) {
+      form.deleteItem(item);
+    });
+    // Its old sheet keeps columns for the old questions; the new answers get a sheet of their own.
+    try {
+      form.removeDestination();
+    } catch (e) {}
+    form.setTitle(SURVEY.title);
+  } else {
+    form = FormApp.create(SURVEY.title);
+  }
   form.setDescription(SURVEY.intro);
   form.setConfirmationMessage(SURVEY.thanks);
   form.setCollectEmail(false);
@@ -232,13 +252,19 @@ function makeSurvey() {
   try {
     if (typeof form.setPublished === "function") form.setPublished(true);
   } catch (e) {}
-
-  var link = form.getPublishedUrl();
   try {
-    link = form.shortenFormUrl(link);
+    form.setAcceptingResponses(true);
   } catch (e) {}
 
-  Logger.log("Send this link:   " + link);
+  var published = form.getPublishedUrl();
+  var link = published;
+  try {
+    link = form.shortenFormUrl(published);
+  } catch (e) {}
+
+  Logger.log((EXISTING_FORM ? "Updated. " : "") + "Send this link:   " + link);
+  // The website shows the form inside its own /survey page (website/README.md, SURVEY_URL).
+  Logger.log("For the website:  " + published);
   Logger.log("Change the form:  " + form.getEditUrl());
   Logger.log("Read the answers: " + answers.getUrl());
 }

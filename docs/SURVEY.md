@@ -5,10 +5,13 @@ is research for the programme she plans to open next year, not a feature of
 this app. It is written down here because what comes back is one of the three
 inputs to what the app becomes next (`docs/NEXT-STEPS.md`).
 
-**State on 29 November 2026:** the questionnaire is final. It is hers, word for
-word, and is what the script below builds. The form that exists was made a day
-earlier from an earlier set of questions, so a new one has to be made from the
-script. Nothing has been sent, and nothing in the app was built for it.
+**State on 11 December 2026:** Deepika revised the questionnaire. The revision
+is hers, word for word, and is what the script below builds. The form that
+exists was made from the 29 November questions, so it has to be brought up to
+date: the script can do that in place, keeping its link, as long as nobody has
+answered it yet (*Making the form*). Once it is, the website shows it at
+`/survey`, so a link sent to a group opens on the programme's own site
+(*On the website*). Nothing in the app was built for it.
 
 ---
 
@@ -19,14 +22,13 @@ A question earns its place by changing a decision. These are the decisions.
 | Question | What it decides |
 | --- | --- |
 | 1 Age · 2 What describes her | Who the programme is really for. The brief says 38 to 50; she says 30 plus, post-partum included (`docs/PILOT-FEEDBACK.md`, Round 2, item 11). |
-| 3 Biggest struggles | What the programme leads with. |
-| 4 What gets in the way | What a day's plan has to survive: no time, tiredness, family first, not knowing where to start. |
+| 3 Biggest struggles | What the programme leads with: weight, fitness, strength, feeling good in her body, food, sleep, her life stage, or a condition. |
+| 4 What gets in the way | What a day's plan has to survive: no time, not knowing where to start, not keeping it up, food, not liking exercise, a gym that feels intimidating, pain. |
 | 5 What worked · 6 Why | What she is being compared with, and who has already paid for help. |
-| 7 How she would most like to work on it | The size of her own offer. One answer is a health coach; the others are going it alone, a class, a trainer, a nutritionist, a simple app, and not now. |
-| 8 What would make the difference | Which of her Project You promises to lead with (`docs/COACHING-METHOD.md`): check-ins, a plan built around her life, small changes, the whole picture, her life stage, care without judgement. |
-| 9 Worth it in six months | What "it worked" means to them, and how far that is from her own definition, which is not weight. |
-| 10 How to exercise | Which online format: a group, one-to-one, or a recording. |
-| 11 Anything else | What nobody thought to ask. |
+| 7 How she would most like to work on it | The size of her own offer. One answer is a health coach; the others are going it alone, a yoga teacher, a trainer, a nutritionist, an app at her own pace, and not now. |
+| 8 What would make the difference | Which of her Project You promises to lead with (`docs/COACHING-METHOD.md`): someone invested in her, a plan built around her life, small steps, the whole picture, her life stage, no judgement. |
+| 9 How to exercise | Which online format: a small group, one-to-one, or a recording. |
+| 10 Anything else | What nobody thought to ask. |
 | Name and contact | The list for the launch. |
 
 ### Three answers that would change plans
@@ -34,14 +36,15 @@ A question earns its place by changing a decision. These are the decisions.
 Worth writing down before the answers arrive, so they are read against
 something.
 
-- **Few choosing a health coach on question 7, with "a simple app" or "on my
-  own" ahead.** Then most of these women are not asking for what she is
+- **Few choosing a health coach on question 7, with "an app at my pace" or
+  "on my own" ahead.** Then most of these women are not asking for what she is
   building first, and the path in `CLAUDE.md` where people use the app without
   her stops being a later question.
-- **"Weight or inches down" far ahead of everything else on question 9.** Her
+- **"Weight management" far ahead of everything else on question 3.** Her
   measure of success is staying with it past three months, and the app leads
   with consistency, not the scale. Both would need a way to meet people where
-  they start.
+  they start. (Until 11 December a question asked what would make six months
+  "worth it", which asked this directly; she took it out.)
 - **"Managing a health condition" near the top of question 3.** That is where
   coaching meets medicine (`CLAUDE.md`, Scope of practice). A doctor's
   go-ahead on file and someone to refer to stop being edge cases, and the
@@ -59,9 +62,9 @@ Your health, and what gets in the way
 
 Hi, I'm Deepika. I'm designing a health programme for busy women juggling work
 and family, and I'd love your input on your health goals, struggles and what
-gets in the way. It takes about 2 minutes, and your answers will directly
-shape what I build. No name needed: your answers are anonymous unless you
-choose to leave your details at the end. Thank you!
+gets in the way. It takes about 2 minutes, and your answers will directly shape
+what I build. No name needed: your answers are anonymous unless you choose to
+leave your details at the end. Thank you!
 
 1. What is your age? (pick one)
    - 30-35
@@ -79,28 +82,33 @@ choose to leave your details at the end. Thank you!
    - No children
 
 3. What are your biggest health struggles right now? (pick up to 3)
-   - Want to lose weight
-   - Always tired or low on energy
+   - Weight management
    - Feel unfit in daily life
+   - Want to build strength
+   - Want to feel good in my body
    - Not eating well
    - Poor sleep
-   - Hormonal changes (periods, mood, perimenopause)
-   - Managing a health condition (thyroid, PCOS/PCOD, diabetes)
+   - Perimenopause or Menopause
+   - Managing a health condition (Thyroid, PCOS/PCOD, Diabetes)
    - Other
 
 4. What gets in the way of working on your health? (pick up to 3)
-   - No time
+   - No time after work and family
    - Don't know where to start
    - I start but cannot stay consistent
-   - Not a priority - Family or work comes first
-   - Too tired or low on energy
+   - I find it difficult to eat healthy
+   - I don't like exercising
+   - I find gym, fitness classes intimidating
    - A pain or health issue holds me back
+   - Not a priority for me
    - Other
 
 5. What has worked best for you in the past? (pick one)
    - Gym
    - Personal trainer
    - Yoga
+   - Dance or Zumba
+   - Swimming
    - Dietitian or nutritionist
    - App or online programme
    - Self-guided (YouTube, Instagram)
@@ -111,45 +119,36 @@ choose to leave your details at the end. Thank you!
 6. Why did it work? Or did not work? (optional)
 
 7. Over the next few months, how would you most like to work on your health?
-   (pick one)
+    (pick one)
    - On my own (YouTube, Instagram)
-   - Yoga class
+   - With a yoga teacher
    - With a personal trainer
    - With a nutritionist
-   - With a health coach who guides me across food, exercise and lifestyle
-   - With a simple app focusing on food, exercise and lifestyle
+   - With a health coach focusing on holistic health
+   - With an app at my pace
    - I'm not planning to focus on my health right now
+   - Other
 
 8. What would make the biggest difference for you this time? (pick up to 3)
-   - Regular check-ins to keep me on track
+   - Someone truly invested to keep me on track
    - Seeing results I can measure
-   - A plan built around my life
-   - Small changes I can keep up
+   - A plan built around my life and goals
+   - Easy with small baby steps
    - Holistic approach across food, exercise and lifestyle
    - Help me navigate perimenopause and menopause
-   - Genuine care without judgement
+   - Safe space with no judgement
    - Other
 
-9. Six months from now, what would make you say "this was worth it"? (pick up
-   to 3)
-   - Weight or inches down
-   - Feeling stronger and fitter in daily life
-   - Better blood reports
-   - Healthy habits that have stuck
-   - Feeling good about myself and my body again
-   - Confident I'm set up to age well
-   - Other
-
-10. How would you prefer to exercise? (pick one)
-   - Group class, online
+9. How would you prefer to exercise? (pick one)
+   - Small group class, online
    - 1:1 with a trainer, online
    - On my own with a recording
    - Other
 
-11. Anything else you'd like me to know? (optional)
+10. Anything else you'd like me to know? (optional)
 
-I'm building a health programme for women. If you would like to know more,
-please share your details below.
+Thank you for your thoughtful input. If you'd like to hear when the programme
+launches, please leave your details below.
     Name
     Phone no / email id
 
@@ -161,15 +160,16 @@ her sheet and were supplied here: the form's title; the last sentence of the
 opening, which says the answers are anonymous unless she leaves her details;
 and the thank-you. The opening itself is her own message for the groups.
 
-Two small things were made consistent and nothing else was changed: "pick up
-to 3" is written the same way each time, and question 6 says "(optional)" as
-question 11 does.
+Three small things were made consistent and nothing else was changed: "pick
+up to 3" is written the same way each time (her sheet has "upto"), question 6
+says "(optional)" as question 10 does, and the line above the name says
+"programme", as her opening does, where her sheet has "program".
 
 ---
 
 ## How it got here
 
-Three versions in two days.
+Three versions in two days, and a fourth on 11 December.
 
 **Her first draft, 28 November.** Ten questions, a name and a phone number.
 
@@ -198,41 +198,77 @@ the review:
   whether she wanted to hear more, and price. The line promising that a number
   would be used for nothing else went with the rewording of the last part.
 
+**Her revision, 11 December.** Ten questions where there were eleven. Against
+29 November:
+
+- **Struggles (3)** now name what she wants as well as what is wrong: weight
+  management, wanting to build strength, wanting to feel good in her body.
+  Tiredness went, and "hormonal changes" became perimenopause or menopause.
+- **What gets in the way (4)** is about the work of it more than the clock:
+  difficulty eating healthily, not liking exercise, a gym or class that feels
+  intimidating. Tiredness went here too, and "family or work comes first"
+  became "not a priority for me" beside "no time after work and family".
+- **What worked (5)** adds dance or Zumba, and swimming.
+- **How she would most like to work on it (7)** names a yoga teacher rather
+  than a class, a health coach "focusing on holistic health", an app "at my
+  pace", and now has Other.
+- **What would make the difference (8)** is reworded towards the relationship:
+  someone truly invested, a plan around her life and goals, small baby steps,
+  a safe space with no judgement.
+- **Gone:** what would make six months "worth it". Its nearest signal is now
+  "weight management" in question 3.
+- **Exercise (9)** asks about a small group rather than a group.
+- **The line above the name** thanks her and says what the details are for:
+  hearing when the programme launches.
+
+Answers given to the 29 November questions cannot be added to these: four
+questions changed their options and one went.
+
 ---
 
 ## Making the form
 
 **As a Google Form.** `docs/survey/make-google-form.gs` builds the whole thing,
-with a spreadsheet for the answers. The steps are at the top of that file: sign
-in to the Google account that should own the answers, open script.new, paste,
-Run. That account is the practice's own Google account and no personal one
-(decided 28 November). If the browser is signed in to more than one Google
-account, a private window signed in to that one alone is the safe way.
+with a spreadsheet for the answers, or brings an existing form up to date. The
+steps are at the top of that file: sign in to the Google account that owns the
+form, paste the form's own /edit address into `EXISTING_FORM` to update it (or
+leave that empty to make a new one), open script.new, paste, Run. That account
+is the practice's own Google account and no personal one (decided 28
+November). If the browser is signed in to more than one Google account, a
+private window signed in to that one alone is the safe way.
 
-**The form made on 28 November is out of date.** It was built from the review's
-questions, in the practice's account, and was sent to nobody. Make a new one
-from the script and move the old form and its spreadsheet to the bin, so that
-the old link cannot be sent by mistake.
+**Updating the form that exists** keeps its link, so a link already sent
+still works and opens the new questions. The script refuses a form that has
+answers, because the new questions under old answers would make one sheet of
+two different surveys; it says so in the log and changes nothing. It replaces
+every question and gives the form a fresh answers spreadsheet, since the old
+sheet keeps a column for every old question. Move the old sheet to the bin
+afterwards. If there are answers worth keeping, leave that form as it is,
+stop it accepting answers, and make a new one.
 
-**What is known about the script against Google.** An earlier version ran once,
-on 28 November, from a desktop browser, and made its form without an error;
-that is the report of the session that ran it, and nothing in this
+**What is known about the script against Google.** An earlier version ran
+once, on 28 November, from a desktop browser, and made its form without an
+error; that is the report of the session that ran it, and nothing in this
 repository's build can reach Google to check it again. That run also showed
 that a second page for the name and number costs an extra click on an almost
-empty page, which is why everything is on one page now. The version here has
-not been run. It makes the calls that one made, less the second page, plus one
-new one: the sentence above the name is a "title and description" block.
-`node docs/survey/check.mjs` runs it against a stand-in, which catches a
-mistake in the questions or a mistyped call and nothing more. If Google stops
-on a line, the line number is all that is needed to fix it.
+empty page, which is why everything is on one page now. Updating in place
+(`FormApp.openByUrl`, deleting the items, a new destination) has not been run
+against Google. `node docs/survey/check.mjs` runs both paths against a
+stand-in, which catches a mistake in the questions or a mistyped call and
+nothing more. If Google stops on a line, the line number is all that is
+needed to fix it.
 
-After making the form, by hand:
+The log ends with four links. *For the website* is the form's full address
+(`https://docs.google.com/forms/d/e/.../viewform`), which is what the website
+needs; the short forms.gle link will not do there.
+
+After making or updating the form, by hand:
 
 1. Open the link on a phone and answer it twice, once leaving a name and once
    leaving nothing. Both should end on the same single *Submit*. Delete both
    answers afterwards, in the form's Responses tab **and** in the spreadsheet:
    deleting an answer in the form leaves its row in the sheet.
-2. On questions 3, 4, 8 and 9, open the three-dot menu and turn on *Shuffle
+2. On questions 3, 4 and 8, open the three-dot menu and turn on *Shuffle
    option order*. On a long list the first few options are picked more often,
    and shuffling evens that out. "Other" stays last.
 3. In Settings, check that email addresses are not collected and that "Limit
@@ -244,10 +280,32 @@ matches on them (*Where the answers go*, below).
 
 ---
 
+## On the website
+
+The website shows the form inside its own page, `/survey`
+(`website/src/survey.html`): Deepika's opening, the form, and the site's own
+header and footer, so someone who opens the link from a group can go on to
+read about the programme. The page exists only once the form's full address
+is set as `SURVEY_URL` (`website/README.md`); until then the site has no
+`/survey` and the home page does not mention it.
+
+- **The link to send** is then `https://projectyoubydeepika.com/survey`, once
+  the domain's DNS records are in. Until then it is the site's Vercel address
+  with `/survey` on the end.
+- **The answers still go to the form's spreadsheet.** The website stores
+  nothing: the form inside the page is Google's, served by Google.
+- **That page is the website's one exception** to having no scripts and no
+  third parties. It lets Google's form be shown inside it, and has one line of
+  script that brings the form's thank-you into view after *Submit*. Inside the
+  form, Google's own privacy policy applies, and the page says so.
+- **Sending the link makes the website public**, whatever robots.txt says.
+  Every line on it in Deepika's name has to be hers first
+  (`website/README.md`, *What the page says*).
+
 ## Sending it
 
 - **Her opening line** for the groups is the first four sentences of the form's
-  own opening, as she wrote it.
+  own opening, as she wrote it, then the website's `/survey` link.
 - If a group has rules about surveys or promotions, ask its admin first.
 - Say when it closes. A date gets answers sooner.
 - One reminder, two or three days in. Not a second.
@@ -293,7 +351,7 @@ Which of the two is Eshan's to say.
 
 Three things about how it reads:
 
-- It keeps the survey's eleven columns. From the name and the contact it keeps
+- It keeps the survey's ten questions and the name and contact. From the name and the contact it keeps
   only whether anything was left, never what. Every other column is dropped
   before anything is counted or shown.
 - It finds each column by a few words of its question, and counts an answer as

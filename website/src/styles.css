@@ -226,3 +226,25 @@ details a { text-underline-offset: 3px; }
 }
 
 .lost { padding-top: 18vh; padding-bottom: 18vh; }
+
+/* ------------------------------------------------------------------ survey */
+/* The line on the home page while a survey is open. */
+.notice { background: var(--green-tint); border-bottom: 1px solid var(--line); }
+.notice p { padding-block: 12px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.notice a { font-weight: 600; color: var(--green); text-underline-offset: 3px; white-space: nowrap; }
+
+.survey-head { padding: 44px 0 28px; }
+.survey-title { font-size: clamp(2rem, 4.6vw, 3rem); }
+.survey-head .lede { margin-top: 16px; }
+/* One screen tall, and the form scrolls inside it: after Submit its thank-you
+   is at the top of the frame, in view, with no script to move the page. */
+.survey-card { max-width: 760px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+.survey-frame { display: block; width: 100%; height: calc(100vh - 88px); height: calc(100svh - 88px); min-height: 560px; border: 0; background: var(--card); }
+@media (max-width: 639px) {
+  /* Edge to edge on a phone, where every pixel of width is a line of the form. */
+  .survey-card { margin-inline: -24px; border-radius: 0; border-inline: 0; }
+}
+.survey-after { max-width: 760px; margin: 16px auto 0; display: grid; gap: 6px; font-size: 14px; color: var(--ink-faint); }
+.survey-after a { color: var(--ink-soft); font-weight: 500; text-underline-offset: 3px; }
+.survey-about { padding-top: 64px; }
+@media (min-width: 960px) { .narrow-only { display: none; } }

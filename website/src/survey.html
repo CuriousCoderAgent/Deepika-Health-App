@@ -1,0 +1,127 @@
+{{#SURVEY_URL}}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deepika's two-minute survey — {{BRAND}}</title>
+  <meta name="description" content="Deepika is designing a health programme for women juggling work and family. Ten questions, about two minutes, to help shape it.">
+  {{^INDEXABLE}}<meta name="robots" content="noindex, nofollow">{{/INDEXABLE}}
+  <meta name="theme-color" content="#F7F4EE">
+  {{#PUBLIC_URL}}<link rel="canonical" href="{{PUBLIC_URL}}/survey">{{/PUBLIC_URL}}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A two-minute survey from Deepika">
+  <meta property="og:description" content="Help shape a health programme for women juggling work and family. Ten questions, about two minutes.">
+  {{#PUBLIC_URL}}<meta property="og:url" content="{{PUBLIC_URL}}/survey">
+  <meta property="og:image" content="{{PUBLIC_URL}}/og.png">
+  <meta name="twitter:card" content="summary_large_image">{{/PUBLIC_URL}}
+  <link rel="icon" href="/mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#survey">Skip to the survey</a>
+
+<!--
+  Deepika's survey, shown inside the site so that a link sent to a group opens
+  on the programme's own pages (docs/SURVEY.md, "On the website").
+
+  The questions are hers and live in the Google Form, which is made from
+  docs/survey/make-google-form.gs; nothing here repeats them. The words on this
+  page around the form are the site's, and say only what is true of it: the
+  form is Google's, and the answers go to Deepika.
+
+  This is the one page of the site that shows something from another company.
+  Its security headers (vercel.json) allow a frame from docs.google.com and
+  nothing else. It still runs no script: the form scrolls inside its own frame,
+  one screen tall, so its thank-you appears in view after Submit without any.
+-->
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="{{BRAND}} home">
+      <img class="mark" src="/mark.png" width="128" height="128" alt="">
+      <span>{{BRAND}}</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="/#promise">Her promise</a>
+      <a href="/#how">How it works</a>
+      <a href="/#app">The app</a>
+      <a href="/#coach">Deepika</a>
+      <a href="/#faq">Questions</a>
+    </nav>
+    <div class="top-actions">
+      <!-- On a phone the section links are hidden; this is the way into the site. -->
+      <a class="btn btn-small btn-quiet narrow-only" href="/#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="survey-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">A two-minute survey</p>
+      <h1 class="survey-title">Help shape what Deepika builds</h1>
+      <p class="lede">
+        She is designing a health programme for women juggling work and family,
+        and is asking what gets in the way. Ten questions. No name needed,
+        unless you'd like to hear when it launches.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="survey-card">
+      <iframe
+        id="survey"
+        class="survey-frame"
+        src="{{SURVEY_EMBED_URL}}"
+        title="Deepika's survey (a Google Form)"
+        loading="eager"
+      >Loading the survey…</iframe>
+    </div>
+    <div class="survey-after">
+      <p>Trouble with the form? <a href="{{SURVEY_URL}}">Open it on its own page</a>.</p>
+      <p>
+        The form is a Google Form, shown here from Google, so Google's own
+        privacy policy applies inside it. Your answers go to Deepika.
+      </p>
+    </div>
+  </div>
+
+  <section class="section survey-about" aria-labelledby="about-h">
+    <div class="wrap narrow">
+      <p class="eyebrow">While you're here</p>
+      <h2 id="about-h">What is {{BRAND}}?</h2>
+      <p class="section-lede">
+        One-to-one health coaching for women, with Deepika. Strength, energy,
+        sleep and food, a little at a time, around the life you actually have.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/#how">See how it works</a>
+        <a class="btn btn-quiet" href="/#promise">Her promise</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <p class="foot-brand">{{BRAND}}</p>
+      <p class="foot-note">Coaching, not medical care.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="{{APP_URL}}/privacy">Privacy</a>
+      {{#SUPPORT_EMAIL}}<a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>{{/SUPPORT_EMAIL}}
+    </nav>
+  </div>
+  <div class="wrap foot-fine">
+    <p>&copy; {{YEAR}} {{BRAND}}. This page shows a Google Form, and Google's own policies apply inside it. The rest of the site has no cookies and no analytics; its typefaces load from Google Fonts.</p>
+  </div>
+</footer>
+</body>
+</html>
+{{/SURVEY_URL}}

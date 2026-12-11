@@ -59,6 +59,9 @@
 </header>
 
 <main id="main">
+  {{#SURVEY_URL}}<div class="notice">
+    <p class="wrap">Deepika is asking women about their health and what gets in the way. <a href="/survey">Take her two-minute survey</a></p>
+  </div>{{/SURVEY_URL}}
 
   <!-- ---------------------------------------------------------------- hero -->
   <section class="hero">
@@ -452,6 +455,7 @@
       <a href="{{APP_URL}}">Sign in</a>
       <a href="{{APP_URL}}/privacy">Privacy</a>
       <a href="{{APP_URL}}/delete-account">Deleting your account</a>
+      {{#SURVEY_URL}}<a href="/survey">Deepika's survey</a>{{/SURVEY_URL}}
       {{#SUPPORT_EMAIL}}<a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>{{/SUPPORT_EMAIL}}
     </nav>
   </div>

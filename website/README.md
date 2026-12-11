@@ -1,8 +1,9 @@
 # Launch website
 
-A one-page public site to go live alongside the app. It is deliberately separate
-from the Next.js app: its own folder, no framework, no dependencies, no scripts,
-no cookies, no analytics. It can live on its own domain and be deployed (or
+A one-page public site to go live alongside the app, and a second page for
+Deepika's survey while it is open. It is deliberately separate from the
+Next.js app: its own folder, no framework, no dependencies, no scripts, no
+cookies, no analytics. It can live on its own domain and be deployed (or
 broken) without touching the app that holds members' data.
 
 Since 28 November 2026 the page is about Deepika's programme first and the app
@@ -13,10 +14,11 @@ sentence.
 
 ```
 website/
-  site.config.json   the few values that change: brand, programme, URLs, Play link
+  site.config.json   the few values that change: brand, programme, URLs, Play link,
+                     the survey's form
   build.mjs          fills the {{PLACEHOLDERS}} in src/ and writes dist/
-  src/               index.html, styles.css, favicon, og.png, robots, sitemap,
-                     and shot-*.webp, four real screens of the app
+  src/               index.html, survey.html, styles.css, favicon, og.png, robots,
+                     sitemap, and shot-*.webp, four real screens of the app
   vercel.json        build command, output folder, strict security headers
   scripts/make-og.mjs     redraws src/og.png (only if the line or the look changes)
   scripts/make-shots.mjs  photographs the four screens from the running app
@@ -52,6 +54,7 @@ project (they override `site.config.json`, so nothing needs committing):
 | `WEBSITE_APP_URL` | the app's domain changes | Where every "Open the app" and the privacy / delete-account links point. |
 | `WEBSITE_BRAND` | the name is chosen | The product name: the wordmark, the page title and the footer. |
 | `WEBSITE_PROGRAMME` | Deepika names her programme differently, or not at all | What her programme is called on the page. It is "Project You" in `site.config.json`, her own name for it. Set it to an empty value and the page names nothing. No sentence uses this and the brand together, so the two can also be the same word. |
+| `WEBSITE_SURVEY_URL` | Deepika's survey is open | Makes `/survey`, a page with her Google Form inside it, and adds a line about it at the top of the home page and a link in the footer. It must be the form's full address, `https://docs.google.com/forms/d/e/.../viewform`, which the form script's log gives as *For the website*; the build refuses a forms.gle link. Empty it when the survey closes and the page and both mentions go. See *The survey page* below. |
 | `WEBSITE_ENQUIRY_URL` | there is somewhere for a woman to ask for a place | Turns every "Open the app" button into **Ask for a place**, pointing here, and adds a quiet "Sign in" for members. Any `https://` address: a WhatsApp link (`https://wa.me/...`), a form, a booking page. Left empty, the buttons open the app, where anyone can create an account. |
 
 The build stops with a clear message if a URL is malformed rather than
@@ -103,6 +106,30 @@ with it.
   shows the product's name, and none of the four shows words written as
   Deepika's.
 
+## The survey page
+
+`/survey` shows Deepika's survey inside the site, so a link sent to a group
+opens on the programme's own pages and a woman who has answered can read about
+it. The questions are not on the page: they are the Google Form's, made from
+`docs/survey/make-google-form.gs`, and the answers go to the form's
+spreadsheet. The site stores nothing. `docs/SURVEY.md` has the rest.
+
+It is the one exception to the site having no third parties. Its headers
+(`vercel.json`) let it show a frame from `docs.google.com` and nothing else;
+every other address keeps the strict policy, which allows no frames at all.
+Inside the frame Google's own privacy policy applies, and the page and its
+footer say so. It still runs no script of its own: the frame is one screen
+tall and the form scrolls inside it, so after *Submit* the form's thank-you
+is at the top of the frame, in view, without anything moving the page.
+
+The words around the form are the site's, and say only what is true: what
+Deepika is asking and why, ten questions, no name needed, the form is
+Google's, the answers go to her.
+
+Sending its link makes the whole site public, `noindex` or not. Everything in
+*Things a person should do before launch* that is about Deepika's words
+applies before the first link goes to a group.
+
 ## What the site deliberately does not do
 
 - No testimonials, member counts, ratings or "as seen in" — there is no real one
@@ -117,5 +144,6 @@ with it.
 - It does not restate the privacy policy. It summarises it and links to the real
   one in the app, so the two cannot drift apart.
 
-The only third party the page contacts is Google Fonts, for the typefaces; the
-footer says so.
+The only third party the home page contacts is Google Fonts, for the
+typefaces; the footer says so. The survey page also shows Google's form, and
+its footer says that too.

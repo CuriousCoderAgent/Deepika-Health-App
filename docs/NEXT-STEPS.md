@@ -285,6 +285,24 @@ this repository, with `mobile` as its base directory.
 
 ---
 
+## 4a. Deepika's survey, revised 11 December
+
+Her revised questions are in `docs/survey/make-google-form.gs`, and the
+website has a page for the form, `/survey`, that appears once the form's
+address is set (`docs/SURVEY.md`, *Making the form* and *On the website*).
+
+1. **Update the form** (whoever signs in to the practice's Google account):
+   paste the form's /edit address into `EXISTING_FORM` at the top of the
+   script, then run it at script.new. It keeps the form's link, and refuses if
+   the form already has answers. Then the three checks by hand in
+   *Making the form*.
+2. **Send Claude the line *For the website* from the script's log.** It goes in
+   as `SURVEY_URL`, and `/survey` appears on the next deploy.
+3. **Deepika reads the website** before the link goes out: sending it makes
+   the whole site public (`website/README.md`, *What the page says*).
+4. **The link to send** is `https://projectyoubydeepika.com/survey` once the
+   domain's DNS records are in (section 4).
+
 ## 5. Small things waiting on the owner
 
 Not in `docs/LAUNCH-CHECKLIST.md`, or easy to lose there.

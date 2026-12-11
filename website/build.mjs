@@ -1,5 +1,7 @@
 /**
  * Builds the static site: fills the {{PLACEHOLDERS}} in src/ and writes dist/.
+ * Each .html in src/ is a page (index, survey, 404); one that renders to
+ * nothing is left out, which is how /survey exists only once SURVEY_URL is set.
  *
  * No dependencies and no framework on purpose. The site is one page of HTML and
  * one stylesheet, and the only things that change between "preview" and
@@ -49,12 +51,20 @@ if (vars.PLAY_URL && !vars.PLAY_URL.startsWith("https://play.google.com/"))
   problems.push("PLAY_URL, when set, must be a https://play.google.com/ link.");
 if (vars.SUPPORT_EMAIL && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vars.SUPPORT_EMAIL))
   problems.push("SUPPORT_EMAIL is not a valid address.");
+// The form's full address, as the script's log gives it "For the website". A
+// forms.gle short link redirects, and cannot be shown inside the page.
+const SURVEY_FORM = /^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform(?:[?#].*)?$/;
+if (vars.SURVEY_URL && !SURVEY_FORM.test(vars.SURVEY_URL))
+  problems.push("SURVEY_URL, when set, must be the form's full address: https://docs.google.com/forms/d/e/.../viewform (not a forms.gle link).");
 if (problems.length) {
   console.error("Build stopped:\n - " + problems.join("\n - "));
   process.exit(1);
 }
 vars.APP_URL = vars.APP_URL.replace(/\/+$/, "");
 vars.PUBLIC_URL = vars.PUBLIC_URL.replace(/\/+$/, "");
+// Whatever followed the address (?usp=..., a #) is dropped; the frame asks for the embedded view.
+vars.SURVEY_URL = vars.SURVEY_URL.replace(/[?#].*$/, "");
+vars.SURVEY_EMBED_URL = vars.SURVEY_URL ? `${vars.SURVEY_URL}?embedded=true` : "";
 
 const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -102,4 +112,5 @@ if (!vars.PROGRAMME) console.log("Note: PROGRAMME is empty — the page does not
 if (!vars.COACH_PHOTO) console.log("Note: no src/deepika.jpg — her section has no photograph.");
 if (!vars.PLAY_URL) console.log("Note: PLAY_URL is empty — the page says the Android app is coming soon.");
 if (!vars.SUPPORT_EMAIL) console.log("Note: SUPPORT_EMAIL is empty — no contact address is shown.");
+if (!vars.SURVEY_URL) console.log("Note: SURVEY_URL is empty — there is no /survey page, and the home page does not mention one.");
 console.log(`Built ${vars.BRAND} → ${out}`);
