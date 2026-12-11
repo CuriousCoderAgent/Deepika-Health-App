@@ -16,8 +16,10 @@ records, commit messages.
 **The logo is Deepika's, and it is the only one** (`brand/project-you-logo.png`:
 "Project You by Deepika — Your journey to better health."). It is never
 redrawn, recoloured or replaced with another mark. Every icon and image of it
-is made from that file by `brand/make-assets.mjs`, which only scales it, or
-takes the figure above the lettering for icons too small to read it.
+is made from that file by `brand/make-assets.mjs`, which only scales it, takes
+the figure above the lettering for icons too small to read it, or lifts it off
+its white for a page (the white made transparent, nothing else touched). App
+icons keep the white; on a page the logo sits on the page itself.
 
 The App Store already has apps called "Project You", so both store listings
 use the logo's own line, "Project You by Deepika"; the name on screen and under

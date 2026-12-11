@@ -44,11 +44,12 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        {/* Deepika's logo, exactly as she made it (brand/). This screen is
-            white, the colour the logo was made on. */}
+        {/* Deepika's logo, exactly as she made it, lifted off its white so it
+            sits on the screen itself (brand/make-assets.mjs). */}
         <Image
           source={require("../../assets/logo.png")}
           style={styles.logo}
+          resizeMode="contain"
           accessibilityRole="header"
           accessibilityLabel="Project You by Deepika. Your journey to better health."
         />
@@ -141,7 +142,9 @@ function Field(props: {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 40 },
-  logo: { alignSelf: "center", width: 240, height: 240 },
+  // The logo's own shape, trimmed to the drawing (brand/make-assets.mjs): 720 × 601.
+  // A size in numbers and "contain", so no screen can crop it.
+  logo: { alignSelf: "center", width: 260, height: 217 },
   lede: { textAlign: "center", color: color.inkSoft, marginTop: 10, marginBottom: 18 },
   fieldLabel: { fontFamily: font.medium, fontSize: 15, marginBottom: 6 },
   input: {

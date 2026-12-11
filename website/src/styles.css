@@ -54,8 +54,8 @@ a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 20; background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-row { display: flex; align-items: center; gap: 20px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 1.35rem/1 var(--display); }
-/* The figure from Deepika's logo (brand/make-assets.mjs). Its white is multiplied into the page. */
-.mark { width: 40px; height: 40px; mix-blend-mode: multiply; }
+/* The figure from Deepika's logo, lifted off its white (brand/make-assets.mjs). */
+.mark { width: 40px; height: 40px; }
 .links { display: none; margin-left: auto; gap: 22px; }
 .links a { font-size: 15px; color: var(--ink-soft); text-decoration: none; padding: 10px 2px; }
 .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }

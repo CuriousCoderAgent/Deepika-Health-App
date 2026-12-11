@@ -25,7 +25,8 @@ import { firstName } from "../today";
 import { Button, Txt } from "../ui";
 
 const TOTAL_STEPS = 6;
-const MARK = require("../../assets/icon.png");
+// The figure from Deepika's logo, lifted off its white (brand/make-assets.mjs).
+const MARK = require("../../assets/figure.png");
 
 type Props = { doc: MemberDoc; change: (c: Change) => Promise<boolean> };
 
@@ -118,7 +119,7 @@ export function FirstRun({ doc, change }: Props) {
         {step === 0 && (
           <View>
             {/* The figure from Deepika's logo (brand/). */}
-            <Image source={MARK} style={styles.mark} accessibilityIgnoresInvertColors />
+            <Image source={MARK} style={styles.mark} resizeMode="contain" accessibilityIgnoresInvertColors />
             <Txt variant="display" style={{ marginTop: 20 }} accessibilityRole="header">
               Welcome, {firstName(doc)}.
             </Txt>
@@ -411,7 +412,7 @@ const styles = StyleSheet.create({
   bars: { flex: 1, flexDirection: "row", gap: 6 },
   bar: { flex: 1, height: 4, borderRadius: 2 },
   page: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 32 },
-  mark: { width: 64, height: 64, borderRadius: 16, marginTop: 12 },
+  mark: { width: 72, height: 72, marginTop: 8, marginLeft: -10 },
   badge: {
     width: 48,
     height: 48,

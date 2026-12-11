@@ -74,19 +74,17 @@ export default async function Home(props: {
 
       <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-14">
         <header className="animate-rise text-center">
-          {/* Deepika's logo, exactly as she made it (brand/), on the white it
-              was made on. A plain <img>: next/image stays off (CLAUDE.md,
-              "Two doors stay shut"). */}
-          <div className="card mx-auto w-60 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/logo.webp"
-              alt="Project You by Deepika. Your journey to better health."
-              width={512}
-              height={512}
-              className="block h-auto w-full"
-            />
-          </div>
+          {/* Deepika's logo, exactly as she made it, lifted off its white so
+              it sits on the page itself (brand/make-assets.mjs). A plain
+              <img>: next/image stays off (CLAUDE.md, "Two doors stay shut"). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo.webp"
+            alt="Project You by Deepika. Your journey to better health."
+            width={512}
+            height={427}
+            className="mx-auto block h-auto w-64"
+          />
           <h1 className="sr-only">{BRAND}</h1>
           {/* Deliberately names no age and no gender. The practice is built
               around women in midlife and the coaching reflects that, but the

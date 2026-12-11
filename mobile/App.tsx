@@ -35,8 +35,6 @@ import { unreadFromCoach } from "../lib/thread";
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const CACHE = "project-you:record";
-/** The white Deepika's logo was made on, so the sign-in screen shows no edge round it. */
-const LOGO_WHITE = "#FEFEFE";
 type Phase = "loading" | "signedOut" | "in";
 type Tab = "today" | "coach" | "you";
 
@@ -137,7 +135,7 @@ function Shell() {
 
   if (phase === "signedOut" || !doc) {
     return (
-      <SafeAreaView style={[styles.app, { backgroundColor: LOGO_WHITE }]}>
+      <SafeAreaView style={styles.app}>
         <StatusBar style="dark" />
         <SignIn onSignedIn={refresh} />
       </SafeAreaView>

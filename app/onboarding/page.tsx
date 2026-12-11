@@ -149,7 +149,7 @@ export default function Onboarding() {
           <div className="animate-rise pt-6">
             {/* The figure from Deepika's logo (brand/). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-192.png" alt="" width={56} height={56} className="h-14 w-14 rounded-2xl shadow-card" />
+            <img src="/brand/figure.webp" alt="" width={192} height={192} className="-ml-2 h-16 w-16" />
             <h1 className="mt-5 font-display text-[1.75rem] leading-tight">
               Welcome, {m.name.split(" ")[0]}.
             </h1>
