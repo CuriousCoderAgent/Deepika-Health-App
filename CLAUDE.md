@@ -264,6 +264,9 @@ lib/
   workoutLog.ts             One record per session and day; saving again corrects
                             it, and when that counts as a new pain flag
   starterPlan.ts            The 12-week plan a new member starts on
+  memberOps.ts              A member's own changes, as pure functions: the store
+                            applies them, and so does the server for the phone
+                            app (app/api/member/ops, checked by memberOpsInput.ts)
   privacy.ts                What a member may read/write of her own document
   foodParse.ts              "2 rotis and dal" → entries she checks; a word matcher, not AI
   reminders.ts              When a check-in reminder goes out and what it says (pure)
@@ -293,6 +296,8 @@ components/
                             the one-time offers on Today after a check-in
   MemberName.tsx            A member's name in the console, or her initials
   GoogleConnection.tsx      Connect / disconnect Google, on Your account
+mobile/                     The members' phone app (Expo, ADR-002): its own package,
+                            checks and README. Deepika's console stays on the web
 tests/
   logic.test.mjs            The rules with no browser: dates, the daily plan,
                             the Radar, privacy (npm run test:logic)

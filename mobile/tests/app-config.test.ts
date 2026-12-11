@@ -1,0 +1,44 @@
+/** The app's settings, and the guard on the identifiers that cannot be taken back. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+const appJson = JSON.parse(readFileSync(new URL("../app.json", import.meta.url), "utf8"));
+const withGuard = require("../app.config.js");
+const BRAND = /BRAND = "([^"]+)"/.exec(readFileSync(new URL("../../lib/brand.ts", import.meta.url), "utf8"))?.[1];
+
+const build = (profile: string | undefined) => {
+  const before = process.env.EAS_BUILD_PROFILE;
+  if (profile === undefined) delete process.env.EAS_BUILD_PROFILE;
+  else process.env.EAS_BUILD_PROFILE = profile;
+  try {
+    return withGuard({ config: appJson.expo });
+  } finally {
+    if (before === undefined) delete process.env.EAS_BUILD_PROFILE;
+    else process.env.EAS_BUILD_PROFILE = before;
+  }
+};
+
+test("the app is called what the website calls it", () => {
+  assert.equal(appJson.expo.name, BRAND);
+});
+
+test("until Eshan confirms the identifiers, only an unsigned Simulator build is allowed", () => {
+  assert.equal(build(undefined).name, BRAND, "running the app locally is not a build");
+  assert.equal(build("simulator").name, BRAND);
+  for (const profile of ["development", "preview", "production"]) {
+    assert.throws(() => build(profile), /not confirmed/, profile);
+  }
+});
+
+test("the simulator profile really is unsigned: an iOS Simulator build", () => {
+  const eas = JSON.parse(readFileSync(new URL("../eas.json", import.meta.url), "utf8"));
+  assert.equal(eas.build.simulator.ios.simulator, true);
+});
+
+test("no permission is asked for that the app does not use", () => {
+  assert.deepEqual(appJson.expo.android.permissions ?? [], []);
+  assert.equal(JSON.stringify(appJson).includes("UsageDescription"), false, "no camera, photos, location or health prompts");
+});
