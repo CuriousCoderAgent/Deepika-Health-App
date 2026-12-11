@@ -253,11 +253,14 @@ It replaces the web wrapper for Android, which is retired.
 
 **Waiting on Eshan:**
 
-1. **The domain.** He chooses one and buys it; the options and prices are in
-   the conversation of 11 December. The bundle ID and package name follow it.
-2. **His yes to those two identifiers.** They are permanent once used in a
-   store, so nothing goes to a store, and nothing is signed for iOS, before it.
-3. **A support address on the domain** for both listings.
+1. **The domain's DNS.** projectyoubydeepika.com is bought (11 December) and
+   attached in Vercel: the website at the bare address, the web app at `app.`.
+   It opens once four records are added in Cloudflare (A `@` 216.198.79.1 and
+   64.29.17.1, CNAME `www` and `app` to the values Vercel shows), with the
+   proxy off.
+2. **The app ID is settled:** `com.projectyoubydeepika.app` on both stores.
+3. **A support address on the domain** for both listings: Cloudflare Email
+   Routing, `support@projectyoubydeepika.com` to an inbox he reads.
 4. **Later, an Apple key for Sign in with Apple**, which he makes and keeps.
    It never goes into chat.
 

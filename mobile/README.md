@@ -55,11 +55,10 @@ by address; `localhost` only means this computer.
 | `preview` | An internal build to share with testers | Yes, on iOS |
 | `production` | The store builds, for TestFlight and Play internal testing | Yes |
 
-The bundle ID and package name in `app.json` (`com.projectyouapp.member`) are
-**not confirmed**: they follow the domain, and they are permanent once a store
-has seen them. Until Eshan confirms them, `app.config.js` stops every profile
-except `simulator`, which Apple never sees. Confirming them is one change:
-write them into `app.json` and set `IDENTIFIERS_CONFIRMED` to true.
+The bundle ID and package name, `com.projectyoubydeepika.app` on both stores,
+were settled on 11 December 2026 and are permanent once a store has seen them.
+`app.config.js` holds a guard that, switched back on, stops every profile but
+`simulator`; it is off now that they are settled.
 
 EAS builds from GitHub, so the Expo project `project-you` (account
 `curiouscoderagent`, the same as FitRocks) has to exist and be connected to

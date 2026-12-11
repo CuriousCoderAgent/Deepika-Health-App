@@ -23,9 +23,10 @@ The App Store already has apps called "Project You", so both store listings
 use the logo's own line, "Project You by Deepika"; the name on screen and under
 the icon stays Project You. The app is going to both stores as a native app,
 with the website on its own domain, projectyoubydeepika.com
-(`docs/decisions/ADR-002-native-apps.md`). Its bundle ID and package name are
-permanent once used in a store, so nothing is recorded in a store, uploaded or
-signed for iOS until Eshan has confirmed them.
+(`docs/decisions/ADR-002-native-apps.md`). Its bundle ID and package name,
+`com.projectyoubydeepika.app` on both stores, were settled on 11 December 2026
+and are permanent once a store has seen them. Nothing goes to store review
+without Eshan's yes.
 
 **Deepika is the coach, not a brand inside the app.** Her name is on the logo
 ("by Deepika") by her own choice; inside the app, every line of copy naming her

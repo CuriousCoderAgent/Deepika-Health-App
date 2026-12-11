@@ -3,13 +3,14 @@
  *
  * The bundle ID and package name in app.json are permanent once a store has
  * seen them, and Apple ties a bundle ID to the developer account at the first
- * signed build. Eshan has not confirmed them yet (docs/decisions/ADR-002-native-apps.md),
- * so until he has, only the "simulator" profile builds: an iPhone Simulator
- * build, which is never signed and which Apple never sees. Any other profile
- * stops here with the reason. Set IDENTIFIERS_CONFIRMED to true in the same
- * change that writes the confirmed identifiers into app.json.
+ * signed build. While they were undecided, only the "simulator" profile could
+ * build. They were settled on 11 December 2026: com.projectyoubydeepika.app,
+ * the reverse of the domain, decided by Claude on Eshan's instruction to take
+ * the remaining decisions that night (docs/decisions/ADR-002-native-apps.md).
+ * If they ever have to change before the first upload to a store, set this
+ * back to false in the same change, so nothing is signed with the old ones.
  */
-const IDENTIFIERS_CONFIRMED = false;
+const IDENTIFIERS_CONFIRMED = true;
 
 module.exports = ({ config }) => {
   const profile = process.env.EAS_BUILD_PROFILE;

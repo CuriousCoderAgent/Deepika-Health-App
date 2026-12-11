@@ -25,11 +25,11 @@ test("the app is called what the website calls it", () => {
   assert.equal(appJson.expo.name, BRAND);
 });
 
-test("until Eshan confirms the identifiers, only an unsigned Simulator build is allowed", () => {
-  assert.equal(build(undefined).name, BRAND, "running the app locally is not a build");
-  assert.equal(build("simulator").name, BRAND);
-  for (const profile of ["development", "preview", "production"]) {
-    assert.throws(() => build(profile), /not confirmed/, profile);
+test("the identifiers are the settled ones, the domain reversed, the same on both stores", () => {
+  assert.equal(appJson.expo.ios.bundleIdentifier, "com.projectyoubydeepika.app");
+  assert.equal(appJson.expo.android.package, "com.projectyoubydeepika.app");
+  for (const profile of [undefined, "simulator", "development", "preview", "production"]) {
+    assert.equal(build(profile).name, BRAND, String(profile));
   }
 });
 

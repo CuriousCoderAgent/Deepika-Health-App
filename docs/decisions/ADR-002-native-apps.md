@@ -80,11 +80,10 @@ characters of the 30 allowed). The name on screen and under the icon stays
 "Project You".
 
 The **bundle ID** (Apple) and **package name** (Google) are permanent once
-used in a store, and Apple ties the bundle ID to the developer account at
-the first signed build. They follow the domain, reversed, and are chosen
-with it. Until Eshan confirms them there is no store record, no upload and
-no signed iOS build. An Android development build on his own phone can use
-a placeholder.
+used in a store. They are `com.projectyoubydeepika.app` on both, the domain
+reversed: decided on 11 December 2026 by Claude, on Eshan's instruction that
+night to take the remaining decisions. Nothing goes to store review without
+his yes.
 
 ## Order of work
 
