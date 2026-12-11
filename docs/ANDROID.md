@@ -13,9 +13,15 @@ points at — need a new bundle uploaded.
 
 Two values are effectively permanent. Get them right before the first upload.
 
-**Package name — `in.bharosa.app`.** Cannot be changed after publishing, ever.
-A different package is a different app, with its own listing, its own reviews
-and its own install base.
+**Package name — `in.bharosa.app`, for now.** Cannot be changed after
+publishing, ever. A different package is a different app, with its own
+listing, its own reviews and its own install base. It carries the working
+name, so it changes in the one-pass rename (`CLAUDE.md`), and nothing goes to
+Play before that, not even a test. On 11 December 2026 another app, not built
+from this repository, was seen calling itself "Bharosa Wellness", so this one
+cannot go out as Bharosa at all. The address that vouches for the app
+(`/.well-known/assetlinks.json`, `lib/assetLinks.ts`) reads the package from
+the same file the bundle is built from, so the rename changes it in one place.
 
 **Host — `deepika-health-app.vercel.app`.** This is the domain the app opens
 and the domain that has to vouch for it. It *can* change later, but doing so
@@ -37,6 +43,11 @@ than the previous one). Leave them blank to use what is in the manifest.
 
 The job produces `app-release-bundle.aab` as a downloadable artifact.
 
+Checked 11 December 2026: the current Bubblewrap (1.28.1) builds for Android
+16, API level 36, which Play has required of new apps since 31 August 2026.
+The workflow installs the newest Bubblewrap on every run, so if Play ever
+refuses a bundle over its target level, that is the first thing to look at.
+
 It runs in CI rather than on a laptop because GitHub's runners already carry
 the Android SDK, and because a release build should be reproducible from a
 commit rather than from whatever happens to be installed on one machine.
@@ -44,7 +55,8 @@ commit rather than from whatever happens to be installed on one machine.
 ### Signing
 
 Before the first real upload, generate an upload key **on your own machine**
-and keep it somewhere safe:
+and keep it somewhere safe. Nothing in it depends on the product's name, so it
+can be made before the name is chosen:
 
 ```bash
 keytool -genkeypair -v \
@@ -79,7 +91,9 @@ means losing it is a support ticket rather than the end of the app.
 
 ### 1. Create the app
 
-Name **Bharosa**, category **Health & Fitness**, free.
+Under the chosen name, category **Health & Fitness**, free. The listing shows
+the Play account's developer name beside the app's, so publish from an account
+whose name suits Deepika's practice.
 
 ### 2. Upload the bundle
 
@@ -103,8 +117,8 @@ and redeploy. Confirm at
 `https://deepika-health-app.vercel.app/.well-known/assetlinks.json` — it should
 list the fingerprint rather than returning `[]`.
 
-Also set `ANDROID_PACKAGE_NAME` if the package ever differs from the default
-in `app/.well-known/assetlinks.json/route.ts`.
+The package name in it comes from `android/twa-manifest.json`, so there is
+nothing else to set.
 
 ### 4. The forms that will hold you up
 
@@ -114,26 +128,27 @@ Mandatory.
 **Account deletion URL** — `https://deepika-health-app.vercel.app/delete-account`.
 Mandatory for any app offering account creation, and checked by reviewers.
 
-**Data safety.** Declare honestly, because it is compared against what the app
-does:
+**Data safety, the health apps declaration, content rating and app access**
+are answered question by question in `docs/PLAY-LISTING.md` → *App content*.
+Data safety above all is compared against what the app does, so when a feature
+changes, the answers change with it.
 
-| Question | Answer |
-| --- | --- |
-| Collects personal info | Yes — name, username, and answers given at sign-up |
-| Collects health info | **Yes** — check-ins, symptoms, workouts, food, uploaded report values |
-| Data encrypted in transit | Yes |
-| Users can request deletion | Yes, in-app and at the URL above |
-| Shared with third parties | No |
-| Used for advertising | No |
-| Collects location, contacts, photos | No |
+### 5. From a closed test to production
 
-**Health apps declaration.** Bharosa is a coaching and fitness app, not a
-medical device, and it neither diagnoses nor interprets results. Say so
-plainly — the app's own copy says the same thing, and a reviewer comparing the
-two should find them agreeing.
+A personal Play account made after 13 November 2023 cannot publish straight to
+production. It first runs a **closed test with at least 12 testers, opted in
+for 14 days in a row**, then applies for production access from the Play
+Console dashboard. Google usually answers within a week, and the production
+release is reviewed after that. Organization accounts are exempt. Google's
+page: https://support.google.com/googleplay/android-developer/answer/14151465
 
-**Content rating questionnaire.** Answer it as the general-audience wellness
-app it is.
+The pilot is that test. Pilot members with Android phones give Deepika the
+Google address their phone's Play Store uses; it goes into the closed test's
+list of testers in Play Console, never into this repository, and each of them
+opens the opt-in link and installs. Members on iPhones are not testers: they
+use the web app from the Home Screen. If fewer than twelve are on Android,
+friends or family with Android phones make up the number, and they have to
+stay opted in for all fourteen days.
 
 ---
 
@@ -158,11 +173,14 @@ testing, if a tester will install it — until the name is chosen. See `CLAUDE.m
 access* asks for credentials, because the app is behind a sign-in. Create an
 ordinary member account for this (sign up normally, with the join code if one is
 set) and give those details there. It will appear in Deepika's console like any
-other member; name it so she knows it is the reviewer.
+other member; name it so she knows it is the reviewer. Never give Google
+Deepika's own sign-in: her console holds every member's records.
 
-**Store listing assets are not made.** Play needs a 512×512 icon, a 1024×500
-feature graphic and at least two phone screenshots. They show the product name,
-so make them after it is chosen. Copy to start from is in `docs/PLAY-LISTING.md`.
+**Two store graphics wait for the name.** The phone screenshots are made
+(`android/store/`, four at 1080 × 1920, from the fictional sample member, with
+no name in them). The 512 × 512 icon and the 1024 × 500 feature graphic show
+the name or its mark, so they come after it. Copy to start from is in
+`docs/PLAY-LISTING.md`.
 
 **Password recovery is coach-mediated.** There is no email service, so Deepika
 sets a temporary password from the member's page. That is fine for a coached

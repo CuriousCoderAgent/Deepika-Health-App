@@ -245,7 +245,40 @@ looking again at six weeks and three months (F3).
 
 ---
 
-## 4. Small things waiting on the owner
+## 4. Google Play
+
+**Waiting on:** the name (A1 in section 1), and Eshan: which Play account
+publishes the app, the support address, and the upload key.
+
+Everything that does not need the name is ready: the build, which targets the
+Android version Play now requires; the four phone screenshots
+(`android/store/`); and Play's forms answered question by question
+(`docs/PLAY-LISTING.md` → *App content*). `docs/ANDROID.md` has the steps. An
+app calling itself "Bharosa Wellness" was on Eshan's phone on 11 December, not
+built from this repository, so this app cannot go out under its working name,
+even to testers.
+
+1. **The name**, then the one-pass rename in `CLAUDE.md`, package ID included.
+2. **The upload key**, made on Eshan's computer and added to GitHub as three
+   secrets (`docs/ANDROID.md` → *Signing*). It does not depend on the name, so
+   it can be done now.
+3. **Which Play account.** Its developer name shows on the listing next to the
+   app's. A personal account made after November 2023 has to run the test in
+   step 6 first; an organization account does not, but needs a D-U-N-S number.
+4. **The support address** (`SUPPORT_EMAIL`): Play shows it on the listing, and
+   the privacy and deletion pages show it once it is set.
+5. **Build, create the app, fill in the forms**: GitHub → Actions → *Android
+   build*, then Play Console.
+6. **The pilot is the closed test**: at least 12 testers with Android phones,
+   opted in for 14 days in a row. Their Google addresses go into Play Console,
+   not into this repository. Members on iPhones use the web app from the Home
+   Screen.
+7. **Production**: apply after the 14 days; Google usually answers within a
+   week, then reviews the release.
+
+---
+
+## 5. Small things waiting on the owner
 
 Not in `docs/LAUNCH-CHECKLIST.md`, or easy to lose there.
 
@@ -266,7 +299,7 @@ Not in `docs/LAUNCH-CHECKLIST.md`, or easy to lose there.
 
 ---
 
-## 5. Offered, not started
+## 6. Offered, not started
 
 Each needs a yes.
 

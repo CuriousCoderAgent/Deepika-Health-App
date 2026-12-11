@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { assetLinks } from "@/lib/assetLinks";
 
 /**
  * Digital Asset Links — how Android verifies that this website and the Play
@@ -11,7 +12,9 @@ import { NextResponse } from "next/server";
  * The fingerprint comes from the key Google signs the app with, which only
  * exists after the first upload to the Play Console — so this reads it from an
  * environment variable rather than being hardcoded. That means enabling the
- * Android app is a variable and a redeploy, not a code change.
+ * Android app is a variable and a redeploy, not a code change. The package
+ * name comes from android/twa-manifest.json, the file the bundle is built
+ * from (lib/assetLinks.ts).
  *
  * Play Console → Test and release → Setup → App signing → "App signing key
  * certificate" → SHA-256 certificate fingerprint. Not the upload key; the app
@@ -20,27 +23,8 @@ import { NextResponse } from "next/server";
  */
 export const dynamic = "force-dynamic";
 
-const PACKAGE = process.env.ANDROID_PACKAGE_NAME || "app.vercel.deepika_health_app.twa";
-
 export function GET() {
-  const fingerprints = (process.env.ANDROID_CERT_SHA256 || "")
-    .split(/[\s,]+/)
-    .map((f) => f.trim().toUpperCase())
-    .filter((f) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(f));
-
-  // An empty array is the honest answer before the app exists: it says "no
-  // Android app is authorised for this domain" rather than claiming one is and
-  // failing verification with a malformed entry.
-  const body = fingerprints.map((fp) => ({
-    relation: ["delegate_permission/common.handle_all_urls"],
-    target: {
-      namespace: "android_app",
-      package_name: PACKAGE,
-      sha256_cert_fingerprints: [fp],
-    },
-  }));
-
-  return NextResponse.json(body, {
+  return NextResponse.json(assetLinks(process.env.ANDROID_CERT_SHA256), {
     headers: {
       "Content-Type": "application/json",
       // Chrome re-checks this; a long cache would strand a fingerprint change.

@@ -27,6 +27,7 @@ const dv = require("../.test-build/lib/dayView.js");
 const wl = require("../.test-build/lib/workoutLog.js");
 const google = require("../.test-build/lib/google.js");
 const auth = require("../.test-build/lib/auth.js");
+const links = require("../.test-build/lib/assetLinks.js");
 
 // ---------------------------------------------------------------- fixtures
 /** Every source file under a folder, as [path, text]. */
@@ -1321,4 +1322,20 @@ test("the one call to Google: a token comes back, or nothing does", async () => 
     assert.equal(await google.exchangeCode(config, given), null, "nobody there at all");
     console.error = quiet;
   }
+});
+
+// ---------------------------------------------------------------- Android
+test("the asset links name the package the Android bundle is built from", () => {
+  // From August to December 2026 they named one nothing was built as, and
+  // setting the fingerprint alone would have left the URL bar in the app.
+  const built = JSON.parse(readFileSync(new URL("../android/twa-manifest.json", import.meta.url), "utf8")).packageId;
+  const fp = Array.from({ length: 32 }, (_, i) => (i * 7).toString(16).padStart(2, "0")).join(":");
+  const [statement, ...rest] = links.assetLinks(` ${fp} `);
+  assert.equal(rest.length, 0);
+  assert.equal(statement.target.package_name, built);
+  assert.deepEqual(statement.target.sha256_cert_fingerprints, [fp.toUpperCase()]);
+  assert.deepEqual(statement.relation, ["delegate_permission/common.handle_all_urls"]);
+  assert.equal(links.assetLinks(`${fp},${fp}`).length, 2);
+  assert.deepEqual(links.assetLinks(undefined), [], "no fingerprint yet: no app is vouched for");
+  assert.deepEqual(links.assetLinks("AB:CD"), [], "a malformed fingerprint is left out, not published");
 });

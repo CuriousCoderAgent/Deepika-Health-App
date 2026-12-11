@@ -75,7 +75,6 @@ three — see *Known limits* in `docs/LAUNCH-CHECKLIST.md`.)
 | `VAPID_SUBJECT` | Optional. Who push services contact about the app's messages. Defaults to `mailto:` the support address, or the app's own URL. |
 | `SEED_DEMO_COHORT` | Optional. Set to `1` to seed the six fictional sample members into an empty database. Off by default, so a new deployment starts empty. |
 | `ANDROID_CERT_SHA256` | Set once Google Play shows the app-signing key. Without it the Android app keeps a URL bar. See `docs/ANDROID.md`. |
-| `ANDROID_PACKAGE_NAME` | Only if the package differs from the default in `app/.well-known/assetlinks.json/route.ts`. |
 
 The login screen stops showing the preview-credentials box once the first
 three are present, which is a quick way to confirm the deployment picked

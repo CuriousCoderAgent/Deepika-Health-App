@@ -63,37 +63,76 @@ app's domain.
 
 ## App content
 
-**Target audience:** 18 and over only. The privacy policy states accounts are not
-offered to anyone under 18, and the onboarding asks for an age of 18 or more.
+Every answer below describes what the app does today, checked against the code
+on 11 December 2026. The privacy page (`app/privacy/page.tsx`) says the same
+things in words, and a reviewer compares the two.
 
-**Ads:** none. **Content rating:** answer as a general-audience wellness app. No
-violence, no user-generated content shared between users, no location sharing,
-no purchases.
+**Privacy policy:** `/privacy` on the app's domain. **Account deletion:**
+`/delete-account` on the app's domain; mandatory for an app with accounts, and
+reviewers open it.
 
-**App access:** the app is behind a sign-in, so reviewers need a login. Create an
-ordinary member account for them and enter it under *App content → App access*
-(see `docs/ANDROID.md`).
+**Ads:** none. **Target audience:** 18 and over only. The privacy policy says
+accounts are not offered to anyone under 18, and sign-up asks for an age of 18
+or more. **News app, government app, financial features:** no.
 
-**Health apps declaration:** a coaching and fitness app, not a medical device; it
-neither diagnoses nor interprets results. State that plainly.
+**App access.** Everything is behind a sign-in. Make an ordinary member account
+for Google's reviewers and give its username and password here, with one line:
+"Sign in with these details. Anyone can also create an account from the first
+screen." Never Deepika's own sign-in: her console holds every member's records.
 
-**Data safety:** the answers are in `docs/ANDROID.md` → *The forms that will hold
-you up*. In short: collects name, username and health information; encrypted in
-transit; users can delete their data in the app and at the account-deletion URL;
-nothing shared with third parties; not used for advertising.
+**Content rating.** Not a game, and none of the listed content: no violence,
+sexual content, bad language, drugs, gambling or purchases, and no location
+sharing. One answer is yes: members exchange messages with their coach inside
+the app, which the questionnaire counts as users interacting.
 
-**Account deletion URL:** `/delete-account` on the app's domain. Mandatory for any
-app with account creation, and checked by reviewers.
+**Health apps declaration.** Tick what the app is: activity and fitness
+(workouts and strength sessions), nutrition (food and protein logging), and
+sleep and stress (both are rated in the daily check-in), as coaching for
+general wellbeing. Tick nothing under Medical: it does not diagnose or treat
+anything and does not interpret results. Not period tracking either: sign-up
+asks once where a woman's cycle is, and nothing about it is tracked after
+that. It does not use Health Connect.
+
+**Data safety.**
+
+- Collects or shares user data: **yes**. All of it encrypted in transit: **yes**.
+- Account creation: **username and password**, and **OAuth** (Continue with
+  Google). Delete-account address: as above.
+- Deleting some data without deleting the account: **no**. Members can change
+  what they entered; removing everything means deleting the account.
+- **Shared with third parties: nothing.** The hosting and database companies
+  process it on the app's behalf, which Play does not count as sharing;
+  reminders travel through the phone's own notification service, encrypted;
+  Google sign-in happens only when a member chooses it.
+- None of it is processed only ephemerally, and none is used for advertising,
+  analytics, marketing or fraud prevention.
+
+| Play's data type | What it is here | Required or optional | Used for |
+| --- | --- | --- | --- |
+| Personal info → Name | The name on the account | Required | App functionality, account management |
+| Personal info → Email address | Only with Continue with Google: that Google account's address | Optional | Account management |
+| Personal info → User IDs | The username; with Google, Google's id for the account | Required | Account management |
+| Personal info → Other info | Age, how they describe themselves (woman, man, or other), goals, what they will not do | Required | App functionality, personalisation |
+| Health and fitness → Health info | Where they are now (for women, where their cycle is), asked at sign-up; energy, sleep, stress and symptoms; pain flags; blood-report and body-composition values they choose to enter | Required | App functionality, personalisation |
+| Health and fitness → Fitness info | Workouts and how hard they were, actions done, food and protein logged | Optional | App functionality, personalisation |
+| Messages → Other in-app messages | Messages with Deepika | Optional | App functionality |
+| App activity → Other user-generated content | Weekly reflections, questions for the next call | Optional | App functionality |
+| Device or other IDs | The address a phone's notification service gives for check-in reminders | Optional | App functionality |
+
+Not collected: location, financial information, photos and videos, audio,
+files and documents (a blood report's file stays on the phone; only its name
+can fill in the title), calendar, contacts, web history, installed apps, and
+app performance or crash data (there is no analytics or crash reporting).
 
 ---
 
-## Graphics (make after the name is chosen)
+## Graphics
 
-| Asset | Size | Notes |
+| Asset | Size | State |
 | --- | --- | --- |
-| App icon | 512 × 512 PNG | The sprout on green, from `public/icons/`. |
-| Feature graphic | 1024 × 500 | Carries the name and the tagline. |
-| Phone screenshots | at least 2, 16:9 or 9:16 | Today, the three-size action, Journey, the coach thread. Use a sample member, never a real one. |
+| Phone screenshots | 1080 × 1920 PNG, 2 to 8 | **Made:** `android/store/phone-1-today.png` to `phone-4-movement.png`, in upload order. The fictional sample member, no product name, nothing written as Deepika's, and no "voice note" (it is typed text shown with a play button, so it is kept off the listing). To remake them after a screen changes: start the app with no database (`env -u DATABASE_URL npm run dev`), then `FOR=play node website/scripts/make-shots.mjs`. |
+| App icon | 512 × 512 PNG | After the name: the sprout on green (`public/icons/play-store-icon-512.png`), unless the name brings a new mark. |
+| Feature graphic | 1024 × 500 | After the name: it carries the name and the tagline. |
 
 ## Release notes (first release)
 

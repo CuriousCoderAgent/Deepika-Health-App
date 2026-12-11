@@ -226,7 +226,10 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
    upload to **internal testing**, copy the **app signing** SHA-256 into Vercel as
    `ANDROID_CERT_SHA256`, redeploy, and check `/.well-known/assetlinks.json`.
    Then the forms: Data safety, content rating, App access, store listing
-   (`docs/PLAY-LISTING.md`).
+   (`docs/PLAY-LISTING.md`, which answers them question by question). A
+   personal Play account must then run a closed test with at least 12 testers
+   for 14 days before it can publish; the pilot can be that test
+   (`docs/ANDROID.md`, *From a closed test to production*).
 8. **Create a reviewer account** (sign up normally) and give it to Google under
    *App content → App access*.
 9. **When the name is final**, set `WEBSITE_INDEXABLE=1`, `WEBSITE_PUBLIC_URL` and
