@@ -28,6 +28,8 @@ const wl = require("../.test-build/lib/workoutLog.js");
 const google = require("../.test-build/lib/google.js");
 const auth = require("../.test-build/lib/auth.js");
 const links = require("../.test-build/lib/assetLinks.js");
+const mops = require("../.test-build/lib/memberOps.js");
+const opInput = require("../.test-build/lib/memberOpsInput.js");
 
 // ---------------------------------------------------------------- fixtures
 /** Every source file under a folder, as [path, text]. */
@@ -1341,3 +1343,58 @@ test("the asset links vouch for an Android app only once it has a package", () =
   assert.deepEqual(links.assetLinks(undefined, "com.example.member"), [], "no fingerprint: no statement");
   assert.deepEqual(links.assetLinks("AB:CD", "com.example.member"), [], "a malformed fingerprint is left out");
 });
+
+// ---------------------------------------------------------------- the member's own changes
+const msgState = (messages) => ({ members: [{ id: "m1", name: "Asha K" }], actions: [], pulses: [], workoutLogs: [], messages, reports: [], foodEntries: [] });
+
+test("opening the Coach tab marks what Deepika sent as read, never the member's own message", () => {
+  const s = mops.markRead(
+    msgState([
+      { id: "a", memberId: "m1", from: "member", kind: "text", body: "Hi", dayOffset: 0, time: "9:00 am", read: false },
+      { id: "b", memberId: "m1", from: "coach", kind: "text", body: "Hello", dayOffset: 0, time: "9:05 am", read: false },
+    ]),
+    "m1"
+  );
+  assert.equal(s.messages.find((m) => m.id === "a").read, false, "hers still waits for Deepika");
+  assert.equal(s.messages.find((m) => m.id === "b").read, true);
+});
+
+test("Deepika writing back answers the member's waiting messages; a plan update does not", () => {
+  const start = msgState([{ id: "a", memberId: "m1", from: "member", kind: "text", body: "Hi", dayOffset: 0, time: "9:00 am", read: false }]);
+  const plan = mops.sendMessage(start, "m1", { from: "coach", kind: "plan_update", body: "Week 3", dayOffset: 0, time: "just now", read: false }, "10:00 am", "p1");
+  assert.equal(plan.messages.find((m) => m.id === "a").read, false);
+  const reply = mops.sendMessage(start, "m1", { from: "coach", kind: "text", body: "Yes", dayOffset: 0, time: "just now", read: false }, "10:00 am", "r1");
+  assert.equal(reply.messages.find((m) => m.id === "a").read, true);
+  assert.equal(reply.messages[0].time, "10:00 am", "\"just now\" becomes the time it was sent");
+});
+
+test("an action done, then undone, is untouched again; done is recorded as hers", () => {
+  const s = { ...msgState([]), actions: [{ id: "x", memberId: "m1", dayOffset: 0, completed: null }] };
+  const done = mops.completeAction(s, "x", "minimum", undefined, "2026-12-11");
+  assert.deepEqual(done.actions[0].provenance, { source: "member_manual", enteredBy: "Asha", at: "2026-12-11" });
+  const rest = mops.completeAction(s, "x", "rest", "Travelling", "2026-12-11");
+  assert.equal(rest.actions[0].skipReason, "Travelling");
+  const undone = mops.completeAction(done, "x", null, undefined, "2026-12-11");
+  assert.equal(undone.actions[0].completed, null);
+});
+
+test("what the phone may send is checked before anything is applied", () => {
+  const ok = (b) => opInput.parseMemberOp(b).ok;
+  assert.ok(ok({ op: "action", id: "a1", level: "target" }));
+  assert.ok(ok({ op: "action", id: "a1", level: null }));
+  assert.ok(!ok({ op: "action", id: "a1", level: "huge" }));
+  assert.ok(ok({ op: "pulse", energy: 3, sleep: 0, stress: 2, symptoms: [], partial: true }), "sleep 0 is \"not rated\"");
+  assert.ok(!ok({ op: "pulse", energy: 3, sleep: 6, stress: 2, symptoms: [] }));
+  assert.ok(!ok({ op: "pulse", energy: 3.5, sleep: 3, stress: 2, symptoms: [] }));
+  assert.ok(!ok({ op: "message", body: "   " }));
+  assert.ok(!ok({ op: "message", body: "x".repeat(4001) }));
+  assert.ok(ok({ op: "workout", workoutId: "w1", completedLevel: "minimum", rpe: 5, painFlag: true }));
+  assert.ok(!ok({ op: "workout", workoutId: "w1", completedLevel: "minimum", rpe: 5, painFlag: true, day: -2 }));
+  const answers = { age: 44, lifeStage: "x", goals: ["g"], wontDo: "", constraints: [], checkInPreference: "evening", consent: { health: true, reports: false } };
+  assert.ok(ok({ op: "onboarding", answers }));
+  assert.ok(!ok({ op: "onboarding", answers: { ...answers, age: 17 } }), "adults only");
+  assert.ok(!ok({ op: "onboarding", answers: { ...answers, consent: { health: false, reports: false } } }), "nothing is stored without consent");
+  assert.ok(!ok({ op: "delete-everything" }));
+  assert.ok(!ok(null));
+});
+

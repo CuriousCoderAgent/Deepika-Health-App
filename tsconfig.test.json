@@ -26,6 +26,8 @@
     "lib/workoutLog.ts",
     "lib/google.ts",
     "lib/auth.ts",
-    "lib/assetLinks.ts"
+    "lib/assetLinks.ts",
+    "lib/memberOps.ts",
+    "lib/memberOpsInput.ts"
   ]
 }

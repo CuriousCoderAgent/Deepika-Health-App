@@ -256,6 +256,40 @@ export async function writeMemberDoc(userId: string, doc: MemberDoc): Promise<vo
   );
 }
 
+/**
+ * Read a member's document, change it, and write it back, with her row locked
+ * in between, so two changes arriving at once cannot lose one of them. The
+ * phone app's changes come through here (app/api/member/ops). A PUT from the
+ * website still writes the whole document unlocked; see ADR-002 for moving the
+ * website onto the same path.
+ */
+export async function updateMemberDoc(
+  userId: string,
+  change: (doc: MemberDoc | null) => MemberDoc
+): Promise<MemberDoc> {
+  await ensureReady();
+  const client = await db().connect();
+  try {
+    await client.query("begin");
+    const r = await client.query("select doc from member_state where user_id = $1 for update", [userId]);
+    const next = change(r.rows[0]?.doc ?? null);
+    await client.query(
+      `insert into member_state (user_id, name, doc, updated_at)
+       values ($1, $2, $3, now())
+       on conflict (user_id) do update
+         set name = excluded.name, doc = excluded.doc, updated_at = now()`,
+      [userId, next.member?.name ?? "", JSON.stringify(next)]
+    );
+    await client.query("commit");
+    return next;
+  } catch (err) {
+    await client.query("rollback").catch(() => undefined);
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 export async function readCoachDoc(userId: string): Promise<CoachDoc | null> {
   await ensureReady();
   const r = await db().query("select doc from coach_state where user_id = $1", [userId]);

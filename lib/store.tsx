@@ -4,14 +4,13 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import * as seed from "./seed";
 import { evaluateRadar, markHandled, radarRules, reopenHandled, withShippedRules, type RadarRule } from "./radar";
 import { clockLabel, dateKey } from "./calendar";
-import { withSessionLog } from "./workoutLog";
 import {
   engagementFor,
   isSampleMember,
   reconcileToday,
   rollDoc,
-  startPlan,
 } from "./dailyPlan";
+import * as ops from "./memberOps";
 import { draftWeekPlansFor, weekPlansFor } from "./plan";
 import { emptyStateFor } from "./emptyState";
 import {
@@ -481,17 +480,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     ): string[] => {
       const stamp = Date.now();
       const ids = entries.map((_, i) => (entries.length === 1 ? `fe-${stamp}` : `fe-${stamp}-${i}`));
-      patch((s) => {
-        const provenance = (memberId: string): FoodEntry["provenance"] => ({
-          source: byCoach ? "coach_on_behalf" : "member_manual",
-          enteredBy: byCoach
-            ? "Deepika"
-            : s.members.find((m) => m.id === memberId)?.name.split(" ")[0] ?? "Member",
-          at: dateKey(),
-        });
-        const added = entries.map((e, i) => ({ ...e, id: ids[i], provenance: provenance(e.memberId) }));
-        return { ...s, foodEntries: [...added, ...s.foodEntries] };
-      });
+      patch((s) => ops.addFoods(s, entries, byCoach, dateKey(), ids));
       return ids;
     };
 
@@ -505,51 +494,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       setActiveMember: (id) => patch((s) => ({ ...s, activeMemberId: id })),
 
-      completeAction: (id, level, reason) =>
-        patch((s) => ({
-          ...s,
-          actions: s.actions.map((a) =>
-            a.id === id
-              ? {
-                  ...a,
-                  completed: level,
-                  skipReason: level === "rest" ? reason : undefined,
-                  provenance: {
-                    source: "member_manual",
-                    enteredBy: s.members.find((m) => m.id === a.memberId)?.name.split(" ")[0] ?? "Member",
-                    at: dateKey(),
-                  },
-                }
-              : a
-          ),
-        })),
+      // The member's own changes are lib/memberOps.ts, which the server also
+      // applies for the phone app — one definition for both.
+      completeAction: (id, level, reason) => patch((s) => ops.completeAction(s, id, level, reason, dateKey())),
 
       submitPulse: (memberId, v, byCoach) =>
-        patch((s) => {
-          const existing = s.pulses.find((x) => x.memberId === memberId && x.dayOffset === 0);
-          const entry: PulseEntry = {
-            id: existing?.id ?? `p-${memberId}-${Date.now()}`,
-            memberId,
-            dayOffset: 0,
-            ...v,
-            provenance: {
-              source: byCoach ? "coach_on_behalf" : "member_manual",
-              enteredBy: byCoach
-                ? "Deepika"
-                : s.members.find((m) => m.id === memberId)?.name.split(" ")[0] ?? "Member",
-              at: dateKey(),
-            },
-          };
-          return {
-            ...s,
-            pulses: existing
-              ? s.pulses.map((x) => (x.id === existing.id ? entry : x))
-              : [entry, ...s.pulses],
-          };
-        }),
+        patch((s) => ops.submitPulse(s, memberId, v, byCoach, dateKey(), `p-${memberId}-${Date.now()}`)),
 
-      logWorkout: (log) =>
-        patch((s) => ({ ...s, workoutLogs: withSessionLog(s.workoutLogs, log, `wl-${Date.now()}`) })),
+      logWorkout: (log) => patch((s) => ops.logWorkout(s, log, `wl-${Date.now()}`)),
 
       updateAction: (id, p) =>
         patch((s) => ({ ...s, actions: s.actions.map((a) => (a.id === id ? { ...a, ...p } : a)) })),
@@ -624,11 +576,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }),
 
       // Stores what a report says. Nothing here interprets it — see types.ts.
-      addReport: (r) =>
-        patch((s) => ({
-          ...s,
-          reports: [{ ...r, id: `rep-${Date.now()}` }, ...s.reports],
-        })),
+      addReport: (r) => patch((s) => ops.addReport(s, r, `rep-${Date.now()}`)),
 
       addFood: (e, byCoach) => {
         addFoodEntries([e], byCoach);
@@ -636,8 +584,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       addFoods: (entries, byCoach) => addFoodEntries(entries, byCoach),
 
-      removeFood: (id) =>
-        patch((s) => ({ ...s, foodEntries: s.foodEntries.filter((x) => x.id !== id) })),
+      removeFood: (id) => patch((s) => ops.removeFood(s, id)),
 
       setProteinTarget: (memberId, grams) =>
         patch((s) => ({
@@ -665,25 +612,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       // Callers pass "just now" as a placeholder. Stored as-is it stays "just
       // now" for ever, so it is swapped for the actual time it was sent.
-      sendMessage: (memberId, m) =>
-        patch((s) => ({
-          ...s,
-          messages: [
-            {
-              ...m,
-              time: m.time === "just now" ? clockLabel() : m.time,
-              id: `m-${Date.now()}`,
-              memberId,
-            },
-            ...s.messages,
-          ],
-        })),
+      sendMessage: (memberId, m) => patch((s) => ops.sendMessage(s, memberId, m, clockLabel(), `m-${Date.now()}`)),
 
-      markRead: (memberId) =>
-        patch((s) => ({
-          ...s,
-          messages: s.messages.map((m) => (m.memberId === memberId ? { ...m, read: true } : m)),
-        })),
+      markRead: (memberId) => patch((s) => ops.markRead(s, memberId)),
 
       toggleRule: (id) =>
         patch((s) => ({
@@ -706,50 +637,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       saveSessionNotes: (id, p) =>
         patch((s) => ({ ...s, sessions: s.sessions.map((x) => (x.id === id ? { ...x, ...p } : x)) })),
 
-      completeOnboarding: (memberId, d) =>
-        patch((s) => {
-          const today = dateKey();
-          const current = s.members.find((m) => m.id === memberId);
-          if (!current) return s;
-          let member: Member = {
-            ...current,
-            age: d.age,
-            gender: d.gender ?? current.gender,
-            lifeStage: d.lifeStage,
-            goals: d.goals.filter(Boolean),
-            wontDo: d.wontDo,
-            constraints: d.constraints.filter(Boolean),
-            checkInPreference: d.checkInPreference,
-            consent: { ...d.consent, at: today },
-            onboardedAt: today,
-            anchorDate: current.anchorDate ?? today,
-          };
-
-          // Someone with no plan yet starts on the starter plan, so her first
-          // Today has something on it. Skipped for anyone who already has one —
-          // the demo member replaying onboarding must keep Deepika's plan — and
-          // for the sample cohort, whose time is frozen.
-          const hasPlan = Boolean(member.weekPlans?.length) || member.activeModuleIds.length > 0;
-          let actions = s.actions;
-          if (!hasPlan && !isSampleMember(member.id)) {
-            member = startPlan(member, today);
-            actions = [
-              ...s.actions.filter((a) => a.memberId !== memberId),
-              ...reconcileToday(
-                s.actions.filter((a) => a.memberId === memberId),
-                member,
-                today,
-                s.modules
-              ),
-            ];
-          }
-
-          return {
-            ...s,
-            members: s.members.map((m) => (m.id === memberId ? member : m)),
-            actions,
-          };
-        }),
+      completeOnboarding: (memberId, d) => patch((s) => ops.completeOnboarding(s, memberId, d, dateKey(), s.modules)),
 
       removeSampleMembers: async () => {
         // The server first: if it refuses, nothing should vanish from the

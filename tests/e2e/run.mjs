@@ -14,10 +14,11 @@ import flow from "./flow.mjs";
 import sheets from "./sheets.mjs";
 import google from "./google.mjs";
 import starting from "./starting.mjs";
+import phone from "./phone.mjs";
 import refused from "./refused.mjs";
 
 // `refused` goes last: one of its checks reads the server log of the whole run.
-const SUITES = { flow, sheets, google, starting, refused };
+const SUITES = { flow, sheets, google, starting, phone, refused };
 const asked = process.argv.slice(2).filter((arg) => !arg.startsWith("-"));
 const unknown = asked.filter((name) => !SUITES[name]);
 if (unknown.length) {

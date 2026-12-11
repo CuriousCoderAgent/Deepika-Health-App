@@ -24,6 +24,9 @@ import {
 } from "@/lib/db";
 import type { CoachDoc, MemberDoc } from "@/lib/persist";
 import { acceptFromMember, forMember } from "@/lib/privacy";
+import { rollDoc } from "@/lib/dailyPlan";
+import { dateKey } from "@/lib/calendar";
+import * as seed from "@/lib/seed";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,8 +53,12 @@ export async function GET() {
     }
     // Deepika's private notes and plan drafts live in this same document but are
     // not hers to read — see lib/privacy.ts.
+    // Rolled forward to today here, so every app that reads it — the website
+    // and the phone — starts from the same day (ADR-002). Rolling twice in a
+    // day changes nothing, so the website's own roll is left with no work.
     const doc = await readMemberDoc(user.sub);
-    return NextResponse.json({ configured: true, doc: doc ? forMember(doc) : null });
+    const current = doc ? rollDoc(doc, dateKey(), seed.modules) : null;
+    return NextResponse.json({ configured: true, doc: current ? forMember(current) : null });
   } catch (err) {
     console.error("[state] read failed", err);
     return NextResponse.json({ error: "Storage unavailable" }, { status: 503 });

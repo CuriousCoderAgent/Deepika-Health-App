@@ -22,6 +22,8 @@ const eslintConfig = [
       ".test-build/**",
       "website/dist/**",
       "website/node_modules/**",
+      // The phone app is its own Expo project with its own checks (mobile/).
+      "mobile/**",
     ],
   },
   {
