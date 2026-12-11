@@ -1,8 +1,10 @@
 # Google Play listing — copy and answers
 
 Written 4 October 2026. Everything here describes what the app does today; if a
-feature changes, change this with it. `{NAME}` is the product name, which is
-**not final** — fill it in once it is, before pasting anything into Play Console.
+feature changes, change this with it. The product is **Project YOU** (11 December
+2026). The apps are now native, on both stores (`docs/decisions/ADR-002-native-apps.md`),
+and this page is the starting point for `docs/STORE_SUBMISSION.md`, which will
+cover both. Push reminders and Sign in with Apple will add to the answers below.
 
 Character counts are Google's limits, checked against the text below.
 
@@ -10,7 +12,7 @@ Character counts are Google's limits, checked against the text below.
 
 ## Store listing
 
-**App name** (30 max): `{NAME}`
+**App name** (30 max): `Project YOU` on Play. The App Store may need more words, such as `Project YOU: Health Coaching`, because apps called "Project You" are already there.
 
 **Short description** (80 max, 71 used):
 
@@ -19,7 +21,7 @@ Character counts are Google's limits, checked against the text below.
 **Full description** (4000 max, about 1,900 used):
 
 ```
-{NAME} is a health-coaching app built around a real coach. You get a simple daily plan, a quick check-in on how you are feeling, and Deepika, a health coach and personal trainer, who reads what you log and talks with you about it.
+Project YOU is a health-coaching app built around a real coach. You get a simple daily plan, a quick check-in on how you are feeling, and Deepika, a health coach and personal trainer, who reads what you log and talks with you about it.
 
 It is made for the middle decades of life, when your body, your sleep and your time all change at once. The coaching adapts to you, and anyone ready to start is welcome.
 
@@ -42,7 +44,7 @@ YOUR DATA
 - Download a copy, or delete your account and everything in it, at any time from inside the app.
 
 COACHING, NOT MEDICAL CARE
-{NAME} does not diagnose anything, does not interpret test results and does not replace your doctor. If something about your health worries you, please see one.
+Project YOU does not diagnose anything, does not interpret test results and does not replace your doctor. If something about your health worries you, please see one.
 
 You do not need a smartwatch or any other device.
 ```
@@ -130,9 +132,9 @@ app performance or crash data (there is no analytics or crash reporting).
 
 | Asset | Size | State |
 | --- | --- | --- |
-| Phone screenshots | 1080 × 1920 PNG, 2 to 8 | **Made:** `android/store/phone-1-today.png` to `phone-4-movement.png`, in upload order. The fictional sample member, no product name, nothing written as Deepika's, and no "voice note" (it is typed text shown with a play button, so it is kept off the listing). To remake them after a screen changes: start the app with no database (`env -u DATABASE_URL npm run dev`), then `FOR=play node website/scripts/make-shots.mjs`. |
-| App icon | 512 × 512 PNG | After the name: the sprout on green (`public/icons/play-store-icon-512.png`), unless the name brings a new mark. |
-| Feature graphic | 1024 × 500 | After the name: it carries the name and the tagline. |
+| Phone screenshots | 1080 × 1920, 2 to 8 | Taken on Eshan's own phone, from the native app (ADR-002). Not generated. Keep the "voice note" card out of them: it is typed text shown with a play button. |
+| App icon | 512 × 512 PNG | The sprout on green (`public/icons/play-store-icon-512.png`), unless Project YOU gets a new mark. |
+| Feature graphic | 1024 × 500 | To make: the name and the tagline. |
 
 ## Release notes (first release)
 

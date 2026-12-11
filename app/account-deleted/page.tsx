@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
-export const metadata = { title: "Account deleted — Bharosa" };
+export const metadata = { title: `Account deleted — ${BRAND}` };
 
 /** Where deletion lands. Public, because by the time she reads it she is
  *  signed out and has no account to authenticate against. */

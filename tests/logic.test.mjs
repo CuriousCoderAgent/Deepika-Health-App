@@ -756,7 +756,7 @@ const decide = (d, lastSentOn = null, slot = "evening") => rem.decideReminder(sl
 test("a reminder goes out when she has not checked in today", () => {
   const r = decide(remDoc({ pulses: [-1] }));
   assert.equal(r.send, true);
-  assert.equal(r.title, "Bharosa");
+  assert.equal(r.title, "Project YOU");
   assert.match(r.body, /check-in/);
   assert.match(decide(remDoc({ pulses: [-1] }), null, "morning").body, /Good morning/);
 });
@@ -1325,17 +1325,19 @@ test("the one call to Google: a token comes back, or nothing does", async () => 
 });
 
 // ---------------------------------------------------------------- Android
-test("the asset links name the package the Android bundle is built from", () => {
-  // From August to December 2026 they named one nothing was built as, and
-  // setting the fingerprint alone would have left the URL bar in the app.
-  const built = JSON.parse(readFileSync(new URL("../android/twa-manifest.json", import.meta.url), "utf8")).packageId;
+test("the asset links vouch for an Android app only once it has a package", () => {
+  // From August to December 2026 they named a package nothing was built as.
+  // Now the package comes from the native app's config once it has one
+  // (ADR-002); until then nothing is vouched for, fingerprint or not.
   const fp = Array.from({ length: 32 }, (_, i) => (i * 7).toString(16).padStart(2, "0")).join(":");
-  const [statement, ...rest] = links.assetLinks(` ${fp} `);
+  assert.equal(links.ANDROID_PACKAGE, null);
+  assert.deepEqual(links.assetLinks(fp), [], "no app yet: no statement");
+  const [statement, ...rest] = links.assetLinks(` ${fp} `, "com.example.member");
   assert.equal(rest.length, 0);
-  assert.equal(statement.target.package_name, built);
+  assert.equal(statement.target.package_name, "com.example.member");
   assert.deepEqual(statement.target.sha256_cert_fingerprints, [fp.toUpperCase()]);
   assert.deepEqual(statement.relation, ["delegate_permission/common.handle_all_urls"]);
-  assert.equal(links.assetLinks(`${fp},${fp}`).length, 2);
-  assert.deepEqual(links.assetLinks(undefined), [], "no fingerprint yet: no app is vouched for");
-  assert.deepEqual(links.assetLinks("AB:CD"), [], "a malformed fingerprint is left out, not published");
+  assert.equal(links.assetLinks(`${fp},${fp}`, "com.example.member").length, 2);
+  assert.deepEqual(links.assetLinks(undefined, "com.example.member"), [], "no fingerprint: no statement");
+  assert.deepEqual(links.assetLinks("AB:CD", "com.example.member"), [], "a malformed fingerprint is left out");
 });

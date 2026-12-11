@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
 
 /**
  * The web app manifest, which is what makes this installable — and what the
@@ -13,10 +14,10 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Bharosa",
+    name: BRAND,
     // What sits under the launcher icon. Anything longer than about 12
-    // characters gets truncated on an Android home screen — "Bharosa" fits.
-    short_name: "Bharosa",
+    // characters gets truncated on an Android home screen — "Project YOU" fits.
+    short_name: BRAND,
     description:
       "Strength, energy and steadiness — built around your actual life, with someone who actually knows you.",
     start_url: "/",

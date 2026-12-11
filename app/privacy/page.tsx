@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { googleConfig } from "@/lib/google";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { BRAND } from "@/lib/brand";
 
 // Read when the page is asked for, not when the app was built: what it says
 // about signing in with Google has to match whether that is switched on now.
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Privacy — Bharosa",
+  title: `Privacy — ${BRAND}`,
   description:
-    "What Bharosa stores about you, who can see it, and how to have it deleted.",
+    `What ${BRAND} stores about you, who can see it, and how to have it deleted.`,
 };
 
 /**
@@ -43,7 +44,7 @@ export default function Privacy() {
     <main className="min-h-dvh bg-paper">
       <div className="mx-auto max-w-2xl px-6 py-12">
         <Link href="/" className="tap text-[13px] text-ink-soft hover:text-ink">
-          ← Bharosa
+          ← {BRAND}
         </Link>
 
         <h1 className="mt-6 font-display text-[2rem] leading-tight">Privacy</h1>
@@ -269,7 +270,7 @@ export default function Privacy() {
         </Section>
 
         <p className="mt-12 border-t border-ink-line pt-5 text-[12px] leading-relaxed text-ink-faint">
-          Bharosa is coaching, not medical care. Nothing in the app is
+          {BRAND} is coaching, not medical care. Nothing in the app is
           a diagnosis or a treatment plan. If something about your health worries
           you, please see a doctor.
         </p>

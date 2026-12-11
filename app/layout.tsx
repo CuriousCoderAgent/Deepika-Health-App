@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import ServiceWorker from "@/components/ServiceWorker";
+import { BRAND } from "@/lib/brand";
 
 /**
  * These two strings are the only copy that leaves the app.
@@ -14,10 +15,10 @@ import ServiceWorker from "@/components/ServiceWorker";
  * the visible copy deliberately moved away from.
  */
 export const metadata: Metadata = {
-  title: "Bharosa",
+  title: BRAND,
   description:
     "Strength, energy and steadiness — built around your actual life, with someone who actually knows you.",
-  applicationName: "Bharosa",
+  applicationName: BRAND,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   // gets the same behaviour from the manifest; iOS still wants telling.
   appleWebApp: {
     capable: true,
-    title: "Bharosa",
+    title: BRAND,
     statusBarStyle: "default",
   },
   formatDetection: { telephone: false },

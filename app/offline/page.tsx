@@ -1,6 +1,7 @@
 import { CloudOff } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
-export const metadata = { title: "Offline — Bharosa" };
+export const metadata = { title: `Offline — ${BRAND}` };
 
 /**
  * What the service worker shows when the network is unreachable.

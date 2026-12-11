@@ -1,9 +1,13 @@
 /**
- * The product's name, in one place for anything newly written.
+ * The product's name, in one place.
  *
- * It is a working name that is going to change (see CLAUDE.md), so new code
- * reads it from here instead of typing it. Older strings are left alone on
- * purpose: they are renamed in a single pass when the name is chosen, and
- * tidying them now would be doing that job twice.
+ * Project YOU, written with YOU in capitals: chosen on 11 December 2026 to
+ * replace the working name Bharosa. Anything that shows the name reads it
+ * from here, so a change is one line. Deepika is the coach inside it, never
+ * the brand (CLAUDE.md).
+ *
+ * The App Store already has apps called "Project You", so the store listings
+ * may need a longer title (docs/decisions/ADR-002-native-apps.md); the name
+ * on screen and under the icon stays this.
  */
-export const BRAND = "Bharosa";
+export const BRAND = "Project YOU";

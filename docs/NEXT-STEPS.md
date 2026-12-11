@@ -40,10 +40,9 @@ B1, C1, D1, F1 and I1.
 
 ### A. The name, and who it is for
 
-- **A1 (B)** "Project You" is: the app's name · the programme's name, inside an
-  app called something else · not decided.
-  *Decides the one-pass rename in `CLAUDE.md`. The Android package ID is
-  permanent from the first install.*
+- **A1, decided 11 December 2026:** the app is called **Project YOU**, with YOU
+  in capitals, and the website gives the programme the same name. The rename
+  is done (`CLAUDE.md`).
 - **A2 (D)** By age, it is for: 30 and over · 35 and over · 38 to 50, as the
   brief says · wait for the survey.
 - **A3 (D)** Post-partum women: from the start · later · no.
@@ -245,36 +244,32 @@ looking again at six weeks and three months (F3).
 
 ---
 
-## 4. Google Play
+## 4. The apps and the domain
 
-**Waiting on:** the name (A1 in section 1), and Eshan: which Play account
-publishes the app, the support address, and the upload key.
+**Decided 11 December 2026:** native apps on Google Play and the App Store,
+built the way FitRocks Friends was, and the website and web app on their own
+domain. `docs/decisions/ADR-002-native-apps.md` has the reasons and the order.
+It replaces the web wrapper for Android, which is retired.
 
-Everything that does not need the name is ready: the build, which targets the
-Android version Play now requires; the four phone screenshots
-(`android/store/`); and Play's forms answered question by question
-(`docs/PLAY-LISTING.md` → *App content*). `docs/ANDROID.md` has the steps. An
-app calling itself "Bharosa Wellness" was on Eshan's phone on 11 December, not
-built from this repository, so this app cannot go out under its working name,
-even to testers.
+**Waiting on Eshan:**
 
-1. **The name**, then the one-pass rename in `CLAUDE.md`, package ID included.
-2. **The upload key**, made on Eshan's computer and added to GitHub as three
-   secrets (`docs/ANDROID.md` → *Signing*). It does not depend on the name, so
-   it can be done now.
-3. **Which Play account.** Its developer name shows on the listing next to the
-   app's. A personal account made after November 2023 has to run the test in
-   step 6 first; an organization account does not, but needs a D-U-N-S number.
-4. **The support address** (`SUPPORT_EMAIL`): Play shows it on the listing, and
-   the privacy and deletion pages show it once it is set.
-5. **Build, create the app, fill in the forms**: GitHub → Actions → *Android
-   build*, then Play Console.
-6. **The pilot is the closed test**: at least 12 testers with Android phones,
-   opted in for 14 days in a row. Their Google addresses go into Play Console,
-   not into this repository. Members on iPhones use the web app from the Home
-   Screen.
-7. **Production**: apply after the 14 days; Google usually answers within a
-   week, then reviews the release.
+1. **The domain.** He chooses one and buys it; the options and prices are in
+   the conversation of 11 December. The bundle ID and package name follow it.
+2. **His yes to those two identifiers.** They are permanent once used in a
+   store, so nothing goes to a store, and nothing is signed for iOS, before it.
+3. **A support address on the domain** for both listings.
+4. **Later, an Apple key for Sign in with Apple**, which he makes and keeps.
+   It never goes into chat.
+
+**Then, in this repository:** the website on the domain, with `/support`,
+`/privacy`, `/terms` and `/account-deletion`; the day rolled forward on the
+server and the endpoints the phone needs; the Expo app in `mobile/`; EAS builds
+to Play internal testing and TestFlight; and `docs/STORE_SUBMISSION.md`, with a
+reviewer account per store. Then the Claude on Eshan's PC fills in both
+consoles, once Eshan says yes.
+
+The App Store already has apps called "Project You", so the App Store title
+needs more words. The name on screen stays Project YOU.
 
 ---
 

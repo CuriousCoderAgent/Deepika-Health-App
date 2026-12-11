@@ -1,10 +1,11 @@
 import { SUPPORT_EMAIL } from "@/lib/support";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 
 export const metadata = {
-  title: "Deleting your account — Bharosa",
+  title: `Deleting your account — ${BRAND}`,
   description:
-    "How to delete your Bharosa account and everything stored in it.",
+    `How to delete your ${BRAND} account and everything stored in it.`,
 };
 
 /**
@@ -23,7 +24,7 @@ export default function DeleteAccount() {
     <main className="min-h-dvh bg-paper">
       <div className="mx-auto max-w-2xl px-6 py-12">
         <Link href="/" className="tap text-[13px] text-ink-soft hover:text-ink">
-          ← Bharosa
+          ← {BRAND}
         </Link>
 
         <h1 className="mt-6 font-display text-[2rem] leading-tight">

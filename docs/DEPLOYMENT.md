@@ -74,7 +74,7 @@ three — see *Known limits* in `docs/LAUNCH-CHECKLIST.md`.)
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Optional. The key pair that signs reminders. Unset, one is generated on first use and kept in the database (`app_meta`), which is the normal case. Set them only to carry the same pair across databases. |
 | `VAPID_SUBJECT` | Optional. Who push services contact about the app's messages. Defaults to `mailto:` the support address, or the app's own URL. |
 | `SEED_DEMO_COHORT` | Optional. Set to `1` to seed the six fictional sample members into an empty database. Off by default, so a new deployment starts empty. |
-| `ANDROID_CERT_SHA256` | Set once Google Play shows the app-signing key. Without it the Android app keeps a URL bar. See `docs/ANDROID.md`. |
+| `ANDROID_CERT_SHA256` | Not needed yet. Once the native Android app exists, its app-signing fingerprint from Google Play lets it open the site's links (`lib/assetLinks.ts`, `docs/decisions/ADR-002-native-apps.md`). |
 
 The login screen stops showing the preview-credentials box once the first
 three are present, which is a quick way to confirm the deployment picked
@@ -216,8 +216,9 @@ Two things from that day:
 - **Google's page says "to continue to deepika-health-app.vercel.app"**, not
   the app's name. Google appears to show a name only once an app's branding
   has been through its verification, which this has not — that was not
-  checked against Google's own pages. While the name is undecided it is no
-  loss: nothing of Google's says "Bharosa".
+  checked against Google's own pages. When the app moves to its own domain,
+  that address joins the client's redirect addresses, and the consent screen's
+  app name should be set to Project YOU.
 
 **The steps**, for the next time — another address, another Google account.
 Use an account that belongs to the practice rather than to one person's

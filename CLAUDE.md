@@ -4,18 +4,20 @@ Operational guidance for Claude Code working on this repository.
 Read `docs/PROJECT-BRIEF.md` before making product decisions — it holds the
 business context, the research the design rests on, and the prioritised backlog.
 
-## The name is currently undecided (21 Aug 2026)
+## The name is Project YOU (decided 11 Dec 2026)
 
-**Bharosa is a working name and is being replaced.** Deepika does not like it,
-so it is on its way out — do not treat any occurrence of it in this repository
-as final, and do not spend effort making it more consistent. When a name is
-chosen it gets changed everywhere in one pass: app name, page titles, launcher
-icon, notification sender, store listing, privacy policy, and the Android
-package ID in `android/twa-manifest.json`.
+**Project YOU, written with YOU in capitals**: not "Project You", not "Project
+U". It replaced the working name Bharosa, which Deepika did not like. The app
+reads it from `lib/brand.ts` and the site from `website/site.config.json`, so
+anything new that shows the name takes it from there. "Bharosa" survives only
+as history: old feedback logs, decision records, commit messages.
 
-Until then the string "Bharosa" stays where it is. Renaming twice is worse than
-renaming once, and the package ID in particular is permanent from the first
-install, so nothing ships under a placeholder.
+The App Store already has apps called "Project You", so the store titles may
+need more words; the name on screen and under the icon stays Project YOU. The
+app is going to both stores as a native app, with the website on its own
+domain (`docs/decisions/ADR-002-native-apps.md`). Its bundle ID and package
+name are permanent once used in a store, so nothing is recorded in a store,
+uploaded or signed for iOS until Eshan has confirmed them.
 
 **Deepika is the coach, not the brand.** Whatever the product ends up being
 called, every line of copy naming her as the person doing the coaching stays
@@ -67,7 +69,7 @@ the relationship here. That is the other app's premise, not this one's.
 
 ## What this is
 
-A **V0 Vision Prototype** for Bharosa: coaching software for a women's
+A **V0 Vision Prototype** for Project YOU: coaching software for a women's
 midlife health practice in India, built around Deepika's practice. Two surfaces — a member app and a coach
 console — built so the founder (Deepika) can use them and react, rather than
 answer more discovery questions.

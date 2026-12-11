@@ -11,6 +11,7 @@ import {
 import { isConfigured } from "@/lib/db";
 import { googleConfig } from "@/lib/google";
 import LoginForm from "./login/LoginForm";
+import { BRAND } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -78,7 +79,7 @@ export default async function Home(props: {
             <Sprout size={21} strokeWidth={1.8} />
           </span>
           <h1 className="mt-5 font-display text-[2.1rem] leading-[1.1] tracking-tight">
-            Bharosa
+            {BRAND}
           </h1>
           {/* Deliberately names no age and no gender. The practice is built
               around women in midlife and the coaching reflects that, but the

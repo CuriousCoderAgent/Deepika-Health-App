@@ -16,15 +16,10 @@
  *     the app were written to show her voice; she did not write them, and the
  *     site does not put them in front of the public as hers.
  *
- * For the Play Store listing: FOR=play node website/scripts/make-shots.mjs
- * writes the same four screens to android/store/ as 1080 × 1920 PNGs. Play
- * takes PNG or JPEG, and no side may be more than twice the other, which a
- * modern phone's whole screen is.
- *
  * Needs Playwright and Chromium (a Claude Code cloud session has both; on your
  * own machine: npm install --no-save playwright && npx playwright install chromium).
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,9 +28,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const here = dirname(fileURLToPath(import.meta.url));
-// FOR=play: the same screens, for the Play Store listing.
-const PLAY = process.env.FOR === "play";
-const out = PLAY ? join(here, "..", "..", "android", "store") : join(here, "..", "src");
+const out = join(here, "..", "src");
 const app = (process.env.APP || "http://localhost:3000").replace(/\/+$/, "");
 
 // The sample member the demo credentials open, and a quarter past eight this
@@ -49,11 +42,7 @@ const MORNING = new Date(`${today}T08:15:00+05:30`);
 
 // A phone-sized window. 1.6 device pixels to one CSS pixel is enough for the
 // size the pictures are shown at, and keeps each file small.
-const PHONE = PLAY
-  ? // 9:16 at 1080 × 1920, the size Play recommends. No wider than the app's
-    // own phone width (--phone-reference, 412px), or it shows a strip each side.
-    { viewport: { width: 405, height: 720 }, deviceScaleFactor: 8 / 3, timezoneId: "Asia/Kolkata", locale: "en-IN" }
-  : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.6, timezoneId: "Asia/Kolkata", locale: "en-IN" };
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.6, timezoneId: "Asia/Kolkata", locale: "en-IN" };
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const context = await browser.newContext({ ...PHONE, reducedMotion: "reduce" });
@@ -61,7 +50,6 @@ const page = await context.newPage();
 // Only the hour is staged. Timers run as usual.
 await page.clock.setFixedTime(MORNING);
 
-let taken = 0;
 async function save(name) {
   // In development the framework floats its own badge over the page.
   await page.evaluate(() => document.querySelectorAll("nextjs-portal").forEach((el) => el.remove()));
@@ -70,21 +58,25 @@ async function save(name) {
   const session = await context.newCDPSession(page);
   const { width, height } = PHONE.viewport;
   const { data } = await session.send("Page.captureScreenshot", {
-    ...(PLAY ? { format: "png" } : { format: "webp", quality: 86 }),
+    format: "webp",
+    quality: 86,
     clip: { x: 0, y: 0, width, height, scale: PHONE.deviceScaleFactor },
   });
   await session.detach();
-  mkdirSync(out, { recursive: true });
-  // Play shows them in the order they are uploaded, so the names carry it.
-  const file = join(out, PLAY ? `phone-${++taken}-${name}.png` : `shot-${name}.webp`);
+  const file = join(out, `shot-${name}.webp`);
   writeFileSync(file, Buffer.from(data, "base64"));
   console.log(`wrote ${file}`);
 }
 
+// The product's name, read from the app itself (lib/brand.ts), so this check
+// follows a rename.
+const BRAND = /BRAND = "([^"]+)"/.exec(readFileSync(join(here, "..", "..", "lib", "brand.ts"), "utf8"))?.[1];
+if (!BRAND) throw new Error("Could not read the product's name from lib/brand.ts.");
+const named = new RegExp(BRAND.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*"), "i");
+
 async function refuse(what) {
   const text = await page.evaluate(() => document.body.innerText);
-  // The working name is read from the app itself, so this follows a rename.
-  if (/bharosa/i.test(text)) throw new Error(`${what}: the product's name is on this screen. Pick another, or crop.`);
+  if (named.test(text)) throw new Error(`${what}: the product's name is on this screen. Pick another, or crop.`);
 }
 
 // ---- sign in ---------------------------------------------------------------
@@ -117,22 +109,6 @@ if (!/\/member$/.test(new URL(page.url()).pathname)) throw new Error(`Expected T
 
 // ---- Today -----------------------------------------------------------------
 await refuse("Today");
-if (PLAY) {
-  // The sample member's newest message from Deepika is a "voice note": typed
-  // words, shown with a play button and a length, and tapping it shows the
-  // words. There is no recording. A store listing is read as a promise of what
-  // the app does, so this picture starts at the check-in, below that card.
-  await page.evaluate(() => {
-    const box = document.querySelector(".scroll-hide");
-    const hint = [...document.querySelectorAll("p")].find((el) => el.textContent?.trim() === "Tap to read the transcript");
-    let card = hint;
-    while (card && card !== box && getComputedStyle(card).borderTopWidth === "0px") card = card.parentElement;
-    if (!box || !card || card === box) throw new Error("Today: could not find the note card to scroll past.");
-    // Its bottom edge goes to the top of the screen: the check-in comes next.
-    box.scrollTop += card.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
-  });
-  await page.waitForTimeout(600);
-}
 await save("today");
 
 // ---- one action, in its three sizes ----------------------------------------

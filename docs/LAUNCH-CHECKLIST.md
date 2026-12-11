@@ -11,7 +11,7 @@ and the short list of things only the owner can do.
 | --- | --- |
 | **The app** (Vercel, `deepika-health-app`) | Running on its own Neon database with `AUTH_SECRET`, `COACH_PASSWORD` and `MEMBERS` set; no demo credentials shown. Sign-up is **open to anyone with the link**, with no join code (decided 10 December 2026). Previews of other branches need a Vercel sign-in (since 10 December 2026); the production address stays open to everyone. |
 | **The website** (Vercel, `deepika-health-site`) | Live at **https://deepika-health-site.vercel.app** since 17 October 2026 — its own project, separate from the app and its database, built from `website/` on every push to `main`. Vercel Authentication is off on it, previews included, so any link to it opens for anyone; it has no database and no secrets to protect. `noindex` until the name is final. |
-| **The Android app** | The pipeline builds a real bundle (`.github/workflows/android.yml`), signed with a throwaway key until the owner adds the upload-key secrets. **Nothing is published.** |
+| **The phone apps** | **Being built as native apps for Google Play and the App Store** (`docs/decisions/ADR-002-native-apps.md`, 11 December 2026). The Android web wrapper and its build were retired that day; nothing was ever published. |
 
 ## Fixed in the launch pass
 
@@ -214,24 +214,19 @@ In rough order. Items 1–4 are small and should be done before anyone is invite
    to an inbox someone reads. Play also requires a developer contact address.
 4. **Sign in as Deepika → Members → *Remove sample members*** when you are ready
    for the console to show only real people.
-5. **Choose the name.** Then change it in one pass: the app (page titles, manifest,
-   launcher icon, privacy page), `lib/brand.ts`, `android/twa-manifest.json`
-   (including the package ID — permanent from the first install), and
-   `WEBSITE_BRAND` for the site. Do this *before* uploading anything to Play.
+5. **The name is Project YOU** (11 December 2026). The app, the site's settings
+   and the docs were renamed in one pass. The store identifiers follow the
+   domain and wait for Eshan's yes (`docs/decisions/ADR-002-native-apps.md`).
 6. **Deepika: replace the "Meet Deepika" paragraph on the website** with her own
    words and a photo, and read the privacy page once — it speaks in her name.
-7. **Android → Play** (needs your accounts; see `docs/ANDROID.md` for the full
-   steps): generate the upload key on your own machine, add the three GitHub
-   secrets, run the *Android build* workflow, create the app in Play Console,
-   upload to **internal testing**, copy the **app signing** SHA-256 into Vercel as
-   `ANDROID_CERT_SHA256`, redeploy, and check `/.well-known/assetlinks.json`.
-   Then the forms: Data safety, content rating, App access, store listing
-   (`docs/PLAY-LISTING.md`, which answers them question by question). A
-   personal Play account must then run a closed test with at least 12 testers
-   for 14 days before it can publish; the pilot can be that test
-   (`docs/ANDROID.md`, *From a closed test to production*).
-8. **Create a reviewer account** (sign up normally) and give it to Google under
-   *App content → App access*.
+7. **The stores**: native apps for Google Play and the App Store, built with
+   EAS the way FitRocks Friends was. The order, from the domain to TestFlight
+   and Play internal testing, is in `docs/decisions/ADR-002-native-apps.md`;
+   every store answer will be in `docs/STORE_SUBMISSION.md`. The Play account
+   must run a closed test with at least 12 testers for 14 days before it can
+   publish, and the pilot can be that test.
+8. **Create a reviewer account per store** (sign up normally, as a member) and
+   give it in each store's review form. Never Deepika's own sign-in.
 9. **When the name is final**, set `WEBSITE_INDEXABLE=1`, `WEBSITE_PUBLIC_URL` and
    `WEBSITE_PLAY_URL` on the website project and redeploy.
 10. **`CRON_SECRET` is set: done 10 December 2026.** A random 64-character

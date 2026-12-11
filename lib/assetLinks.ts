@@ -1,20 +1,18 @@
-import twa from "../android/twa-manifest.json";
-
 /**
  * Digital Asset Links: the statement this site makes so that Android trusts
- * the Play Store app to open it full screen, with no URL bar.
+ * an app to open its links.
  *
- * Android compares two things against the installed app — its package name
- * and the fingerprint of the key Google signs it with. The package name is
- * read from the same file the Android bundle is built from, so the two cannot
- * drift apart. They once did: from August to December 2026 this statement
- * named a package nothing was ever built as, and setting the fingerprint alone
- * would have left the URL bar in place with nothing to say why.
- *
- * The fingerprint only exists after the first upload to the Play Console, so
- * it comes from a setting (ANDROID_CERT_SHA256) — see docs/ANDROID.md.
+ * Android compares two things against the installed app: its package name and
+ * the fingerprint of the key Google signs it with. There is no Android app to
+ * name yet. The web wrapper that was built from android/twa-manifest.json was
+ * retired on 11 December 2026 for a native app (ADR-002), whose package is
+ * chosen with the domain. When it is, it gets read here from the app's own
+ * config (mobile/app.json), so the two cannot drift apart. They once did: from
+ * August to December 2026 this statement named a package nothing was ever
+ * built as. Until then the statement is empty, whatever ANDROID_CERT_SHA256
+ * says.
  */
-export const ANDROID_PACKAGE: string = twa.packageId;
+export const ANDROID_PACKAGE: string | null = null;
 
 const FINGERPRINT = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
 
@@ -26,17 +24,17 @@ export type AssetLink = {
 /**
  * The statement for a fingerprint setting: one or more SHA-256 fingerprints,
  * separated by commas or spaces. Anything that is not a fingerprint is left
- * out, and with none at all the answer is an empty list — the honest answer
- * before the app exists, rather than a malformed entry that fails
- * verification.
+ * out, and with no app or no fingerprint the answer is an empty list — the
+ * honest answer, rather than a malformed entry that fails verification.
  */
-export function assetLinks(setting: string | undefined): AssetLink[] {
+export function assetLinks(setting: string | undefined, pkg: string | null = ANDROID_PACKAGE): AssetLink[] {
+  if (!pkg) return [];
   return (setting || "")
     .split(/[\s,]+/)
     .map((f) => f.trim().toUpperCase())
     .filter((f) => FINGERPRINT.test(f))
     .map((fp) => ({
       relation: ["delegate_permission/common.handle_all_urls"],
-      target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: [fp] },
+      target: { namespace: "android_app", package_name: pkg, sha256_cert_fingerprints: [fp] },
     }));
 }

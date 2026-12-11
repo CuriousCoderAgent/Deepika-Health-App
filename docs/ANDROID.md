@@ -1,5 +1,12 @@
 # Bharosa on Google Play
 
+> **Superseded on 11 December 2026.** The web wrapper described here was
+> retired, and `android/twa-manifest.json` and its build with it. The app,
+> now called Project YOU, goes to Google Play and the App Store as a native
+> app instead (`docs/decisions/ADR-002-native-apps.md`). This page is kept for
+> what it says about Play's own rules, the closed test above all, which still
+> apply.
+
 The Android app is a **Trusted Web Activity**: a thin native shell around the
 same site that runs on the web. The consequence worth understanding before
 anything else is that **a Vercel deploy updates the Android app too**. Copy
