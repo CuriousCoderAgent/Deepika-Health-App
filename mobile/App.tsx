@@ -16,7 +16,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { House, UserRound } from "lucide-react-native";
+import { House, MessageCircle, UserRound } from "lucide-react-native";
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
@@ -28,7 +28,9 @@ import { Txt } from "./src/ui";
 import { SignIn } from "./src/screens/SignIn";
 import { Today } from "./src/screens/Today";
 import { You } from "./src/screens/You";
-import { NotSetUp } from "./src/screens/NotSetUp";
+import { FirstRun } from "./src/screens/FirstRun";
+import { Coach } from "./src/screens/Coach";
+import { unreadFromCoach } from "../lib/thread";
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -36,7 +38,7 @@ const CACHE = "project-you:record";
 /** The white Deepika's logo was made on, so the sign-in screen shows no edge round it. */
 const LOGO_WHITE = "#FEFEFE";
 type Phase = "loading" | "signedOut" | "in";
-type Tab = "today" | "you";
+type Tab = "today" | "coach" | "you";
 
 const say = (title: string, message: string) => {
   if (Platform.OS === "web") globalThis.alert?.(`${title}\n\n${message}`);
@@ -113,8 +115,9 @@ function Shell() {
     if ((fontsLoaded || fontError) && phase !== "loading") void SplashScreen.hideAsync().catch(() => undefined);
   }, [fontsLoaded, fontError, phase]);
 
+  /** One change, through the server. Quiet: no message if it fails, for a change she did not ask for. */
   const change = useCallback(
-    async (c: Change) => {
+    async (c: Change, quiet = false) => {
       try {
         keep(await api.change(c));
         return true;
@@ -123,7 +126,7 @@ function Shell() {
           signedOut();
           return false;
         }
-        say("Not saved", e instanceof ApiError ? e.message : "Something went wrong. Try again.");
+        if (!quiet) say("Not saved", e instanceof ApiError ? e.message : "Something went wrong. Try again.");
         return false;
       }
     },
@@ -141,14 +144,28 @@ function Shell() {
     );
   }
 
+  // First run has no tabs, as on the website: there is nothing behind them yet.
+  if (!doc.member.onboardedAt) {
+    return (
+      <SafeAreaView style={styles.app} edges={["top", "left", "right"]}>
+        <StatusBar style="dark" />
+        <View style={{ flex: 1 }}>
+          <FirstRun doc={doc} change={change} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const unread = unreadFromCoach(doc.messages, doc.member.id);
+
   return (
     <SafeAreaView style={styles.app} edges={["top", "left", "right"]}>
       <StatusBar style="dark" />
       <View style={{ flex: 1 }}>
-        {!doc.member.onboardedAt ? (
-          <NotSetUp doc={doc} onRefresh={refresh} />
-        ) : tab === "today" ? (
+        {tab === "today" ? (
           <Today doc={doc} change={change} refresh={refresh} />
+        ) : tab === "coach" ? (
+          <Coach doc={doc} change={change} refresh={refresh} />
         ) : (
           <You
             doc={doc}
@@ -171,6 +188,13 @@ function Shell() {
       </View>
       <SafeAreaView edges={["bottom"]} style={styles.tabs}>
         <TabButton label="Today" icon={House} on={tab === "today"} onPress={() => setTab("today")} />
+        <TabButton
+          label="Coach"
+          icon={MessageCircle}
+          on={tab === "coach"}
+          onPress={() => setTab("coach")}
+          dot={unread > 0 && tab !== "coach"}
+        />
         <TabButton label="You" icon={UserRound} on={tab === "you"} onPress={() => setTab("you")} />
       </SafeAreaView>
     </SafeAreaView>
@@ -182,22 +206,26 @@ function TabButton({
   icon: Icon,
   on,
   onPress,
+  dot,
 }: {
   label: string;
   icon: typeof House;
   on: boolean;
   onPress: () => void;
+  /** Something from Deepika she has not seen. Marigold: her voice. */
+  dot?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: on }}
-      accessibilityLabel={label}
+      accessibilityLabel={dot ? `${label}, new from Deepika` : label}
       onPress={onPress}
       style={styles.tab}
     >
       <View style={[styles.tabDot, on && { backgroundColor: color.effortTint }]}>
         <Icon size={22} color={on ? color.stretch : color.inkFaint} strokeWidth={1.8} />
+        {dot && <View style={styles.unread} />}
       </View>
       <Txt variant="small" style={{ color: on ? color.stretch : color.inkFaint, fontSize: 13, marginTop: 2 }}>
         {label}
@@ -216,4 +244,15 @@ const styles = StyleSheet.create({
   },
   tab: { flex: 1, alignItems: "center", justifyContent: "center", minHeight: TAP + 16, paddingVertical: 6 },
   tabDot: { width: 56, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  unread: {
+    position: "absolute",
+    top: 3,
+    right: 14,
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: color.marigold,
+    borderWidth: 1.5,
+    borderColor: color.card,
+  },
 });

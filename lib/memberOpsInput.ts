@@ -84,7 +84,8 @@ export function parseMemberOp(body: unknown): Parsed {
       if (a.gender !== undefined && !["woman", "man", "other"].includes(a.gender as string))
         return no("onboarding: gender is woman, man or other.");
       if (!str(a.lifeStage, 120, 1)) return no("onboarding: lifeStage is required.");
-      if (!strings(a.goals, 5, 200)) return no("onboarding: goals is a list of at most 5.");
+      // Every suggestion (lib/onboardingQuestions.ts) and one in her own words.
+      if (!strings(a.goals, 10, 200)) return no("onboarding: goals is a list of at most 10.");
       if (!str(a.wontDo, 500)) return no("onboarding: wontDo is at most 500 characters.");
       if (!Array.isArray(a.constraints) || a.constraints.length > 10 || !a.constraints.every((c) => str(c, 200)))
         return no("onboarding: constraints is a list of at most 10.");

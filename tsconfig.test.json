@@ -28,6 +28,8 @@
     "lib/auth.ts",
     "lib/assetLinks.ts",
     "lib/memberOps.ts",
-    "lib/memberOpsInput.ts"
+    "lib/memberOpsInput.ts",
+    "lib/thread.ts",
+    "lib/onboardingQuestions.ts"
   ]
 }

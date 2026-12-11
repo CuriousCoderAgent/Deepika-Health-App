@@ -8,15 +8,22 @@ console stays on the website. Why, and the order of work:
 ## What is in it (11 December 2026)
 
 - **Sign in, or create an account**, on the same accounts as the website.
+- **First-run**: the website's six questions, in the same words and with the
+  same answers on offer (`lib/onboardingQuestions.ts`, shared by both). Its
+  answers build the opening plan on the server, exactly as on the website.
 - **Today**: the one-tap check-in, today's actions in their three sizes, "Not
   today", Undo, and a session logged with how hard it felt and whether
   something hurt.
+- **Coach**: the conversation with Deepika, oldest first (`lib/thread.ts`,
+  shared with the website), her next session and the last one's recap.
+  Writing to her saves the message unread, so it reaches her Radar; opening
+  the tab marks what she sent as read, and a marigold dot on the tab says
+  something from her is waiting.
 - **You**: sign out, the privacy policy, and deleting the account and
   everything in it, which both stores require inside the app.
 
-**Not yet:** first-run (someone new is sent to the website for its questions
-for now), Journey, Movement, messages with Deepika, food, reports, reminders by
-push notification, and Sign in with Apple.
+**Not yet:** Journey, Movement, Insights, food, reports, the weekly reflection,
+reminders by push notification, and Sign in with Apple.
 
 ## How it talks to the server
 

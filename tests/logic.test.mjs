@@ -30,6 +30,8 @@ const auth = require("../.test-build/lib/auth.js");
 const links = require("../.test-build/lib/assetLinks.js");
 const mops = require("../.test-build/lib/memberOps.js");
 const opInput = require("../.test-build/lib/memberOpsInput.js");
+const th = require("../.test-build/lib/thread.js");
+const oq = require("../.test-build/lib/onboardingQuestions.js");
 
 // ---------------------------------------------------------------- fixtures
 /** Every source file under a folder, as [path, text]. */
@@ -1396,5 +1398,28 @@ test("what the phone may send is checked before anything is applied", () => {
   assert.ok(!ok({ op: "onboarding", answers: { ...answers, consent: { health: false, reports: false } } }), "nothing is stored without consent");
   assert.ok(!ok({ op: "delete-everything" }));
   assert.ok(!ok(null));
+});
+
+test("first-run on the phone can send every goal the website offers, and one of her own", () => {
+  const goals = [...oq.GOAL_SUGGESTIONS, "Walk my daughter to school"];
+  const answers = { age: 44, lifeStage: oq.LIFE_STAGES_WOMEN[0], goals, wontDo: "", constraints: [...oq.CONSTRAINT_SUGGESTIONS], checkInPreference: "morning", consent: { health: true, reports: true } };
+  const parsed = opInput.parseMemberOp({ op: "onboarding", answers });
+  assert.ok(parsed.ok, parsed.error);
+});
+
+test("a conversation reads oldest first, whatever order the list is in", () => {
+  const msg = (id, dayOffset, time, from = "member") => ({ id, memberId: "a", from, kind: "text", body: id, dayOffset, time, read: false });
+  // New messages go on the front of the list; the seed is written oldest first.
+  let s = { messages: [msg("older", -2, "9:40 pm"), msg("later", -2, "11:20 pm"), msg("other", 0, "1:00 am")] };
+  s.messages[2].memberId = "b";
+  s = mops.sendMessage(s, "a", { from: "member", kind: "text", body: "first", dayOffset: 0, time: "just now", read: false }, "10:01 am", "m1");
+  s = mops.sendMessage(s, "a", { from: "coach", kind: "text", body: "reply", dayOffset: 0, time: "just now", read: false }, "12:30 pm", "m2");
+  s = mops.sendMessage(s, "a", { from: "member", kind: "text", body: "thanks", dayOffset: 0, time: "just now", read: false }, "12:30 pm", "m3");
+  assert.deepEqual(th.thread(s.messages, "a").map((m) => m.id), ["older", "later", "m1", "m2", "m3"]);
+  assert.equal(th.clockMinutes("12:05 am"), 5);
+  assert.equal(th.clockMinutes("12:05 pm"), 12 * 60 + 5);
+  assert.equal(th.clockMinutes(cal.clockLabel(new Date("2026-12-11T13:30:00Z"))), 19 * 60, "the clock label the server writes");
+  assert.equal(th.unreadFromCoach(s.messages, "a"), 1, "Deepika's reply waits to be read");
+  assert.equal(th.unreadFromCoach(mops.markRead(s, "a").messages, "a"), 0);
 });
 

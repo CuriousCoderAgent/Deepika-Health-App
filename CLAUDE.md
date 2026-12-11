@@ -277,6 +277,10 @@ lib/
                             applies them, and so does the server for the phone
                             app (app/api/member/ops, checked by memberOpsInput.ts)
   privacy.ts                What a member may read/write of her own document
+  thread.ts                 A conversation with Deepika, oldest first by the clock;
+                            what she sent that is not read yet
+  onboardingQuestions.ts    First-run's questions and answers, for the website
+                            and the phone app alike
   foodParse.ts              "2 rotis and dal" → entries she checks; a word matcher, not AI
   reminders.ts              When a check-in reminder goes out and what it says (pure)
   push.ts                   Web Push sending and VAPID keys — server-only

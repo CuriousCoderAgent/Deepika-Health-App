@@ -14,7 +14,7 @@ import type {
   WorkoutLog,
 } from "../../lib/types";
 
-export type { DailyAction, EffortLevel, Member, Message, PulseEntry };
+export type { DailyAction, EffortLevel, Member, Message, PulseEntry, Session };
 
 export interface MemberDoc {
   member: Member;
@@ -41,4 +41,17 @@ export type Change =
       rpe: number;
       painFlag: boolean;
       feltLike?: string;
+    }
+  | {
+      op: "onboarding";
+      answers: {
+        age: number;
+        gender?: "woman" | "man" | "other";
+        lifeStage: string;
+        goals: string[];
+        wontDo: string;
+        constraints: string[];
+        checkInPreference: "morning" | "evening";
+        consent: { health: true; reports: boolean };
+      };
     };

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Activity, CalendarHeart, Home, MessageCircle, TrendingUp } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { unreadFromCoach } from "@/lib/thread";
 import Toaster from "@/components/Toast";
 
 const tabs = [
@@ -41,9 +42,7 @@ export default function MemberLayout({ children }: { children: React.ReactNode }
     if (needsOnboarding) router.replace("/onboarding");
   }, [needsOnboarding, router]);
 
-  const unread = messages.filter(
-    (m) => m.memberId === activeMember.id && m.from !== "member" && !m.read
-  ).length;
+  const unread = unreadFromCoach(messages, activeMember.id);
 
   return (
     /* h-dvh + overflow-hidden means the page itself never scrolls or pans.

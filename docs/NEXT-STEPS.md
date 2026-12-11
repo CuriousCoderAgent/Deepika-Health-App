@@ -277,7 +277,8 @@ Project You. The domain is projectyoubydeepika.com, bought on 11 December.
 
 **Started 11 December 2026, iPhone first:** the server applies a member's
 changes for the phone (`POST /api/member/ops`), and `mobile/` has sign-in,
-Today and the account screen, checked in a phone-sized browser against a local
+first-run (the website's six questions), Today, the conversation with Deepika
+and the account screen, checked in a phone-sized browser against a local
 server (`mobile/README.md`). To build it for a cloud iPhone, the Expo project
 `project-you` has to exist on the FitRocks Expo account and be connected to
 this repository, with `mobile` as its base directory.

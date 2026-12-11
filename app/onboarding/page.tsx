@@ -9,10 +9,17 @@ import {
   FileText,
   Moon,
   Shield,
-  Sprout,
   Sunrise,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
+import {
+  CONSTRAINT_SUGGESTIONS,
+  GENDERS,
+  GOAL_SUGGESTIONS,
+  LIFE_STAGES_GENERAL,
+  LIFE_STAGES_WOMEN,
+  type Gender,
+} from "@/lib/onboardingQuestions";
 
 /**
  * First run — M00–M05 from the brief, compressed into six screens.
@@ -25,57 +32,6 @@ import { useStore } from "@/lib/store";
  * Fields are pre-filled from what is already on her record, so a coach
  * clicking through a demo never blanks out good data by accident.
  */
-
-/**
- * "Where you are right now" depends on who is answering.
- *
- * This step is required, and every option used to be a menstrual-cycle state —
- * which meant a man could create an account and then hit a screen he could not
- * truthfully answer or skip past. The practice is still built around women in
- * midlife and that set stays exactly as it was; the others are a genuine
- * question about life stage rather than a watered-down version of this one.
- */
-const LIFE_STAGES_WOMEN = [
-  "My cycle is regular",
-  "My cycle has become irregular",
-  "I think I'm in perimenopause",
-  "My periods have stopped",
-  "I'm not sure",
-];
-
-const LIFE_STAGES_GENERAL = [
-  "I'm starting from scratch",
-  "I used to be active and stopped",
-  "I train, but something has changed",
-  "I'm managing a health condition",
-  "I'm not sure",
-];
-
-const GENDERS = [
-  { value: "woman", label: "Woman" },
-  { value: "man", label: "Man" },
-  { value: "other", label: "Prefer to self-describe or not say" },
-] as const;
-
-type Gender = (typeof GENDERS)[number]["value"];
-
-const GOAL_SUGGESTIONS = [
-  "Stop feeling wiped out by the afternoon",
-  "Get my strength back",
-  "Sleep through the night",
-  "Build a habit that survives a bad week",
-  "Understand what's happening to my body",
-  "Feel like myself again",
-];
-
-const CONSTRAINT_SUGGESTIONS = [
-  "I travel often",
-  "No gym — home only",
-  "Evenings are unpredictable",
-  "Vegetarian",
-  "Early mornings don't work",
-  "Long commute",
-];
 
 const TOTAL_STEPS = 6;
 
@@ -191,9 +147,9 @@ export default function Onboarding() {
         {/* 0 — Welcome */}
         {step === 0 && (
           <div className="animate-rise pt-6">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-effort-tint text-effort-stretch">
-              <Sprout size={22} strokeWidth={1.8} />
-            </span>
+            {/* The figure from Deepika's logo (brand/). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon-192.png" alt="" width={56} height={56} className="h-14 w-14 rounded-2xl shadow-card" />
             <h1 className="mt-5 font-display text-[1.75rem] leading-tight">
               Welcome, {m.name.split(" ")[0]}.
             </h1>

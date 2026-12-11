@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Mic, Send, CalendarClock, RefreshCw } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { whenLabel } from "@/lib/calendar";
+import { thread as threadOf } from "@/lib/thread";
 
 export default function CoachInbox() {
   const { activeMember: m, messages, sendMessage, markRead, sessions } = useStore();
@@ -15,9 +16,7 @@ export default function CoachInbox() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [m.id]);
 
-  const thread = messages
-    .filter((x) => x.memberId === m.id)
-    .sort((a, b) => a.dayOffset - b.dayOffset);
+  const thread = threadOf(messages, m.id);
 
   const upcoming = sessions
     .filter((s) => s.memberId === m.id && s.status === "scheduled")

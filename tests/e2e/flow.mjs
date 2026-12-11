@@ -502,4 +502,25 @@ export default async function flow({ base, browser, db, problems, coachPassword,
       pulse?.provenance?.enteredBy === "Deepika",
     JSON.stringify(pulse ?? "nothing saved")
   );
+
+  // ------------------------------------------- H. a conversation, in order
+  // A new message goes on the front of the stored list, and the Coach tab used
+  // to keep list order within a day: two messages written the same day showed
+  // newest first. The order now comes from the clock (lib/thread.ts).
+  await a.goto(`${base}/member/coach`, { waitUntil: "networkidle" });
+  const box = a.getByPlaceholder("Ask Deepika something");
+  for (const body of ["First, about Friday.", "Second, a follow-up."]) {
+    await box.fill(body);
+    await a.getByRole("button", { name: "Send", exact: true }).click();
+    await seen(a.getByText(body, { exact: true }));
+  }
+  await db.memberWhen(ARJUN.username, (d) => d.messages.filter((x) => x.from === "member").length === 2);
+  await a.reload({ waitUntil: "networkidle" });
+  await seen(a.getByText("Second, a follow-up.", { exact: true }));
+  const conversation = await textOf(a.locator("body"));
+  check(
+    "H1  two messages written the same day read in the order they were written",
+    conversation.indexOf("First, about Friday.") > -1 && conversation.indexOf("First, about Friday.") < conversation.indexOf("Second, a follow-up."),
+    conversation.slice(0, 200)
+  );
 }
