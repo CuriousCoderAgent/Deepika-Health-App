@@ -146,8 +146,14 @@ they are, so India only would have shut them out.
 
 Apple requires one set for the largest iPhones: **6.9-inch (1320 × 2868 or
 1290 × 2796)**, or 6.5-inch (1284 × 2778 or 1242 × 2688); smaller iPhones
-reuse it. A 6.1-inch iPhone's screenshots (1179 × 2556) are **not** accepted
-for the required set, so they need an iPhone Pro Max or Plus.
+reuse it. A 6.1-inch iPhone's screenshots (1179 × 2556) are not accepted as
+that set as they are.
+
+**Eshan's phone is an iPhone 14 Pro** (1179 × 2556). Its screen is the same
+shape as the 1290 × 2796 size to within 0.02% (0.46127 against 0.46137), so
+his screenshots are scaled up by 9.4% to exactly 1290 × 2796: nothing
+cropped, nothing added, nothing drawn. They stay photographs of the real app
+on his phone; only their size changes.
 
 Three to five, from the TestFlight build on a real phone, signed in as the
 reviewer account (section 5), never a real member's:
