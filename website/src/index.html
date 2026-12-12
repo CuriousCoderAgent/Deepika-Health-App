@@ -304,7 +304,7 @@
       <div class="coach-main">
         <p class="eyebrow eyebrow-warm">Your coach</p>
         <h2 id="coach-h">Meet Deepika</h2>
-        {{#COACH_PHOTO}}<img class="portrait" src="{{COACH_PHOTO}}" width="640" height="800" loading="lazy" decoding="async" alt="Deepika">{{/COACH_PHOTO}}
+        {{#COACH_PHOTO}}<div class="portrait-mount"><img class="portrait" src="{{COACH_PHOTO}}" width="640" height="800" loading="lazy" decoding="async" alt="Deepika"></div>{{/COACH_PHOTO}}
         <p>
           Deepika is a health coach and personal trainer in India. She works
           one-to-one with women on strength, energy, sleep and food, through
@@ -325,6 +325,8 @@
           conversation that actually helps.
         </p>
       </div>
+      <div class="coach-side">
+      {{^COACH_PHOTO}}<img class="coach-art" src="/botanical-study.svg" alt="" width="420" height="450" loading="lazy" decoding="async">{{/COACH_PHOTO}}
       <aside class="scope" aria-label="What this is and isn't">
         <h3>Coaching, not medical care</h3>
         <p>
@@ -341,6 +343,7 @@
           Deepika will tell you the same.
         </p>
       </aside>
+      </div>
     </div>
   </section>
 

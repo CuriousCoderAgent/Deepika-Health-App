@@ -248,3 +248,67 @@ details a { text-underline-offset: 3px; }
 .survey-after a { color: var(--ink-soft); font-weight: 500; text-underline-offset: 3px; }
 .survey-about { padding-top: 64px; }
 @media (min-width: 960px) { .narrow-only { display: none; } }
+
+/* Editorial botanical layer. Local, decorative SVGs only; brand tokens and
+   Deepika's marigold voice remain untouched. No script or animation. */
+.hero::before { background: radial-gradient(ellipse, rgba(168,194,180,.30), transparent 72%); filter:none; }
+.hero::after { background: radial-gradient(ellipse, rgba(168,194,180,.34), transparent 72%); filter:none; }
+.projects { position:relative; isolation:isolate; border:1px solid var(--line); box-shadow:0 1px 0 var(--line),0 24px 52px -32px rgba(21,35,47,.32); }
+@media (min-width: 900px) {
+  .projects::before { content:""; position:absolute; width:220px; height:72px; left:-50px; top:-55px; background:url("/botanical-sprig.svg") center/contain no-repeat; transform:rotate(-13deg); pointer-events:none; z-index:-1; }
+  .projects::after { content:""; position:absolute; width:180px; height:60px; right:-35px; bottom:-42px; background:url("/botanical-sprig.svg") center/contain no-repeat; transform:rotate(165deg); pointer-events:none; z-index:-1; }
+}
+.promise { position:relative; }
+.six article { padding-block:26px; }
+.how-grid { gap:44px; }
+.path li::before { left:5px; width:34px; background: url("/botanical-vine.svg") center top/34px 136px repeat-y; opacity:.72; }
+.n { border:1px solid var(--green-light); }
+.leave { border-top:3px solid var(--green-light); }
+.leave::after { content:""; display:block; width:140px; height:46px; margin:24px auto 0; background:url("/botanical-sprig.svg") center/contain no-repeat; }
+#app .shots { grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; scroll-snap-type:none; gap:32px 24px; }
+#app .shots li { width:100%; max-width:260px; justify-self:center; }
+#app .frame { box-shadow:0 18px 36px -24px rgba(21,35,47,.38); }
+@media (max-width: 479px) { #app .shots { grid-template-columns:minmax(0,1fr); gap:30px; } }
+@media (min-width: 900px) { #app .shots { grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; } }
+.coach { align-items:start; }
+.coach-side { display:grid; gap:24px; min-width:0; }
+.coach-art { width:min(100%,340px); height:auto; justify-self:center; }
+.portrait-mount { position:relative; width:min(100%,356px); padding:12px; margin:0 0 24px; background:var(--green-tint); border:1px solid var(--green-light); border-radius:180px 180px 24px 24px; }
+.portrait-mount .portrait { max-width:none; margin:0; border-radius:170px 170px 17px 17px; }
+.portrait-mount::after { content:""; position:absolute; right:0; bottom:0; width:45%; aspect-ratio:220/72; background:url("/botanical-sprig.svg") center/contain no-repeat; pointer-events:none; }
+.said { border-left:3px solid var(--marigold-line); }
+.final { position:relative; overflow:hidden; }
+.final-inner { position:relative; }
+.final::before { content:""; position:absolute; width:220px; height:72px; bottom:12px; left:10px; background:url("/botanical-sprig.svg") center/contain no-repeat; opacity:.35; transform:rotate(-15deg); pointer-events:none; }
+.final :focus-visible { outline-color:#fff; }
+/* Accessibility: readable content, generous controls, no sideways scrolling. */
+.fine,.soon,.shots p,.shots-note,.also dd,.scope p,.foot-note,.foot-fine,.survey-after,.notice p { font-size:17px; }
+.btn,.btn-small,.links a,.signin,.foot-links a { font-size:17px; }
+.brand,.links a,.signin,.foot-links a,.links-row a { min-height:44px; display:inline-flex; align-items:center; }
+.links { display:none; }
+.signin { display:none; }
+@media (min-width: 640px) { .signin { display:inline-flex; } }
+@media (min-width: 1200px) { .links { display:flex; gap:16px; } .top-actions { margin-left:0; } }
+@media (min-width:960px) and (max-width:1199px) { .top-actions { margin-left:auto; } .narrow-only { display:inline-flex; } }
+.notice a { white-space:normal; display:inline-flex; min-height:44px; align-items:center; }
+.foot-links a,.links-row a,.survey-after a { overflow-wrap:anywhere; }
+.survey-after a { display:inline-flex; min-height:44px; align-items:center; }
+@media (max-width: 639px) {
+  .wrap { padding-inline:20px; }
+  .survey-card { margin-inline:-20px; }
+  .top-row { gap:10px; padding-block:8px; }
+  .brand { gap:6px; font-size:1.15rem; min-width:0; }
+  .brand span { overflow-wrap:anywhere; }
+  .mark { width:34px; height:34px; flex:none; }
+  .top-actions { flex:none; }
+  .btn-small { padding-inline:10px; text-align:center; line-height:1.2; max-width:150px; }
+  .hero,.section,.promise,.final { padding-block:56px; }
+  .projects { padding:20px 14px; }
+  .pj-list li { padding:10px 8px; gap:6px; grid-template-columns:20px 3.5em minmax(0,1fr); }
+  .pj-what { overflow-wrap:anywhere; }
+  .step { padding-inline:6px; }
+  .path li { padding-left:56px; }
+  .leave,.scope,.said { padding:22px; }
+  .final::before { opacity:.2; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
