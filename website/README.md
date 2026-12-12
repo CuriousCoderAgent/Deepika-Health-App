@@ -85,6 +85,14 @@ questions about phones, reports and accounts. Every one of these has to be
 true of the app as it is today. If a feature changes, the sentence changes
 with it.
 
+## Editorial review (December 2026)
+
+The `editorial/human-voice` preview revises the public-facing language for warmth,
+clarity and natural rhythm. Deepika's six principles, coaching sequence, timings,
+privacy statements, existing quotation and app capabilities remain the basis of the
+copy. Deepika should read the new wording about her method and founder biography
+before publication. No new medical claims or attributed quotations are intended.
+
 ## Things a person should do before launch
 
 - **Deepika reads the page.** All of the first kind of statement above, and the
