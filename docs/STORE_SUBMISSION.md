@@ -26,7 +26,8 @@ this repository or a chat.
 | 2 | Bundle ID `com.projectyoubydeepika.app` registered on developer.apple.com (team `QVZT4CXR8L`) | Eshan | In progress 12 Dec |
 | 3 | App Store Connect record: iOS, "Project You by Deepika", English (U.K.), SKU `project-you-ios`; its Apple ID into `eas.json` as `submit.production.ios.ascAppId` | Eshan | In progress 12 Dec |
 | 4 | First signed build from a computer: `npx eas-cli build --platform ios --profile production --auto-submit`, signing in to Apple once, reusing the team's distribution certificate and App Store Connect API key | Eshan (his PC's Claude) | In progress 12 Dec |
-| 5 | TestFlight, internal: Eshan and Deepika install and use it for a day | Eshan, Deepika | — |
+| 4a | Google and Apple sign-in on the phone (ADR-003), version 1.0.1. Needs: the app domain's Google callback in the OAuth client; a signed build from a computer, which adds the Sign in with Apple capability; and, for revoking Apple on delete, a Sign in with Apple key in Vercel (`APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`) | Claude (done 12 Dec), then Eshan | Code done; waiting on Eshan |
+| 5 | TestFlight, internal: Eshan and Deepika install and use it for a day | Eshan, Deepika | Build 2 (1.0.0) installed 12 Dec |
 | 6 | Reviewer account made and readied (section 5) | Eshan | — |
 | 7 | TestFlight, external: a "Pilot" group with a public link for the twenty members, after Apple's beta review | Claude prepares, Eshan says yes | — |
 | 8 | Screenshots from a real iPhone (section 4) | Eshan | — |
@@ -71,6 +72,7 @@ Project You is a health-coaching app built around a real coach. Deepika, a healt
 It is made for the middle decades of life, when your body, your sleep and your time all change at once.
 
 WHAT IT DOES
+- Sign in with Apple, Google, or a username and password.
 - A few questions when you start, so your first plan fits your life: what you want, what you won't do, and when a check-in suits you.
 - Today: a short list of what's planned. Every action comes in three sizes, Minimum, Target and Stretch, and doing the minimum counts in full. "Not today" is always an option, and nothing resets.
 - A one-tap check-in on how you're feeling.
@@ -186,7 +188,7 @@ the reviewer account after approval and make a fresh one for the next review.
 **Notes for the reviewer:**
 
 ```
-Project You is a coaching app for the members of one health coach, Deepika. Sign in with the account above; anyone can also create an account from the first screen with a username and password.
+Project You is a coaching app for the members of one health coach, Deepika. Sign in with the account above; anyone can also create an account from the first screen, with Sign in with Apple, Google, or a username and password.
 
 Things to try: Today (mark an action done in any of its three sizes, or "Not today"; the check-in at the top), log a session and say how hard it felt, and the Coach tab, where messages go to Deepika, a real person who reads them. Messages you send from this account reach her; she knows this account belongs to App Review.
 
@@ -210,6 +212,7 @@ Answers for the 1.0 phone app. They match `ios.privacyManifests` in
 | Apple's data type | What it is here | Linked to the user | Used for |
 | --- | --- | --- | --- |
 | Contact Info → Name | The name on the account | Yes | App Functionality |
+| Contact Info → Email Address | Only with Sign in with Apple or Google: the address Apple passes on (often a private relay address) or the Google account's address | Yes | App Functionality |
 | Identifiers → User ID | The username | Yes | App Functionality |
 | Health & Fitness → Health | How she's feeling (the check-in), pain flagged on a session, where she is in life (for women, where her cycle is) from the first-run questions | Yes | App Functionality |
 | Health & Fitness → Fitness | Actions done, sessions logged and how hard they felt | Yes | App Functionality |
@@ -217,8 +220,7 @@ Answers for the 1.0 phone app. They match `ios.privacyManifests` in
 | User Content → Emails or Text Messages | Messages with Deepika | Yes | App Functionality |
 | User Content → Other User Content | What she adds about a session, questions for the next session | Yes | App Functionality |
 
-**Not collected:** email address (the phone app has no Google sign-in),
-location, contacts, photos or videos, audio, browsing or search history,
+**Not collected:** location, contacts, photos or videos, audio, browsing or search history,
 purchases, financial information, usage data, and diagnostics (there is no
 analytics or crash reporting).
 
@@ -256,4 +258,4 @@ later builds of the same version usually do not.
 | --- | --- |
 | Push reminders | Identifiers → Device ID (the push address), Push Notifications capability, a line in the description |
 | Journey, Movement, food, reports, reflection on the phone | The description, Health & Fitness rows, screenshots |
-| Continue with Google on the phone | Sign in with Apple becomes required (guideline 4.8); Contact Info → Email Address |
+| Connecting Google or Apple to an existing account from the phone | Nothing here; it is on the website for Google today (ADR-003) |

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { googleConfig } from "@/lib/google";
+import { appleKey } from "@/lib/appSignIn";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { BRAND } from "@/lib/brand";
 
@@ -23,9 +24,9 @@ export const metadata = {
  */
 
 
-const UPDATED = "16 October 2026";
-/** The date the paragraphs about signing in with Google were written. */
-const UPDATED_WITH_GOOGLE = "24 November 2026";
+/** Last changed for Sign in with Apple in the iPhone app. Before that: the
+ *  paragraphs about Google on 24 November 2026, and the rest on 16 October. */
+const UPDATED_WITH_APPLE = "12 December 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -40,6 +41,9 @@ export default function Privacy() {
   // The two paragraphs about Google are only true where "Continue with Google"
   // is offered, so they are only shown there.
   const google = Boolean(googleConfig());
+  // Deleting an account tells Apple to end the app's access only once the Apple
+  // key is set (lib/appSignIn.ts), so the sentence saying so depends on it.
+  const appleRevokes = Boolean(appleKey());
   return (
     <main className="min-h-dvh bg-paper">
       <div className="mx-auto max-w-2xl px-6 py-12">
@@ -48,7 +52,7 @@ export default function Privacy() {
         </Link>
 
         <h1 className="mt-6 font-display text-[2rem] leading-tight">Privacy</h1>
-        <p className="mt-2 text-[13px] text-ink-faint">Last updated {google ? UPDATED_WITH_GOOGLE : UPDATED}</p>
+        <p className="mt-2 text-[13px] text-ink-faint">Last updated {UPDATED_WITH_APPLE}</p>
 
         <p className="mt-6 text-[15px] leading-relaxed text-ink-soft">
           This app is used by a small number of people coached by Deepika. It
@@ -72,6 +76,14 @@ export default function Privacy() {
                 calendar or your files.
               </li>
             )}
+            <li>
+              If you use Sign in with Apple in the iPhone app: the identifier
+              Apple uses for you with this app, and the email address Apple
+              passes on, which may be a private address Apple makes that
+              forwards to yours. If your account was made that way, your name
+              here is the one you chose to share with Apple, or typed, and your
+              username is made from it. We never see your Apple ID password.
+            </li>
             <li>
               What you answered when you started: your age, how you describe
               yourself, where you are in your cycle or your training, your
@@ -163,6 +175,13 @@ export default function Privacy() {
               also have a password.
             </p>
           )}
+          <p>
+            Only if you choose Sign in with Apple on an iPhone, your phone asks
+            Apple to confirm who you are. Apple learns that you signed in to
+            this app, and when, and nothing about what you log.
+            {appleRevokes &&
+              " If you delete your account, we also ask Apple to end this app’s access to your Apple ID."}
+          </p>
           <p>
             Only if you turn on check-in reminders, each reminder travels
             through your phone&rsquo;s own notification service — Google&rsquo;s

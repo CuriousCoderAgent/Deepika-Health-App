@@ -272,8 +272,8 @@ what it is for. The phone app's server is the app's address.
    that inbox on 12 December, and the address is in the website's footer
    (`SUPPORT_EMAIL` in `website/site.config.json`). It is the contact address
    for both store listings.
-4. **Later, an Apple key for Sign in with Apple**, which he makes and keeps.
-   It never goes into chat.
+4. **An Apple key for Sign in with Apple**, which he makes and keeps, now
+   needed for revoking on delete (below). It never goes into chat.
 
 **Then, in this repository:** the website on the domain, with `/support`,
 `/privacy`, `/terms` and `/account-deletion`; the day rolled forward on the
@@ -302,10 +302,24 @@ builds used, and the rebuilt app opens. Over-the-air updates are in, so after
 the first store build JavaScript changes reach phones in minutes. The order of
 work and every store answer: `docs/STORE_SUBMISSION.md`.
 
-**Waiting on Eshan:** the one-time signed build from a computer (pull `main`
-first, then `npx eas-cli build --platform ios --profile production
---auto-submit` in `mobile/`, signing in to Apple); which iPhone the store
-screenshots come from (Apple needs Pro Max or Plus sizes).
+**Build 2 (1.0.0) is on TestFlight** (12 December): signed from Eshan's
+desktop and installed on his iPhone 14 Pro.
+
+**Google and Apple sign-in on the phone** (ADR-003, version 1.0.1) are built
+and checked. Waiting on Eshan, in this order:
+
+1. The app domain's Google callback,
+   `https://app.projectyoubydeepika.com/api/auth/google/callback`, in the
+   Google OAuth client (item 1 above). Without it Google refuses the phone.
+2. A signed build of 1.0.1 from a computer, the same command as before: it
+   adds the Sign in with Apple capability to the App ID.
+3. A Sign in with Apple key (developer.apple.com, Keys, with Sign in with
+   Apple for `com.projectyoubydeepika.app`), its ID and the .p8 file's text set
+   in Vercel as `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY`, so deleting an account
+   revokes Apple's grant. Signing in works without it.
+
+Store screenshots: from Eshan's iPhone 14 Pro, scaled to 1290 × 2796
+(`docs/STORE_SUBMISSION.md`, section 4).
 
 **Decided 12 December:** availability is every country except the EU (some
 first members are friends abroad; the EU needs a trader declaration with a

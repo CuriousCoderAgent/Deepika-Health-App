@@ -125,6 +125,9 @@ export interface GoogleFlow {
   intent: GoogleIntent;
   /** For "link": whose account. The way back refuses if that has changed. */
   user?: string;
+  /** Started by the phone app: the hash of the key it holds. The way back then
+   *  hands the app a code instead of starting a session (lib/appSignIn.ts). */
+  app?: string;
   /** When this attempt stops being valid, in seconds since 1970. */
   exp: number;
 }
@@ -135,13 +138,14 @@ export const FLOW_COOKIE = "dw_google";
 
 const random = () => randomBytes(32).toString("base64url");
 
-export function newFlow(intent: GoogleIntent, user?: string, now: number = Date.now()): GoogleFlow {
+export function newFlow(intent: GoogleIntent, user?: string, now: number = Date.now(), app?: string): GoogleFlow {
   return {
     state: random(),
     nonce: random(),
     verifier: random(),
     intent,
     ...(user ? { user } : {}),
+    ...(app ? { app } : {}),
     exp: Math.floor(now / 1000) + FLOW_SECONDS,
   };
 }
@@ -187,6 +191,8 @@ export function openFlow(sealed: string | undefined, secret: string, now: number
       typeof flow.exp === "number";
     if (!whole || flow.exp * 1000 < now) return null;
     if (flow.intent === "link" && !flow.user) return null;
+    // The phone app signs in or creates; it never connects Google to an account.
+    if (flow.app !== undefined && (typeof flow.app !== "string" || flow.app.length !== 43 || flow.intent === "link")) return null;
     return flow;
   } catch {
     return null;

@@ -1423,3 +1423,113 @@ test("a conversation reads oldest first, whatever order the list is in", () => {
   assert.equal(th.unreadFromCoach(mops.markRead(s, "a").messages, "a"), 0);
 });
 
+
+// ------------------------------------------------- the phone app signing in
+// lib/appSignIn.ts: Google handed back to the app with a code only its key
+// redeems, and Sign in with Apple checked against Apple's keys.
+const appSignIn = require("../.test-build/lib/appSignIn.js");
+const APP_SECRET = "a-test-secret-that-is-long-enough-for-hmac";
+const MEERA = { sub: "meera-iyer", role: "member", name: "Meera Iyer" };
+
+test("phone sign-in: a start opens only unedited, in date, and as a start", () => {
+  const { key, start } = appSignIn.newAppStart("create", APP_SECRET, 1_000_000);
+  assert.equal(key.length, 43);
+  assert.deepEqual(appSignIn.openAppStart(start, APP_SECRET, 1_000_000), { intent: "create", keyHash: appSignIn.keyHash(key) });
+  assert.ok(!start.includes(key), "the address never carries the key itself");
+  assert.equal(appSignIn.openAppStart(start, "another-secret", 1_000_000), null, "another secret");
+  assert.equal(appSignIn.openAppStart(start, APP_SECRET, 1_000_000 + 601_000), null, "ten minutes on");
+  const [payload, sig] = start.split(".");
+  const edited = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(payload, "base64url")), intent: "signin" })).toString("base64url");
+  assert.equal(appSignIn.openAppStart(`${edited}.${sig}`, APP_SECRET, 1_000_000), null, "an edited intent");
+  assert.equal(appSignIn.openAppStart("not-a-start", APP_SECRET), null);
+});
+
+test("phone sign-in: the code signs in only with the app's own key, within two minutes", () => {
+  const { key, start } = appSignIn.newAppStart("signin", APP_SECRET, 1_000_000);
+  const { keyHash } = appSignIn.openAppStart(start, APP_SECRET, 1_000_000);
+  const code = appSignIn.sealAppCode(MEERA, keyHash, APP_SECRET, 1_000_000);
+  assert.deepEqual(appSignIn.redeemAppCode(code, key, APP_SECRET, 1_000_000 + 5_000), MEERA);
+  assert.equal(appSignIn.redeemAppCode(code, appSignIn.newAppStart("signin", APP_SECRET).key, APP_SECRET, 1_000_000), null, "someone else's key");
+  assert.equal(appSignIn.redeemAppCode(code, undefined, APP_SECRET, 1_000_000), null, "no key: what another app on the phone would have");
+  assert.equal(appSignIn.redeemAppCode(code, key, APP_SECRET, 1_000_000 + 121_000), null, "after two minutes");
+  // Each kind of seal opens only as itself: a start is not a code, a code is not a ticket.
+  assert.equal(appSignIn.redeemAppCode(start, key, APP_SECRET, 1_000_000), null, "a start is not a code");
+  assert.equal(appSignIn.openAppStart(code, APP_SECRET, 1_000_000), null, "a code is not a start");
+  assert.equal(appSignIn.openAppleTicket(code, APP_SECRET, 1_000_000), null, "a code is not an Apple ticket");
+});
+
+test("phone sign-in: the app is told one word, and lands on projectyou://auth", () => {
+  assert.equal(appSignIn.appReturn({ code: "abc.def" }), "projectyou://auth?code=abc.def");
+  assert.equal(appSignIn.appReturn({ error: "no-account" }), "projectyou://auth?error=no-account");
+  assert.equal(appSignIn.appErrorFrom("/?google=no-account"), "no-account");
+  assert.equal(appSignIn.appErrorFrom("/?google=cancelled&mode=create"), "cancelled");
+  assert.equal(appSignIn.appErrorFrom("/?google=unverified"), "unverified");
+  assert.equal(appSignIn.appErrorFrom("/?google=code&mode=create"), "failed", "anything else is just 'failed'");
+});
+
+test("phone sign-in: a Google attempt carries the app's key hash, and never for connecting", () => {
+  const hash = appSignIn.keyHash("k".repeat(43));
+  const flow = google.newFlow("signin", undefined, Date.now(), hash);
+  assert.equal(google.openFlow(google.sealFlow(flow, APP_SECRET), APP_SECRET)?.app, hash);
+  const linking = { ...google.newFlow("link", "meera"), app: hash };
+  assert.equal(google.openFlow(google.sealFlow(linking, APP_SECRET), APP_SECRET), null, "the app never connects Google to an account");
+  const short = { ...google.newFlow("signin"), app: "too-short" };
+  assert.equal(google.openFlow(google.sealFlow(short, APP_SECRET), APP_SECRET), null);
+  assert.equal(google.openFlow(google.sealFlow(google.newFlow("signin"), APP_SECRET), APP_SECRET)?.app, undefined, "the website's attempts are unchanged");
+});
+
+test("Sign in with Apple: the identity token is checked against Apple's key, audience, expiry and nonce", () => {
+  const { publicKey, privateKey } = require("node:crypto").generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const jwk = { ...publicKey.export({ format: "jwk" }), kid: "apple-key-1", alg: "RS256" };
+  const AUD = "com.projectyoubydeepika.app";
+  const { nonce, ticket } = appSignIn.newAppleTicket(APP_SECRET, 1_000_000);
+  assert.equal(appSignIn.openAppleTicket(ticket, APP_SECRET, 1_000_000), nonce);
+  assert.equal(appSignIn.openAppleTicket(ticket, APP_SECRET, 1_000_000 + 601_000), null, "a ticket lasts ten minutes");
+
+  const b64 = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
+  const make = (claims, header = { alg: "RS256", kid: "apple-key-1" }, key = privateKey) => {
+    const head = b64(header);
+    const body = b64(claims);
+    const sig = require("node:crypto").sign("RSA-SHA256", Buffer.from(`${head}.${body}`), key).toString("base64url");
+    return `${head}.${body}.${sig}`;
+  };
+  const now = 1_000_000;
+  const good = { iss: "https://appleid.apple.com", aud: AUD, sub: "001234.apple.abc", exp: now / 1000 + 600, iat: now / 1000, nonce, email: "x1y2z3@privaterelay.appleid.com" };
+  const verify = (token) => appSignIn.verifyAppleToken(token, [jwk], { audience: AUD, nonce }, now);
+
+  assert.deepEqual(verify(make(good)), { ok: true, person: { sub: "001234.apple.abc", email: "x1y2z3@privaterelay.appleid.com" } });
+  assert.equal(verify(make({ ...good, aud: "com.someone.else" })).problem, "audience");
+  assert.equal(verify(make({ ...good, iss: "https://appleid.example" })).problem, "issuer");
+  assert.equal(verify(make({ ...good, exp: now / 1000 - 1 })).problem, "expired");
+  assert.equal(verify(make({ ...good, nonce: "an-older-nonce" })).problem, "nonce");
+  const hashedNonce = require("node:crypto").createHash("sha256").update(nonce).digest("hex");
+  assert.equal(verify(make({ ...good, nonce: hashedNonce })).ok, true, "or its SHA-256, if the phone hashed it");
+  const other = require("node:crypto").generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey;
+  assert.equal(verify(make(good, undefined, other)).problem, "signature", "signed by anyone but Apple");
+  assert.equal(verify(make(good, { alg: "RS256", kid: "unknown" })).problem, "key");
+  const [h, p] = make(good).split(".");
+  assert.equal(verify(`${b64({ alg: "none", kid: "apple-key-1" })}.${p}.`).problem, "malformed", "alg none is refused");
+  assert.equal(verify(`${h}.${b64({ ...good, sub: "someone-else" })}.${make(good).split(".")[2]}`).problem, "signature", "an edited body");
+  assert.equal(verify("garbage").problem, "malformed");
+  assert.equal(appSignIn.nameFromApple("  Meera   Iyer ", "typed"), "Meera Iyer");
+  assert.equal(appSignIn.nameFromApple("", "Typed Name"), "Typed Name", "Apple shares a name only the first time");
+});
+
+test("Sign in with Apple: the client secret for revoking is an ES256 JWT Apple can check", () => {
+  const crypto = require("node:crypto");
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+  const pem = privateKey.export({ type: "pkcs8", format: "pem" });
+  assert.equal(appSignIn.appleKey({}), null, "off until the key is set");
+  const key = appSignIn.appleKey({ APPLE_KEY_ID: "KEY123", APPLE_PRIVATE_KEY: pem.replace(/\n/g, "\\n") });
+  assert.equal(key.teamId, "QVZT4CXR8L");
+  assert.equal(key.clientId, "com.projectyoubydeepika.app");
+  const jwt = appSignIn.appleClientSecret(key, 1_000_000);
+  const [h, p, s] = jwt.split(".");
+  assert.deepEqual(JSON.parse(Buffer.from(h, "base64url")), { alg: "ES256", kid: "KEY123" });
+  const claims = JSON.parse(Buffer.from(p, "base64url"));
+  assert.equal(claims.iss, "QVZT4CXR8L");
+  assert.equal(claims.sub, "com.projectyoubydeepika.app");
+  assert.equal(claims.aud, "https://appleid.apple.com");
+  assert.ok(claims.exp > claims.iat && claims.exp - claims.iat <= 300);
+  assert.ok(crypto.verify("sha256", Buffer.from(`${h}.${p}`), { key: publicKey, dsaEncoding: "ieee-p1363" }, Buffer.from(s, "base64url")));
+});

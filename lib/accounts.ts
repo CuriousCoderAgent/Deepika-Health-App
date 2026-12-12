@@ -24,6 +24,7 @@ import { promisify } from "util";
 import {
   isDeletedAccount,
   readAccount,
+  readAccountByApple,
   readAccountByGoogle,
   updateAccountHash,
   writeAccount,
@@ -33,6 +34,7 @@ import { newMember } from "./emptyState";
 import { usernameCandidates, usernameFrom, type GooglePerson } from "./google";
 import { RESERVED_USERNAMES } from "./persist";
 import type { SessionUser } from "./auth";
+import type { ApplePerson } from "./appSignIn";
 
 const scrypt = promisify(scryptCb) as (
   password: string,
@@ -45,12 +47,16 @@ const KEYLEN = 64;
 export interface StoredAccount {
   userId: string;
   name: string;
-  /** Null for an account made by signing in with Google: there is no password. */
+  /** Null for an account made by signing in with Google or Apple: there is no password. */
   hash: string | null;
   /** Google's id for her Google account, when one is connected. */
   googleSub?: string | null;
   /** The address of that Google account — shown to her, and to nobody else. */
   email?: string | null;
+  /** Apple's id for her, when she made the account with Sign in with Apple. */
+  appleSub?: string | null;
+  /** The address Apple gave, often a private relay one. */
+  appleEmail?: string | null;
 }
 
 async function hashPassword(password: string): Promise<string> {
@@ -178,6 +184,33 @@ export async function createGoogleAccount(person: GooglePerson): Promise<Session
     // Not written: either someone took that username this instant, or this
     // Google account now has an account. Only the first is worth another try.
     if (await readAccountByGoogle(person.sub)) return null;
+  }
+  return null;
+}
+
+/**
+ * An account for someone who chose "Sign up with Apple" on the phone and has none.
+ *
+ * The same as an account made with Google: a username made from her name and
+ * numbered if taken, no password, and an empty record. Apple shares a name
+ * only the first time, and only if she lets it; without one the name she
+ * typed on the screen is used, and failing that "Member" until she or
+ * Deepika changes it. A private relay address is not turned into a username.
+ */
+export async function createAppleAccount(person: ApplePerson, name: string): Promise<SessionUser | null> {
+  const display = name.trim() || "Member";
+  const email = person.email && !person.email.endsWith("@privaterelay.appleid.com") ? person.email : "";
+  for (const username of usernameCandidates(usernameFrom(display, email))) {
+    if (usernameProblem(username) || isTaken(username)) continue;
+    if (await readAccount(username)) continue;
+    if (await isDeletedAccount(username)) continue;
+
+    const created = await writeAccount({ userId: username, name: display, hash: null, appleSub: person.sub, appleEmail: person.email });
+    if (created) {
+      await writeEmptyRecord(username, display);
+      return { sub: username, role: "member", name: display };
+    }
+    if (await readAccountByApple(person.sub)) return null;
   }
   return null;
 }

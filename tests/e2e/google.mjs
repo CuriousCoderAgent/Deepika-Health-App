@@ -356,6 +356,94 @@ export default async function google({ base, browser, db, problems, alsoRunning,
   await c.context().close();
   await s.context().close();
 
+  // ------------------------------------- the phone app: Google, handed back
+  // The app opens the server's Google flow in the system's sign-in sheet,
+  // which keeps its own cookies. The sheet is played here by following the
+  // redirects by hand; what comes out is the projectyou:// address the app
+  // would receive (lib/appSignIn.ts).
+  const methods = await (await fetch(`${there}/api/auth/app`)).json();
+  const methodsOff = await (await fetch(`${base}/api/auth/app`)).json();
+  const appStart = async (intent) => {
+    const r = await fetch(`${there}/api/auth/app/google`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ intent }) });
+    return { status: r.status, ...(await r.json()) };
+  };
+  const throughSheet = async (url) => {
+    const jar = new Map();
+    let at = url;
+    for (let i = 0; i < 8; i++) {
+      const r = await fetch(at, { redirect: "manual", headers: jar.size ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join("; ") } : {} });
+      for (const c of r.headers.getSetCookie()) {
+        const [pair] = c.split(";");
+        const [k, ...v] = pair.split("=");
+        jar.set(k, v.join("="));
+      }
+      const to = r.headers.get("location");
+      if (!to) return { stuck: at, status: r.status };
+      if (to.startsWith("projectyou://")) return { back: new URL(to), jar };
+      at = new URL(to, at).toString();
+    }
+    return { stuck: at };
+  };
+  const redeem = async (code, key) => {
+    const r = await fetch(`${there}/api/auth/app/redeem`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, key }) });
+    const user = r.headers.getSetCookie().find((c) => c.startsWith("dw_user="));
+    const session = r.headers.getSetCookie().some((c) => c.startsWith("dw_session=") && !c.startsWith("dw_session=;"));
+    let sub = null;
+    try {
+      sub = user ? JSON.parse(decodeURIComponent(user.split(";")[0].slice("dw_user=".length))).sub : null;
+    } catch {
+      sub = null;
+    }
+    return { status: r.status, session, sub };
+  };
+
+  fake.signsInAs(SUNITA);
+  const started = await appStart("signin");
+  const sheet = await throughSheet(started.url);
+  const code = sheet.back?.searchParams.get("code");
+  const noKey = await redeem(code, undefined);
+  const wrongKey = await redeem(code, (await appStart("signin")).key);
+  const rightKey = await redeem(code, started.key);
+  check(
+    "G24 the phone app: Google's answer comes back to projectyou://auth as a code, the sheet itself is never signed in, and only the app's own key redeems the code — into Sunita's account",
+    methods.google === true && methods.apple === true && methodsOff.google === false &&
+      started.status === 200 && !started.url.includes(started.key) && Boolean(code) &&
+      !sheet.jar?.has("dw_session") && noKey.status === 401 && !noKey.session && wrongKey.status === 401 && !wrongKey.session &&
+      rightKey.status === 200 && rightKey.session && rightKey.sub === "sunita-verma",
+    JSON.stringify({ methods, methodsOff, sheet: sheet.back?.toString() ?? sheet.stuck, noKey, wrongKey, rightKey })
+  );
+
+  const accountsBefore = (await db.accounts()).length;
+  fake.signsInAs(STRANGER);
+  const strangerBack = (await throughSheet((await appStart("signin")).url)).back;
+  fake.cancels();
+  const cancelledBack = (await throughSheet((await appStart("signin")).url)).back;
+  fake.signsInAs(DEEPIKAS_GOOGLE);
+  const coachBack = (await throughSheet((await appStart("signin")).url)).back;
+  const createWithCode = await appStart("create");
+  const forged = await fetch(`${there}/api/auth/google?app=${encodeURIComponent("bm90LW91cnM.c2lnbmF0dXJl")}`, { redirect: "manual" });
+  check(
+    "G25 and the app is told only a word: no account (none made), cancelled, or that Deepika's console is on the website; creating from the app is refused while a join code is set; a start not made by the server goes nowhere",
+    strangerBack?.searchParams.get("error") === "no-account" && (await db.accounts()).length === accountsBefore &&
+      cancelledBack?.searchParams.get("error") === "cancelled" &&
+      coachBack?.searchParams.get("error") === "coach" && !coachBack?.searchParams.has("code") &&
+      createWithCode.status === 403 &&
+      forged.status === 303 && forged.headers.get("location") === "projectyou://auth?error=failed",
+    JSON.stringify({ stranger: strangerBack?.toString(), cancelled: cancelledBack?.toString(), coach: coachBack?.toString(), create: createWithCode.status, forged: forged.headers.get("location") })
+  );
+
+  const ticket = await (await fetch(`${there}/api/auth/app/apple`)).json();
+  const staleTicket = await fetch(`${there}/api/auth/app/apple`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ticket: "bm90LW91cnM.c2lnbmF0dXJl", identityToken: "x.y.z", intent: "signin" }),
+  });
+  check(
+    "G26 Sign in with Apple hands out a one-time nonce in a sealed ticket, and refuses a ticket it did not make before looking at any token",
+    typeof ticket.nonce === "string" && ticket.nonce.length === 43 && typeof ticket.ticket === "string" && staleTicket.status === 401,
+    JSON.stringify({ ticket: Object.keys(ticket), stale: staleTicket.status })
+  );
+
   const logged = app.output().split("\n").filter((line) => /\[google\]/.test(line));
   const leaked = app.output().includes(CLIENT.clientSecret) || fake.asked.some((q) => app.output().includes(q.state));
   // The two that used to refuse without a word: an answer for another attempt

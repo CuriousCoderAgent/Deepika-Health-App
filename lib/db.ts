@@ -218,6 +218,19 @@ const MIGRATIONS: [name: string, sql: string][] = [
      alter table account add column if not exists email text;
      create unique index if not exists account_google_sub on account (google_sub) where google_sub is not null;`,
   ],
+  [
+    // Sign in with Apple on the phone app (lib/appSignIn.ts). apple_sub is
+    // Apple's id for the person, unique like google_sub. apple_email is the
+    // address Apple gave, often a private relay one, kept apart from the
+    // Google address. apple_refresh is the token that lets the server revoke
+    // Apple's grant when the account is deleted; it is only kept once the
+    // Apple key is set.
+    "account_apple",
+    `alter table account add column if not exists apple_sub text;
+     alter table account add column if not exists apple_email text;
+     alter table account add column if not exists apple_refresh text;
+     create unique index if not exists account_apple_sub on account (apple_sub) where apple_sub is not null;`,
+  ],
 ];
 
 async function migrate(c: Pool): Promise<void> {
@@ -311,7 +324,7 @@ export async function writeCoachDoc(userId: string, doc: CoachDoc): Promise<void
 /* before they get here and this module never sees a plaintext one.     */
 /* ------------------------------------------------------------------ */
 
-const ACCOUNT_COLUMNS = "user_id, name, password_hash, google_sub, email";
+const ACCOUNT_COLUMNS = "user_id, name, password_hash, google_sub, email, apple_sub, apple_email";
 
 function toAccount(row: any): StoredAccount | null {
   if (!row) return null;
@@ -321,6 +334,8 @@ function toAccount(row: any): StoredAccount | null {
     hash: row.password_hash ?? null,
     googleSub: row.google_sub ?? null,
     email: row.email ?? null,
+    appleSub: row.apple_sub ?? null,
+    appleEmail: row.apple_email ?? null,
   };
 }
 
@@ -335,6 +350,26 @@ export async function readAccountByGoogle(googleSub: string): Promise<StoredAcco
   await ensureReady();
   const r = await db().query(`select ${ACCOUNT_COLUMNS} from account where google_sub = $1`, [googleSub]);
   return toAccount(r.rows[0]);
+}
+
+/** The account Sign in with Apple opens, if any. Matched by Apple's id, never by email. */
+export async function readAccountByApple(appleSub: string): Promise<StoredAccount | null> {
+  await ensureReady();
+  const r = await db().query(`select ${ACCOUNT_COLUMNS} from account where apple_sub = $1`, [appleSub]);
+  return toAccount(r.rows[0]);
+}
+
+/** Keeps the token for revoking Apple's grant later. Never read back by any screen. */
+export async function saveAppleRefresh(userId: string, refreshToken: string): Promise<void> {
+  await ensureReady();
+  await db().query("update account set apple_refresh = $2 where user_id = $1", [userId, refreshToken]);
+}
+
+/** The token for revoking Apple's grant, read once, just before the account is deleted. */
+export async function readAppleRefresh(userId: string): Promise<string | null> {
+  await ensureReady();
+  const r = await db().query("select apple_refresh from account where user_id = $1", [userId]);
+  return r.rows[0]?.apple_refresh ?? null;
 }
 
 /**
@@ -390,9 +425,10 @@ export async function unlinkGoogle(userId: string): Promise<boolean> {
 export async function writeAccount(a: StoredAccount): Promise<boolean> {
   await ensureReady();
   const r = await db().query(
-    `insert into account (user_id, name, password_hash, google_sub, email) values ($1, $2, $3, $4, $5)
+    `insert into account (user_id, name, password_hash, google_sub, email, apple_sub, apple_email)
+     values ($1, $2, $3, $4, $5, $6, $7)
      on conflict do nothing`,
-    [a.userId, a.name, a.hash, a.googleSub ?? null, a.email ?? null]
+    [a.userId, a.name, a.hash, a.googleSub ?? null, a.email ?? null, a.appleSub ?? null, a.appleEmail ?? null]
   );
   return (r.rowCount ?? 0) > 0;
 }

@@ -45,4 +45,22 @@ export const api = {
   /** One change, applied by the server with the website's own rules; answers with the record after it. */
   change: async (change: Change) => (await call<{ doc: MemberDoc }>("/api/member/ops", "POST", change)).doc,
   deleteAccount: () => call<unknown>("/api/account", "DELETE"),
+
+  /** Which of Google and Apple the server can sign in with, so no button only fails. */
+  methods: () => call<{ google: boolean; apple: boolean }>("/api/auth/app"),
+  /** Google, step 1: a key to keep here, and the address for the sign-in sheet (lib/appSignIn.ts). */
+  googleStart: (intent: "signin" | "create") => call<{ url: string; key: string }>("/api/auth/app/google", "POST", { intent }),
+  /** Google, step 4: the code the sheet handed back, with the key only this app has. Starts the session. */
+  googleRedeem: (code: string, key: string) => call<{ ok: true }>("/api/auth/app/redeem", "POST", { code, key }),
+  /** Apple: a one-time nonce from the server, to pass to Apple. */
+  appleTicket: () => call<{ nonce: string; ticket: string }>("/api/auth/app/apple"),
+  /** Apple: what iOS gave back, checked by the server against Apple's keys. Starts the session. */
+  apple: (body: {
+    identityToken: string | null;
+    authorizationCode: string | null;
+    ticket: string;
+    intent: "signin" | "create";
+    name: string;
+    typedName: string;
+  }) => call<{ ok: true }>("/api/auth/app/apple", "POST", body),
 };

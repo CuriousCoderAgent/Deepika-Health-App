@@ -15,7 +15,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { readSessionToken, sessionCookieName } from "@/lib/auth";
 import { signInSummary } from "@/lib/accounts";
-import { deleteMemberAccount, isConfigured } from "@/lib/db";
+import { deleteMemberAccount, isConfigured, readAppleRefresh } from "@/lib/db";
+import { APPLE_ISSUER, appleClientSecret, appleKey } from "@/lib/appSignIn";
 import { googleConfig } from "@/lib/google";
 import { USER_COOKIE } from "@/lib/session-client";
 
@@ -72,7 +73,10 @@ export async function DELETE() {
   }
 
   try {
+    // Read before the row goes: Apple's grant is revoked once the account is gone.
+    const appleRefresh = await readAppleRefresh(user.sub).catch(() => null);
     await deleteMemberAccount(user.sub);
+    if (appleRefresh) await revokeApple(appleRefresh);
   } catch (err) {
     console.error("[account] delete failed", err);
     return NextResponse.json(
@@ -88,4 +92,29 @@ export async function DELETE() {
     res.cookies.set(name, "", { path: "/", maxAge: 0 });
   }
   return res;
+}
+
+/**
+ * Tells Apple to revoke the grant Sign in with Apple gave this app, as Apple
+ * asks of an app that deletes accounts. Only possible with the Apple key set
+ * (lib/appSignIn.ts); never stops the deletion, which has already happened.
+ */
+async function revokeApple(refreshToken: string) {
+  const key = appleKey();
+  if (!key) return;
+  try {
+    const res = await fetch(`${APPLE_ISSUER}/auth/revoke`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: key.clientId,
+        client_secret: appleClientSecret(key),
+        token: refreshToken,
+        token_type_hint: "refresh_token",
+      }),
+    });
+    if (!res.ok) console.warn(`[apple] revoking on delete answered ${res.status}`);
+  } catch (err) {
+    console.warn("[apple] could not revoke on delete", err);
+  }
 }

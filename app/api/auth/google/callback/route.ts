@@ -17,6 +17,12 @@
  *
  * The cookie is cleared whatever happens. An attempt is used once.
  *
+ * An attempt the phone app started (`app` in the cookie) passes exactly the
+ * same checks. Only the ending differs: no session in this sheet, whose
+ * cookies the app never sees, but a two-minute code handed to the app at
+ * projectyou://auth, which only the key the app holds can redeem
+ * (lib/appSignIn.ts).
+ *
  * She is never told which step said no. The server log is: every refusal
  * writes one line there (`[google] sign-in refused: …`), with nothing of hers
  * in it — no address, no code, no state. The checks in step 1 used to refuse
@@ -27,6 +33,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { authSecret, readSessionToken, sessionCookieName, type SessionUser } from "@/lib/auth";
 import { createGoogleAccount } from "@/lib/accounts";
+import { appErrorFrom, appReturn, sealAppCode } from "@/lib/appSignIn";
 import { isConfigured, linkGoogle, readAccountByGoogle } from "@/lib/db";
 import {
   appOrigin,
@@ -72,6 +79,19 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     console.error("[google] sign-in failed", err);
     outcome = { to: sorry(flow, "failed") };
+  }
+
+  if (flow?.app) {
+    // Back to the phone app. Deepika's console is on the website; the app is for members.
+    const to =
+      "session" in outcome
+        ? outcome.session.role === "member"
+          ? appReturn({ code: sealAppCode(outcome.session, flow.app, authSecret()) })
+          : appReturn({ error: "coach" })
+        : appReturn({ error: appErrorFrom(outcome.to) });
+    const handBack = NextResponse.redirect(to, { status: 303 });
+    handBack.cookies.set(FLOW_COOKIE, "", { path: "/api/auth/google", maxAge: 0 });
+    return handBack;
   }
 
   const res = NextResponse.redirect(new URL(outcome.to, origin), { status: 303 });

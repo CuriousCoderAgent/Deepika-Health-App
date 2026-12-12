@@ -7,7 +7,11 @@ console stays on the website. Why, and the order of work:
 
 ## What is in it (11 December 2026)
 
-- **Sign in, or create an account**, on the same accounts as the website.
+- **Sign in, or create an account**, on the same accounts as the website:
+  with Sign in with Apple, Continue with Google, or a username and password
+  (ADR-003). Google opens the server's own flow in the system's sign-in sheet
+  and hands back a code only this app can redeem; Apple is native, checked by
+  the server against Apple's keys.
 - **First-run**: the website's six questions, in the same words and with the
   same answers on offer (`lib/onboardingQuestions.ts`, shared by both). Its
   answers build the opening plan on the server, exactly as on the website.
@@ -24,7 +28,8 @@ console stays on the website. Why, and the order of work:
   stores require inside the app.
 
 **Not yet:** Journey, Movement, Insights, food, reports, the weekly reflection,
-reminders by push notification, and Sign in with Apple.
+reminders by push notification, and connecting Google or Apple to an existing
+account (that stays on the website).
 
 ## How it talks to the server
 

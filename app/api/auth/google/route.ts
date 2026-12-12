@@ -17,11 +17,17 @@
  *           on a table would be enough for someone to connect their own
  *           Google account to hers and keep a way in.
  *
+ * The phone app starts here too, with a GET: its sign-in sheet opens this
+ * address with a sealed start the app was given a moment before
+ * (lib/appSignIn.ts). Only "signin" and "create", and the start was only
+ * sealed after the same checks as below.
+ *
  * With Google sign-in not switched on (lib/google.ts) this answers 404.
  */
 
 import { NextResponse, type NextRequest } from "next/server";
 import { authSecret, readSessionToken, sessionCookieName } from "@/lib/auth";
+import { appReturn, openAppStart } from "@/lib/appSignIn";
 import { signInSummary, verifyAccount } from "@/lib/accounts";
 import { isConfigured, unlinkGoogle } from "@/lib/db";
 import {
@@ -81,7 +87,23 @@ export async function POST(req: NextRequest) {
     return back(intent === "link" ? "/member/account?google=failed" : "/?google=failed");
   }
 
-  const flow = newFlow(intent, user);
+  return toGoogle(config, newFlow(intent, user), origin);
+}
+
+/** The phone app's sign-in sheet, opening the address it was given. */
+export async function GET(req: NextRequest) {
+  const config = googleConfig();
+  if (!config) return notFound();
+  const start = openAppStart(new URL(req.url).searchParams.get("app"), authSecret());
+  if (!start) {
+    console.warn("[google] sign-in refused: the phone app's start was out of date, or not one of ours");
+    return NextResponse.redirect(appReturn({ error: "failed" }), { status: 303 });
+  }
+  return toGoogle(config, newFlow(start.intent, undefined, Date.now(), start.keyHash), appOrigin(req.url));
+}
+
+/** Writes the attempt into its cookie and sends her to Google. */
+function toGoogle(config: NonNullable<ReturnType<typeof googleConfig>>, flow: ReturnType<typeof newFlow>, origin: string) {
   const res = NextResponse.redirect(authorizationUrl(config, flow, `${origin}/api/auth/google/callback`), {
     status: 303,
   });

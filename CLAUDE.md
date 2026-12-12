@@ -206,6 +206,14 @@ here by Google's id for it, never by email address; signing in never creates
 an account — only "Create your account" does, join code included; and
 connecting Google to an existing account asks for the password first.
 
+**The phone app signs in with Google and Apple too** (12 December 2026,
+`docs/decisions/ADR-003-phone-sign-in.md`), on the same rules and ending in
+the same session cookie. Google's flow runs in the system's sign-in sheet and
+hands the app a two-minute code that only the key the app holds can redeem;
+Apple's identity token is checked against Apple's keys. `lib/appSignIn.ts`
+says how at the top. Offering Google on an iPhone requires Sign in with Apple
+(guideline 4.8), so the two go together.
+
 ```bash
 npm install
 npm run dev      # http://localhost:3000
@@ -288,6 +296,8 @@ lib/
   push.ts                   Web Push sending and VAPID keys — server-only
   google.ts                 Signing in with Google: the attempt, the checks on
                             what Google says, a username from a name — server-only
+  appSignIn.ts              The phone app signing in with Google or Apple: the
+                            hand-back code, Apple's token, revoking — server-only
   sessionCookies.ts         The one place a session is started, whichever way in
   replyDrafts.ts            Drafts for Deepika's messages, suggested by the Radar
   display.ts                Members by name in the console; initials behind the
