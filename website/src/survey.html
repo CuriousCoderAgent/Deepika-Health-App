@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<a class="skip" href="#survey">Skip to the survey</a>
+<a class="skip" href="#main">Skip to the survey</a>
 
 <!--
   Deepika's survey, shown inside the site so that a link sent to a group opens
@@ -34,8 +34,9 @@
 
   This is the one page of the site that shows something from another company.
   Its security headers (vercel.json) allow a frame from docs.google.com and
-  nothing else. It still runs no script: the form scrolls inside its own frame,
-  one screen tall, so its thank-you appears in view after Submit without any.
+  nothing else. It still runs no script. On a touch screen the form is not
+  framed at all: a button opens it full screen. With a mouse it is framed, one
+  screen tall, so its thank-you appears in view after Submit.
 -->
 
 <header class="top">
@@ -72,20 +73,30 @@
   </section>
 
   <div class="wrap">
+    <!-- On a touch screen the form opens on its own, full screen: one page to
+         scroll, as Google made it for phones. A form inside a frame inside a
+         page made a phone scroll the page first and then the form. With a
+         mouse or trackpad the form sits in the page. The choice is CSS
+         (pointer: coarse), so the page still runs no script. -->
+    <div class="survey-start" id="survey-start">
+      <p class="survey-start-line">Ten questions. About two minutes.</p>
+      <a class="btn survey-start-btn" href="{{SURVEY_URL}}">Start the survey</a>
+      <p class="survey-start-note">It opens Deepika's Google Form. When you've sent it, come back here to read about the programme.</p>
+    </div>
     <div class="survey-card">
       <iframe
         id="survey"
         class="survey-frame"
         src="{{SURVEY_EMBED_URL}}"
         title="Deepika's survey (a Google Form)"
-        loading="eager"
+        loading="lazy"
       >Loading the survey…</iframe>
     </div>
     <div class="survey-after">
-      <p>Trouble with the form? <a href="{{SURVEY_URL}}">Open it on its own page</a>.</p>
+      <p class="survey-own-page">Trouble with the form? <a href="{{SURVEY_URL}}">Open it on its own page</a>.</p>
       <p>
-        The form is a Google Form, shown here from Google, so Google's own
-        privacy policy applies inside it. Your answers go to Deepika.
+        The form is a Google Form, from Google, so Google's own privacy policy
+        applies inside it. Your answers go to Deepika.
       </p>
     </div>
   </div>

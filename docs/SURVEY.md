@@ -284,10 +284,12 @@ matches on them (*Where the answers go*, below).
 
 ## On the website
 
-The website shows the form inside its own page, `/survey`
-(`website/src/survey.html`): Deepika's opening, the form, and the site's own
-header and footer, so someone who opens the link from a group can go on to
-read about the programme. The page exists only once the form's full address
+The website gives the survey its own page, `/survey`
+(`website/src/survey.html`): the site's header and footer, a short opening,
+and the form, so someone who opens the link from a group can go on to read
+about the programme. On a phone or tablet the form is not framed: a *Start
+the survey* button opens it full screen, and the back button returns to the
+site. With a mouse the form sits inside the page. The page exists only once the form's full address
 is set as `SURVEY_URL` (`website/README.md`); until then the site has no
 `/survey` and the home page does not mention it.
 

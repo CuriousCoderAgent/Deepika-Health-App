@@ -114,13 +114,20 @@ it. The questions are not on the page: they are the Google Form's, made from
 `docs/survey/make-google-form.gs`, and the answers go to the form's
 spreadsheet. The site stores nothing. `docs/SURVEY.md` has the rest.
 
+**On a touch screen there is no frame.** The page shows one large *Start the
+survey* button, and the form opens full screen, as Google built it for
+phones: one page to scroll. In a frame, a phone scrolled the page first and
+then the form inside it, which people found hard (12 December). With a mouse
+or trackpad the form sits in the page. The choice is CSS (`pointer: coarse`),
+so the page still runs no script.
+
 It is the one exception to the site having no third parties. Its headers
 (`vercel.json`) let it show a frame from `docs.google.com` and nothing else;
 every other address keeps the strict policy, which allows no frames at all.
-Inside the frame Google's own privacy policy applies, and the page and its
-footer say so. It still runs no script of its own: the frame is one screen
-tall and the form scrolls inside it, so after *Submit* the form's thank-you
-is at the top of the frame, in view, without anything moving the page.
+Inside the form Google's own privacy policy applies, and the page and its
+footer say so. Where it is framed, the frame is one screen tall and the form
+scrolls inside it, so after *Submit* the form's thank-you is at the top of
+the frame, in view, without anything moving the page.
 
 The words around the form are the site's, and say only what is true: what
 Deepika is asking and why, ten questions, no name needed, the form is
