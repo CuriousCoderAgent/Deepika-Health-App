@@ -128,6 +128,11 @@
       ],
       "expo-font",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "12d91f25-33a1-4057-a356-a78d2179845a"
+      }
+    }
   }
 }
