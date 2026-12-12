@@ -93,6 +93,14 @@ header links follow the same order. Sections alternate between the page colour
 and a tint (`section-tint`), so moving one means moving the tint too, or two
 of the same colour meet.
 
+## Editorial revision (12 December 2026)
+
+The copy revision retains the current section order, responsive portrait layout,
+header links, template variables, existing quotation and app claims. The prose
+is tightened for mobile reading while preserving the six principles and coaching
+commitments. Deepika still needs to confirm her biography, quotation and coaching
+wording; Eshan approved publishing the editorial revision.
+
 ## Things a person should do before launch
 
 - **Deepika reads the page.** All of the first kind of statement above, and the
