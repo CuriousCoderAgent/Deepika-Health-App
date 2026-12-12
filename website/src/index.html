@@ -304,12 +304,44 @@
       <div class="coach-main">
         <p class="eyebrow eyebrow-warm">Your coach</p>
         <h2 id="coach-h">Meet Deepika</h2>
-        {{#COACH_PHOTO}}<div class="portrait-mount"><img class="portrait" src="{{COACH_PHOTO}}" width="640" height="800" loading="lazy" decoding="async" alt="Deepika"></div>{{/COACH_PHOTO}}
+        <!-- Founder biography supplied by Eshan. Deepika to confirm before
+             merging this preview into the live branch. -->
+        <p class="founder-deck">A purpose rooted in childhood. A calling strengthened by motherhood.</p>
         <p>
-          Deepika is a health coach and personal trainer in India. She works
-          one-to-one with women on strength, energy, sleep and food, through
-          the years when a body, a family and a job all ask for more at once.
+          Growing up in a small town in India, Deepika saw women give so much
+          of themselves to their families, while their own health, aspirations
+          and well-being often received little attention. Those early years
+          shaped a belief that has stayed with her: women deserve the
+          opportunity to realise their own potential.
         </p>
+        <p>
+          Among the first girls in her community to pursue higher education,
+          she earned the National Talent Search Examination (NTSE) scholarship
+          and went on to complete the flagship MBA programme at IIM Lucknow.
+          She built a career in strategy consulting, working with leading
+          organisations, but the desire to make a meaningful difference in
+          women's lives never left her.
+        </p>
+        <p>
+          Motherhood brought that purpose into sharper focus. Experiencing the
+          physical, hormonal and emotional changes of becoming a mother
+          deepened her appreciation of the need for personalised, holistic
+          support for women's health.
+        </p>
+        <p>
+          Deepika stepped away from her corporate career to pursue that calling.
+          As a health coach and personal trainer, she now works one-to-one
+          with women on strength, energy, sleep and food, through the years
+          when a body, a family and a job all ask for more at once.
+          {{#PROGRAMME}}That is the purpose behind {{PROGRAMME}}.{{/PROGRAMME}}
+        </p>
+        <p>
+          Her vision brings together nutrition, hormonal well-being, physical
+          strength and mental wellness, with support that fits the life each
+          woman actually lives. It is about more than becoming fitter: it is
+          about living a stronger, healthier and more independent life.
+        </p>
+        <p class="founder-close">Of all the projects a woman takes care of, she herself deserves to be one of the most important.</p>
         <!-- Her words, from her first-call walk-through of 28 November 2026.
              The recording's transcript is close, not exact: she confirms or
              rewords this before the page is public. -->
@@ -326,6 +358,13 @@
         </p>
       </div>
       <div class="coach-side">
+      {{#COACH_PHOTO}}<div class="portrait-mount"><img class="portrait" src="{{COACH_PHOTO}}" width="640" height="800" loading="lazy" decoding="async" alt="Deepika"></div>{{/COACH_PHOTO}}
+      <dl class="founder-credentials" aria-label="Deepika's background">
+        <div><dt>NTSE</dt><dd>National scholarship recipient</dd></div>
+        <div><dt>IIM Lucknow</dt><dd>MBA alumna</dd></div>
+        <div><dt>Strategy consulting</dt><dd>Former corporate professional</dd></div>
+        <div><dt>Mother &amp; founder</dt><dd>Women's wellness advocate</dd></div>
+      </dl>
       {{^COACH_PHOTO}}<img class="coach-art" src="/botanical-study.svg" alt="" width="420" height="450" loading="lazy" decoding="async">{{/COACH_PHOTO}}
       <aside class="scope" aria-label="What this is and isn't">
         <h3>Coaching, not medical care</h3>

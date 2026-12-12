@@ -91,8 +91,11 @@ with it.
   one line in her voice: the quotation under "Meet Deepika". It is taken from
   the recording of her walk-through, whose transcript is close and not exact,
   so she confirms it or says it again in her own words.
-- **Her paragraph, and a photograph.** "Meet Deepika" opens with a short factual
-  paragraph. It should become her own, and it should have her face beside it:
+- **Her biography, and a photograph.** The design preview expands "Meet Deepika"
+  using Eshan’s account of her childhood, education, career and motherhood.
+  Deepika should confirm the biographical details and the four areas of focus
+  before this branch is merged. Her existing quotation is unchanged. The section
+  should have her face beside it:
   people choose a coach, and a real face does more than any copy here. Put the
   photograph in `src/` as `deepika.jpg` (or `.webp`, `.png`), about four wide by
   five tall, and it appears on the next build. Nothing else needs changing.

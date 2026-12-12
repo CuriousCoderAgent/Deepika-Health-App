@@ -332,3 +332,14 @@ details a { text-underline-offset: 3px; }
   .pj-list li { grid-template-columns:18px 3.2em minmax(0,1fr); }
   .step { font-size:11px; }
 }
+
+/* The founder story: an editorial lead and a quiet factual credential list.
+   Marigold remains reserved for her own voice, not third-person biography. */
+.coach-main > .founder-deck { font:500 clamp(1.45rem,2.5vw,1.85rem)/1.27 var(--display); color:var(--green); margin:0 0 24px; text-wrap:balance; }
+.coach-main > .founder-close { font:500 1.35rem/1.42 var(--display); color:var(--ink); border-left:2px solid var(--green-light); padding-left:18px; margin-top:26px; }
+.coach-side .portrait-mount { margin:0; justify-self:center; }
+.founder-credentials { margin:0; padding:4px 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
+.founder-credentials div { padding:14px 0; border-top:1px solid var(--line); min-width:0; }
+.founder-credentials dt { font:500 1.23rem/1.25 var(--display); color:var(--green); overflow-wrap:anywhere; }
+.founder-credentials dd { margin:6px 0 0; color:var(--ink-soft); font-size:17px; line-height:1.5; }
+@media (max-width:359px) { .founder-credentials { grid-template-columns:1fr; } }
