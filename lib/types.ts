@@ -1,3 +1,5 @@
+import type { WearableData } from "./wearable";
+
 /**
  * Domain model for Project You.
  * Mirrors §13 of the V0 Product Architecture (data model + dual-entry).
@@ -76,6 +78,12 @@ export interface Member {
    * through it, which is what sends her to /onboarding instead of Today.
    */
   onboardedAt?: string;
+  /**
+   * Daily totals from Apple Health or Health Connect, sent by the phone app
+   * when she connects it (lib/wearable.ts). Hers and Deepika's only; written
+   * only through the phone's "wearable" change, never by a whole-record save.
+   */
+  wearable?: WearableData;
   /**
    * The calendar date (YYYY-MM-DD, India time) that `dayOffset: 0` currently
    * refers to for this member. Every day-relative record on her document is

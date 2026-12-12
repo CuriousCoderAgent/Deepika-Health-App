@@ -105,7 +105,11 @@
           }
         ]
       },
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "entitlements": {
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": []
+      }
     },
     "android": {
       "package": "com.projectyoubydeepika.app",
@@ -119,6 +123,13 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "permissions": [
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+        "android.permission.health.READ_HEART_RATE_VARIABILITY",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_STEPS"
       ]
     },
     "web": {
@@ -137,7 +148,26 @@
       ],
       "expo-font",
       "expo-web-browser",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Project You reads your sleep, resting heart rate, heart rate variability, steps and workouts from Apple Health, only if you connect it, so you and Deepika, your coach, can see how your week is going. Nothing else is read.",
+          "NSHealthUpdateUsageDescription": "Project You never writes anything to Apple Health. It only reads the sleep, resting heart rate, heart rate variability, steps and workouts you choose to share.",
+          "background": false
+        }
+      ],
+      "./plugins/with-health-connect.cjs",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 26
+          }
+        }
+      ]
     ],
     "extra": {
       "eas": {

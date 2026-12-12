@@ -21,6 +21,7 @@ import { isSampleMember } from "@/lib/dailyPlan";
 import { draftWeekPlansFor, PHASE_WEEKS } from "@/lib/plan";
 import MemberName from "@/components/MemberName";
 import HerWeek from "@/components/HerWeek";
+import FromHealth from "@/components/FromHealth";
 import { draftsFor, REPLY_DRAFTS } from "@/lib/replyDrafts";
 import { pronouns } from "@/lib/display";
 import type { EffortLevel, WeekPlan } from "@/lib/types";
@@ -225,6 +226,8 @@ export default function Member360(props: { params: Promise<{ id: string }> }) {
           </div>
 
           <HerWeek memberId={m.id} />
+
+          <FromHealth member={m} />
 
           <div className="card p-5 md:col-span-2">
             <div className="flex items-baseline justify-between">

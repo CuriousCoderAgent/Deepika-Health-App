@@ -1,7 +1,10 @@
 # ADR-001: Reading data from members' smartwatches
 
-**Status:** deferred past the pilot, not rejected.
-**Decided:** 10 December 2026, by the owner, in a claude.ai chat.
+**Status:** built for the launch build (1.0.1), Apple Health and Health
+Connect, read-only and optional. Decided 12 December 2026 by Eshan, replacing
+"deferred past the pilot". See *12 December 2026: in the launch build* below.
+**First decided:** 10 December 2026, by the owner, in a claude.ai chat:
+deferred past the pilot, not rejected.
 
 **Where this copy comes from.** The decision was written up as ADR-001 in that
 chat, which cannot write to this repository. This copy was written from that
@@ -94,6 +97,77 @@ copy's reading of the reasons above, not the owner's words:
   often enough that typing it is a real burden — which answers reason 3.
 
 Reason 4 does not go away; it is why the rules above exist.
+
+---
+
+## 12 December 2026: in the launch build
+
+**Decided by Eshan, 12 December 2026:** watch data goes into the launch build,
+not 1.1. The phone app reads Apple Health on an iPhone and Health Connect on
+Android, shows it briefly on Today, and gives her and Deepika plain trends
+built on it. Build 3 is not submitted; the launch is the next build, still
+version 1.0.1.
+
+**What moved.** Reason 1 above is gone: the app is a native Expo app now
+(ADR-002), so HealthKit and Health Connect are within reach. Reasons 2 and 3
+are unchanged and are why it stays optional. Reason 4 is unchanged and is why
+the design rules below are written the way they are.
+
+**The five rules it was built to** (Eshan's, 12 Dec):
+
+1. **Apple Health is named plainly** wherever it is used ("Works with Apple
+   Health", "from Apple Health"), with what is read, why, and that nothing is
+   written back. FitRocks 1.0 was rejected under App Store guideline 2.5.1 for
+   leaving this unclear.
+2. **Read-only and optional.** It asks only for what it uses: sleep, resting
+   heart rate, heart-rate variability, steps and workouts. The app works fully
+   without a watch; the manual check-in stays the way in.
+3. **Rules decide, models phrase.** Every trend comes from a fixed threshold
+   in code (`lib/wearable.ts`), never from a prompt. No medical claims; the
+   rules say they are not a diagnosis and not medical advice.
+4. **No single score as a headline.** The worry in reason 4 stays a design
+   rule: lead with plain-language trends against her own usual, and with what
+   Deepika sees, never a number to fail at.
+5. **It stays between her and Deepika**, and the screens say so.
+
+**Which of the earlier rules changed.** One: "no new dashboard, no new screen
+of numbers". Today now has a short card (up to four lines: sleep, steps,
+resting heart rate, workouts), and tapping it opens her fortnight as two bar
+rows and the same lines. It is still not a dashboard: no score, no
+readiness, no sleep stages, no rings, no goal to hit. Everything else above
+stands:
+
+- opt-in and read-only;
+- every value marked as from a device (provenance `wearable`, the "device"
+  chip on Deepika's card);
+- never contradicts her: nothing in the app compares what the watch says with
+  what she reported;
+- in the console it is context, and no Radar rule reads it.
+
+**How it reads.** Her last 3 days against the 11 before. Sleep counts as
+shorter at 15% under her usual, resting heart rate as higher at 8 beats over,
+HRV as lower at 25% under. Steps and workouts are this week against the week
+before. With too few readings, a line says it is still learning. When two or
+more of sleep, resting heart rate and HRV are off at once, the card says that
+bodies have weeks like that and that the smallest version of today still
+counts in full: the product's answer to a bad week, not an alarm. The
+thresholds are the ones FitRocks Friends uses, whose phone code this reuses.
+
+**What is kept.** One total a day for each of the five, for the last four
+weeks, in her own record. Turning it off on the You screen deletes that copy.
+Only the phone writes it (`POST /api/member/ops`, op `wearable`); a save from
+the website or the console keeps the stored copy as it is (`keepWearable` in
+`lib/privacy.ts`), so an older copy of her record never wipes it.
+
+**Where it lives.** `lib/wearable.ts` (the rules, shared by the phone and the
+server), `mobile/src/healthStore.ts` (reading the phone's store),
+`mobile/src/health.ts` (consent, syncing, turning it off),
+`mobile/src/screens/Health.tsx` (the Today card, the fortnight, the You panel),
+`components/FromHealth.tsx` (Deepika's card on the member page).
+
+**Not done, on purpose:** sleep stages, wrist temperature, respiratory rate,
+heart rate during sessions, and reading other brands through a service such as
+Terra. Reading in the background is off; it reads when she opens the app.
 
 ---
 

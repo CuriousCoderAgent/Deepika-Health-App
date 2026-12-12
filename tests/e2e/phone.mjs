@@ -153,4 +153,39 @@ export default async function phone({ base, db, coachPassword, today }) {
   await call("POST", "/api/auth/login", { username: "deepika", password: coachPassword }, coach);
   const fromCoach = await op({ op: "read" }, coach);
   check("PH14 Deepika's session cannot use the member's change address", fromCoach.status === 403, `status ${fromCoach.status}`);
+
+  // ------------------------------------------- Apple Health, from the phone
+  // Daily totals only (lib/wearable.ts), written only by the phone's own
+  // change; a whole-record save from the website or the console never
+  // overwrites them with an older copy; turning it off removes them.
+  const day = (back) => new Date(Date.parse(`${today}T00:00:00Z`) - back * 86_400_000).toISOString().slice(0, 10);
+  const days = Array.from({ length: 14 }, (_, i) => ({ date: day(13 - i), sleepMinutes: 420, steps: 6000 + i * 10, restingHr: 62, hrv: 44 }));
+  const sent = await op({ op: "wearable", source: "apple_health", days });
+  const kept = (await db.memberDoc(username)).member.wearable;
+  check(
+    "PH15 days from Apple Health are kept on her record as one total a day, sent back to the phone, and nothing else is",
+    sent.status === 200 && kept?.source === "apple_health" && kept.days.length === 14 && sent.json.doc?.member.wearable?.days.length === 14 &&
+      Object.keys(kept.days[0]).sort().join() === "date,hrv,restingHr,sleepMinutes,steps",
+    JSON.stringify({ status: sent.status, days: kept?.days?.length, first: kept?.days?.[0] })
+  );
+  const junk = await op({ op: "wearable", source: "apple_health", days: [{ date: "2026-13-40", steps: 10 }] });
+  const notOurs = await op({ op: "wearable", source: "some-band", days });
+  check("PH16 days that make no sense, or from a source it does not read, are refused with the reason", junk.status === 400 && notOurs.status === 400 && /wearable/.test(junk.json.error ?? ""), JSON.stringify([junk.json, notOurs.json]));
+
+  const site = await call("GET", "/api/state");
+  const olderCopy = { ...site.json.doc, member: { ...site.json.doc.member, wearable: { ...kept, days: kept.days.slice(0, 2) } } };
+  const sitePut = await call("PUT", "/api/state", { doc: olderCopy });
+  const afterSite = (await db.memberDoc(username)).member.wearable;
+  const seen = await call("GET", "/api/state", undefined, coach);
+  const hers = seen.json.docs?.find((d) => d.member.id === username);
+  const coachPut = await call("PUT", "/api/state", { docs: [{ ...hers, member: { ...hers.member, wearable: undefined } }] }, coach);
+  const afterCoach = (await db.memberDoc(username)).member.wearable;
+  check(
+    "PH17 Deepika reads them; a save from the website or her console with an older copy, or none, leaves the phone's days as they are",
+    sitePut.status === 200 && afterSite?.days.length === 14 && hers?.member.wearable?.days.length === 14 && coachPut.status === 200 && afterCoach?.days.length === 14,
+    JSON.stringify({ site: afterSite?.days.length, seen: hers?.member.wearable?.days.length, coach: afterCoach?.days.length })
+  );
+
+  const off = await op({ op: "wearable-off" });
+  check("PH18 turned off on the phone, everything kept from Apple Health is gone", off.status === 200 && (await db.memberDoc(username)).member.wearable === undefined, `status ${off.status}`);
 }

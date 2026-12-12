@@ -318,6 +318,26 @@ and checked. Waiting on Eshan, in this order:
    in Vercel as `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY`, so deleting an account
    revokes Apple's grant. Signing in works without it.
 
+**Apple Health and Health Connect are in the launch build** (Eshan's
+decision, 12 December, recorded in ADR-001). Build 3 is not submitted; the
+launch is the next build, still version 1.0.1. The code is on `main` and
+checked. Waiting on Eshan's desktop Claude, in this order:
+
+1. Pull `main` and make the signed 1.0.1 build, the same command as before. It
+   adds the HealthKit capability to the App ID along with Sign in with Apple
+   (both entitlements are in `mobile/app.json`); if EAS asks to sync
+   capabilities, the answer is yes.
+2. The store text from `docs/STORE_SUBMISSION.md`: the description's "Works
+   with Apple Health" part, the new review notes (the path to the Apple Health
+   card replaces "It uses no HealthKit"), the TestFlight description. App
+   Privacy gains no new type.
+3. TestFlight: connect Apple Health on his iPhone and check that the Today
+   card reads true to his week.
+
+**No over-the-air update to 1.0.1 until that build has replaced build 3.**
+Build 3 is 1.0.1 without the health modules; JavaScript that calls them would
+reach it under the same runtime version and fail there.
+
 Store screenshots: from Eshan's iPhone 14 Pro, scaled to 1290 × 2796
 (`docs/STORE_SUBMISSION.md`, section 4).
 

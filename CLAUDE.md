@@ -286,7 +286,11 @@ lib/
   memberOps.ts              A member's own changes, as pure functions: the store
                             applies them, and so does the server for the phone
                             app (app/api/member/ops, checked by memberOpsInput.ts)
-  privacy.ts                What a member may read/write of her own document
+  privacy.ts                What a member may read/write of her own document;
+                            keepWearable() — only the phone writes watch data
+  wearable.ts               Apple Health / Health Connect: daily totals, and the
+                            fixed thresholds that turn them into plain lines
+                            against her own usual (ADR-001). Rules, not a model
   thread.ts                 A conversation with Deepika, oldest first by the clock;
                             what she sent that is not read yet
   onboardingQuestions.ts    First-run's questions and answers, for the website
@@ -315,6 +319,8 @@ components/
   Toast.tsx                 "Recorded" / "Handled", with Undo — both sides
   QuickFind.tsx             Deepika's jump-to-a-member (/ or Ctrl+K)
   HerWeek.tsx               Her last 7 days, a row each, on the member page
+  FromHealth.tsx            What she shares from Apple Health, on the member
+                            page: context, never a check; no Radar rule reads it
   PulseCard.tsx             Daily Pulse (member + coach-on-behalf modes)
   MealText.tsx              Type what you ate → check → add
   Reminders.tsx             Reminder setting; ReminderPrompt / InstallPrompt are

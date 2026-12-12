@@ -37,8 +37,12 @@ WHAT IT DOES
 - Space to record blood-report and body-composition values and see how they change over time. They go to your coach; the app records and charts them and does not interpret them.
 - Messages with your coach.
 
+WORKS WITH HEALTH CONNECT (OPTIONAL)
+- If you choose to connect it, Project You reads your sleep, resting heart rate, heart rate variability, steps and exercise from Health Connect, so you and your coach can see how your week compares with your own usual. No scores to chase.
+- It only reads, and never writes anything to Health Connect. Turn it off at any time, and the copy the app kept is deleted.
+
 YOUR DATA
-- Only what you enter is stored, and only because the coaching needs it.
+- Only what you enter, and what you choose to share from Health Connect, is stored, and only because the coaching needs it.
 - Your coach can see it. No other member can. There are no public profiles, feeds or leaderboards.
 - No ads, no selling your data, and no analytics trackers.
 - Download a copy, or delete your account and everything in it, at any time from inside the app.
@@ -46,7 +50,7 @@ YOUR DATA
 COACHING, NOT MEDICAL CARE
 Project You does not diagnose anything, does not interpret test results and does not replace your doctor. If something about your health worries you, please see one.
 
-You do not need a smartwatch or any other device.
+You do not need a smartwatch or any other device: everything in the app works without Health Connect.
 ```
 
 What the copy deliberately leaves out: any claim of AI (there is none), any
@@ -93,7 +97,17 @@ sleep and stress (both are rated in the daily check-in), as coaching for
 general wellbeing. Tick nothing under Medical: it does not diagnose or treat
 anything and does not interpret results. Not period tracking either: sign-up
 asks once where a woman's cycle is, and nothing about it is tracked after
-that. It does not use Health Connect.
+that.
+
+**Health Connect** (ADR-001, 12 December 2026). The Android app reads Health
+Connect, only if a member connects it, and never writes to it. Play Console →
+App content → Health Connect asks for a reason for each permission; the app
+asks for exactly five, all READ: `READ_SLEEP`, `READ_RESTING_HEART_RATE`,
+`READ_HEART_RATE_VARIABILITY`, `READ_STEPS` and `READ_EXERCISE`. The reason
+for each: "So the member and her coach can see how her week compares with her
+own usual: one total a day, shown to her and her coach only." The rationale
+screen Health Connect opens is the privacy policy (`/privacy`), routed by
+`mobile/plugins/with-health-connect.cjs`.
 
 **Data safety.**
 
@@ -115,8 +129,8 @@ that. It does not use Health Connect.
 | Personal info → Email address | Only with Continue with Google: that Google account's address | Optional | Account management |
 | Personal info → User IDs | The username; with Google, Google's id for the account | Required | Account management |
 | Personal info → Other info | Age, how they describe themselves (woman, man, or other), goals, what they will not do | Required | App functionality, personalisation |
-| Health and fitness → Health info | Where they are now (for women, where their cycle is), asked at sign-up; energy, sleep, stress and symptoms; pain flags; blood-report and body-composition values they choose to enter | Required | App functionality, personalisation |
-| Health and fitness → Fitness info | Workouts and how hard they were, actions done, food and protein logged | Optional | App functionality, personalisation |
+| Health and fitness → Health info | Where they are now (for women, where their cycle is), asked at sign-up; energy, sleep, stress and symptoms; pain flags; blood-report and body-composition values they choose to enter; with Health Connect connected, a daily total of sleep, resting heart rate and heart rate variability | Required | App functionality, personalisation |
+| Health and fitness → Fitness info | Workouts and how hard they were, actions done, food and protein logged; with Health Connect connected, steps and exercise a day | Optional | App functionality, personalisation |
 | Messages → Other in-app messages | Messages with Deepika | Optional | App functionality |
 | App activity → Other user-generated content | Weekly reflections, questions for the next call | Optional | App functionality |
 | Device or other IDs | The address a phone's notification service gives for check-in reminders | Optional | App functionality |

@@ -1,6 +1,9 @@
 # App Store submission — Project You for iPhone
 
-Written 12 December 2026 for version 1.0 of the phone app in `mobile/`.
+Written 12 December 2026 for the phone app in `mobile/`; brought up to date
+the same day for the launch build, **version 1.0.1**, which adds Google and
+Apple sign-in (ADR-003) and Apple Health (ADR-001). Build 3 is not submitted:
+the next signed 1.0.1 build is the one that goes to review.
 Everything here has to be true of **that build**, not of the website: Apple's
 reviewer compares the listing with the app in their hand (guideline 2.3.1).
 When the phone app gains a screen, the listing, the privacy answers and
@@ -27,6 +30,7 @@ this repository or a chat.
 | 3 | App Store Connect record: iOS, "Project You by Deepika", English (U.K.), SKU `project-you-ios`; its Apple ID into `eas.json` as `submit.production.ios.ascAppId` | Eshan | In progress 12 Dec |
 | 4 | First signed build from a computer: `npx eas-cli build --platform ios --profile production --auto-submit`, signing in to Apple once, reusing the team's distribution certificate and App Store Connect API key | Eshan (his PC's Claude) | In progress 12 Dec |
 | 4a | Google and Apple sign-in on the phone (ADR-003), version 1.0.1. Needs: the app domain's Google callback in the OAuth client; a signed build from a computer, which adds the Sign in with Apple capability; and, for revoking Apple on delete, a Sign in with Apple key in Vercel (`APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`) | Claude (done 12 Dec), then Eshan | Code done; waiting on Eshan |
+| 4b | Apple Health in the launch build (ADR-001), still 1.0.1. Needs a signed build from a computer, which adds the HealthKit capability to the App ID (`com.apple.developer.healthkit` is in `app.json`); then the description, review notes and TestFlight text below | Claude (done 12 Dec), then Eshan | Code done; waiting on the signed build |
 | 5 | TestFlight, internal: Eshan and Deepika install and use it for a day | Eshan, Deepika | Build 2 (1.0.0) installed 12 Dec |
 | 6 | Reviewer account made and readied (section 5) | Eshan | — |
 | 7 | TestFlight, external: a "Pilot" group with a public link for the twenty members, after Apple's beta review | Claude prepares, Eshan says yes | — |
@@ -63,7 +67,7 @@ a cloud session (Expo's build service, triggered from GitHub).
 
 > A simple plan for today in three sizes, a one-tap check-in, and messages with Deepika, a health coach who reads what you log.
 
-**Description** (4000 max, about 1,500 used). Only what the iPhone app does
+**Description** (4000 max, about 2,200 used). Only what the iPhone app does
 today; the website does more, and none of that is claimed here:
 
 ```
@@ -79,8 +83,14 @@ WHAT IT DOES
 - Log a session with how hard it felt, and say if something hurt so Deepika sees it first.
 - Messages with Deepika, your questions for the next session, and the recap of the last one.
 
+WORKS WITH APPLE HEALTH (OPTIONAL)
+- If you choose to connect it, Project You reads your sleep, resting heart rate, heart rate variability, steps and workouts from Apple Health.
+- Why: so you and Deepika can see, in plain words, how your week compares with your own usual. There are no scores to chase.
+- It only reads. Project You never writes anything to Apple Health.
+- What it reads is seen only by you and Deepika, and is never used for advertising or sold. Turn it off at any time on the You screen, and the copy the app kept is deleted.
+
 YOUR DATA
-- Only what you enter is stored, and only because the coaching needs it.
+- Only what you enter, and what you choose to share from Apple Health, is stored, and only because the coaching needs it.
 - Deepika can see it. No other member can. There are no public profiles, feeds or leaderboards.
 - No ads, no selling your data, and no analytics trackers.
 - Delete your account and everything in it at any time, from inside the app.
@@ -88,12 +98,18 @@ YOUR DATA
 COACHING, NOT MEDICAL CARE
 Project You does not diagnose anything, does not interpret test results and does not replace your doctor. If something about your health worries you, please see one.
 
-You do not need a smartwatch or any other device.
+You do not need a smartwatch or any other device: everything in the app works without Apple Health.
 ```
 
 Left out on purpose, as on Play: any claim of AI (there is none), any health
 outcome ("lose weight", "balance hormones"), ratings or testimonials, and any
 price.
+
+**Apple Health is named in full** in the description, on the screens and in
+the permission text, with what is read, why, and that nothing is written back
+(guideline 2.5.1; FitRocks 1.0 was turned down for leaving this unclear). The
+Apple Health name is used as Apple's guidelines allow ("Works with Apple
+Health"); Apple's own Health icon is not used anywhere.
 
 **Keywords** (100 max, 98 used, commas without spaces):
 
@@ -142,7 +158,8 @@ they are, so India only would have shut them out.
   adding what those laws expect is in `docs/NEXT-STEPS.md`, for a lawyer to
   check before members are recruited there.
 
-**What's new in this version:** `First release.`
+**What's new in this version:** `First release.` (1.0.1 is the first version
+submitted; nothing earlier was released.)
 
 ## 4. Screenshots
 
@@ -165,6 +182,9 @@ reviewer account (section 5), never a real member's:
 3. Logging a session: how hard it felt.
 4. Coach, with a message from Deepika.
 5. You: help, privacy and deleting the account (optional).
+6. Today's "Your week · from Apple Health" card (optional): only from the
+   reviewer account with Apple Health connected on Eshan's phone, and only if
+   he is content for his own week's numbers to be on the listing.
 
 No names other than the reviewer account's, and nothing that reads as
 Deepika's words unless she wrote them.
@@ -194,7 +214,9 @@ Things to try: Today (mark an action done in any of its three sizes, or "Not tod
 
 Account deletion: You > Delete my account. It removes the account and everything in it immediately.
 
-The app does not diagnose, interpret test results or give medical advice; it says so on the You screen. It uses no HealthKit, location, camera or microphone, and has no purchases.
+Apple Health (optional, read-only): on Today, the "Works with Apple Health" card > Connect Apple Health; or You > Apple Health > Connect Apple Health. The app first says what it reads and why, then iOS asks for permission to read sleep, resting heart rate, heart rate variability, steps and workouts. Once connected, Today shows "Your week · from Apple Health": plain-language lines comparing this week with the person's own usual, with no scores. Tap it to see the last 14 days. On a device with no Health data the card says that nothing has come through from Apple Health yet. The app only reads: it never writes to Apple Health, and everything works without it. You > Apple Health > Turn off Apple Health stops reading and deletes the copy the app kept. Health data is shown only to the member and her coach, is never used for advertising, and is not stored in iCloud.
+
+The app does not diagnose, interpret test results or give medical advice; it says so on the You screen. It uses no location, camera or microphone, and has no purchases.
 ```
 
 **Contact information:** Eshan's name, phone and email, typed into App Store
@@ -214,11 +236,15 @@ Answers for the 1.0 phone app. They match `ios.privacyManifests` in
 | Contact Info → Name | The name on the account | Yes | App Functionality |
 | Contact Info → Email Address | Only with Sign in with Apple or Google: the address Apple passes on (often a private relay address) or the Google account's address | Yes | App Functionality |
 | Identifiers → User ID | The username | Yes | App Functionality |
-| Health & Fitness → Health | How she's feeling (the check-in), pain flagged on a session, where she is in life (for women, where her cycle is) from the first-run questions | Yes | App Functionality |
-| Health & Fitness → Fitness | Actions done, sessions logged and how hard they felt | Yes | App Functionality |
+| Health & Fitness → Health | How she's feeling (the check-in), pain flagged on a session, where she is in life (for women, where her cycle is) from the first-run questions; and, only if she connects Apple Health, one total a day of sleep, resting heart rate and heart rate variability | Yes | App Functionality |
+| Health & Fitness → Fitness | Actions done, sessions logged and how hard they felt; and, only with Apple Health connected, steps and workouts a day | Yes | App Functionality |
 | Sensitive Info | Life stage can include pregnancy or after a baby | Yes | App Functionality |
 | User Content → Emails or Text Messages | Messages with Deepika | Yes | App Functionality |
 | User Content → Other User Content | What she adds about a session, questions for the next session | Yes | App Functionality |
+
+**Apple Health adds no new type** (Eshan, 12 Dec): what it reads is Health
+and Fitness, both already declared, for the same purpose. The two rows above
+say so in their wording only.
 
 **Not collected:** location, contacts, photos or videos, audio, browsing or search history,
 purchases, financial information, usage data, and diagnostics (there is no
@@ -238,13 +264,16 @@ nothing more.
 **Test information** (clears App Store Connect's "Add Test Information"):
 
 - **Beta app description:** "Project You for iPhone: today's plan, the
-  check-in, logging a session, and messages with Deepika. The website keeps
-  everything else for now: Journey, Movement, food, reports and the weekly
-  reflection."
+  check-in, logging a session, messages with Deepika, and, if you choose,
+  your sleep, steps and workouts from Apple Health (read only, never written
+  back). The website keeps everything else for now: Journey, Movement, food,
+  reports and the weekly reflection."
 - **Feedback email:** support@projectyoubydeepika.com.
 - **What to test:** "Sign in with the account you already use on the website.
-  Use Today and Coach as you normally would, and tell us anything that is
-  wrong, slow or confusing."
+  Use Today and Coach as you normally would. If you wear an Apple Watch or
+  carry your iPhone, try connecting Apple Health from Today or You, and check
+  that the lines read true to your week. Tell us anything that is wrong, slow
+  or confusing."
 - **Sign-in for Beta App Review:** the reviewer account from section 5.
 
 **Groups.** Internal: Eshan and Deepika (App Store Connect users on the

@@ -23,7 +23,7 @@ import {
   writeMemberDoc,
 } from "@/lib/db";
 import type { CoachDoc, MemberDoc } from "@/lib/persist";
-import { acceptFromMember, forMember } from "@/lib/privacy";
+import { acceptFromMember, forMember, keepWearable } from "@/lib/privacy";
 import { rollDoc } from "@/lib/dailyPlan";
 import { dateKey } from "@/lib/calendar";
 import * as seed from "@/lib/seed";
@@ -84,7 +84,10 @@ export async function PUT(req: Request) {
       // changed are sent, which keeps her from stamping her copy of the
       // cohort over a member who logged something a moment ago.
       for (const doc of body.docs ?? []) {
-        if (doc?.member?.id) await writeMemberDoc(doc.member.id, doc);
+        if (!doc?.member?.id) continue;
+        // Her watch data is the phone's to write, never a copy the console loaded earlier.
+        const stored = await readMemberDoc(doc.member.id);
+        await writeMemberDoc(doc.member.id, { ...doc, member: keepWearable(doc.member, stored) });
       }
       if (body.coach) await writeCoachDoc(user.sub, body.coach);
       return NextResponse.json({ ok: true });

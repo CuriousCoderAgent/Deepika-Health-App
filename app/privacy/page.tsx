@@ -24,8 +24,9 @@ export const metadata = {
  */
 
 
-/** Last changed for Sign in with Apple in the iPhone app. Before that: the
- *  paragraphs about Google on 24 November 2026, and the rest on 16 October. */
+/** Last changed for Apple Health and Health Connect, and Sign in with Apple, in
+ *  the phone app. Before that: the paragraphs about Google on 24 November
+ *  2026, and the rest on 16 October. */
 const UPDATED_WITH_APPLE = "12 December 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -76,6 +77,17 @@ export default function Privacy() {
                 calendar or your files.
               </li>
             )}
+            <li>
+              Only if you connect Apple Health (on an iPhone) or Health Connect
+              (on Android) in the phone app: one total a day for your sleep,
+              resting heart rate, heart rate variability, steps and workouts,
+              for up to the last four weeks. The app reads only these, only
+              what you allow, and never writes anything to Apple Health or
+              Health Connect. You and Deepika see them as plain trends against
+              your own usual; they are never used for advertising, never sold
+              and never shared with anyone else. Turning it off in the app
+              deletes what was kept.
+            </li>
             <li>
               If you use Sign in with Apple in the iPhone app: the identifier
               Apple uses for you with this app, and the email address Apple
@@ -175,6 +187,12 @@ export default function Privacy() {
               also have a password.
             </p>
           )}
+          <p>
+            Apple Health and Health Connect are read on your phone, by the app.
+            Apple and Google are told nothing by us about what is read, and no
+            health data is stored in iCloud or sent to any service other than
+            this app&rsquo;s own server.
+          </p>
           <p>
             Only if you choose Sign in with Apple on an iPhone, your phone asks
             Apple to confirm who you are. Apple learns that you signed in to

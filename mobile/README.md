@@ -23,6 +23,20 @@ console stays on the website. Why, and the order of work:
   Writing to her saves the message unread, so it reaches her Radar; opening
   the tab marks what she sent as read, and a marigold dot on the tab says
   something from her is waiting.
+- **Apple Health on an iPhone, Health Connect on Android** (ADR-001, 12
+  December 2026): optional and read-only. With her say-so it reads sleep,
+  resting heart rate, heart-rate variability, steps and workouts, keeps one
+  total a day for four weeks, and sends that to her record. Today shows "Your
+  week · from Apple Health" in plain lines against her own usual, never a
+  score; tapping it opens her fortnight. Deepika sees the same lines on the
+  member page. The rules are `lib/wearable.ts`, shared with the server;
+  reading the phone's store is `src/healthStore.ts` (with a web stub, so the
+  web export still runs); consent, syncing and turning it off are
+  `src/health.ts`; the screens are `src/screens/Health.tsx`. It reads when the
+  app opens or comes back to the front, at most every half hour, and never in
+  the background. Apple Health is named on every screen that uses it, with
+  what is read and that nothing is written back:
+  `tests/apple-health-labels.test.ts` holds that in place.
 - **You**: sign out, help by email (support@projectyoubydeepika.com), the
   privacy policy, and deleting the account and everything in it, which both
   stores require inside the app.
@@ -97,6 +111,11 @@ the same version. **Bump `expo.version` for every native change** (a new
 native package, an `app.json` change that alters the native project, an SDK
 upgrade) and make a new store build; an update carrying native changes to an
 old build can crash it. Each build profile has its channel in `eas.json`.
+
+**One exception, on purpose.** The health modules went in under 1.0.1
+without a bump, because build 3 (1.0.1 without them) is never released: the
+next 1.0.1 build replaces it. Until that build is on TestFlight, send no
+update to 1.0.1 (`docs/NEXT-STEPS.md`, section 4).
 
 Store screenshots are taken on Eshan's own phone, never generated.
 

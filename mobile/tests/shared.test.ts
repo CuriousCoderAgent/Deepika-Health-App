@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = resolve(here, "..");
 const lib = resolve(app, "..", "lib");
-const ALLOWED = new Set(["types.ts", "dayView.ts", "calendar.ts", "brand.ts", "thread.ts", "onboardingQuestions.ts"]);
+const ALLOWED = new Set(["types.ts", "dayView.ts", "calendar.ts", "brand.ts", "thread.ts", "onboardingQuestions.ts", "wearable.ts"]);
 
 const sources = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

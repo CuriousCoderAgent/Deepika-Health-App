@@ -26,6 +26,7 @@
     "lib/workoutLog.ts",
     "lib/google.ts",
     "lib/appSignIn.ts",
+    "lib/wearable.ts",
     "lib/auth.ts",
     "lib/assetLinks.ts",
     "lib/memberOps.ts",

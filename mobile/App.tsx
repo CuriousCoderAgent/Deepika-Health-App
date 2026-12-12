@@ -31,6 +31,7 @@ import { You } from "./src/screens/You";
 import { FirstRun } from "./src/screens/FirstRun";
 import { Coach } from "./src/screens/Coach";
 import { unreadFromCoach } from "../lib/thread";
+import { syncHealthQuietly } from "./src/health";
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -131,6 +132,17 @@ function Shell() {
     [keep, signedOut]
   );
 
+  // Apple Health, if she connected it: refreshed quietly when the app is open,
+  // at most every half hour (src/health.ts). It never asks for anything.
+  useEffect(() => {
+    if (phase !== "in") return;
+    void syncHealthQuietly(change);
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") void syncHealthQuietly(change);
+    });
+    return () => sub.remove();
+  }, [phase, change]);
+
   if (!(fontsLoaded || fontError) || phase === "loading") return <View style={styles.app} />;
 
   if (phase === "signedOut" || !doc) {
@@ -167,6 +179,7 @@ function Shell() {
         ) : (
           <You
             doc={doc}
+            change={change}
             onSignOut={async () => {
               await api.signOut().catch(() => undefined);
               signedOut();

@@ -8,12 +8,18 @@ import { Alert, Linking, Platform, ScrollView, StyleSheet, View } from "react-na
 import * as WebBrowser from "expo-web-browser";
 import { pages, SUPPORT_EMAIL } from "../config";
 import { color } from "../theme";
-import type { MemberDoc } from "../types";
+import type { Change, MemberDoc } from "../types";
+import { HealthPanel } from "./Health";
 import { Button, Card, Txt } from "../ui";
 
-type Props = { doc: MemberDoc; onSignOut: () => Promise<void>; onDelete: () => Promise<boolean> };
+type Props = {
+  doc: MemberDoc;
+  change: (c: Change, quiet?: boolean) => Promise<boolean>;
+  onSignOut: () => Promise<void>;
+  onDelete: () => Promise<boolean>;
+};
 
-export function You({ doc, onSignOut, onDelete }: Props) {
+export function You({ doc, change, onSignOut, onDelete }: Props) {
   const [busy, setBusy] = useState<"out" | "delete" | null>(null);
 
   const askDelete = () => {
@@ -55,6 +61,9 @@ export function You({ doc, onSignOut, onDelete }: Props) {
           }}
         />
       </Card>
+
+      {/* Apple Health, named and explained where it is connected (App Review 2.5.1). */}
+      <HealthPanel doc={doc} change={change} />
 
       <Card style={{ marginTop: 14 }}>
         <Txt variant="title">Help with the app</Txt>

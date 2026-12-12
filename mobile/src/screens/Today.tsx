@@ -13,6 +13,7 @@ import { dateKey, longDate } from "../../../lib/calendar";
 import { color, font, size, TAP } from "../theme";
 import type { Change, DailyAction, EffortLevel, MemberDoc } from "../types";
 import { Button, Card, Sheet, Toast, Txt, type ToastNote } from "../ui";
+import { HealthToday } from "./Health";
 import {
   actionLine,
   doneCount,
@@ -191,6 +192,9 @@ export function Today({ doc, change, refresh }: Props) {
             </Pressable>
           ))
         )}
+
+        {/* From Apple Health, if she connected it; a quiet offer if not (Health.tsx). */}
+        <HealthToday doc={doc} change={change} />
       </ScrollView>
 
       {open && !isSession(open) && (

@@ -31,7 +31,7 @@ export function forMember(doc: MemberDoc): MemberDoc {
 }
 
 export function acceptFromMember(incoming: MemberDoc, existing: MemberDoc | null): MemberDoc {
-  const member = { ...incoming.member };
+  const member = keepWearable({ ...incoming.member }, existing);
   // Whatever she sent for these is ignored outright.
   delete member.notes;
   delete member.draftWeekPlans;
@@ -46,4 +46,18 @@ export function acceptFromMember(incoming: MemberDoc, existing: MemberDoc | null
   });
 
   return { ...incoming, member, sessions };
+}
+
+/**
+ * Data from her watch is written only by the phone's own change
+ * (app/api/member/ops, "wearable" and "wearable-off"), which reads the stored
+ * record under a lock. A whole-record save — the website's, or Deepika's
+ * console's — carries whatever copy that screen loaded, possibly older than
+ * the phone's last sync, so it never writes it: what is stored stays.
+ */
+export function keepWearable<M extends MemberDoc["member"]>(member: M, existing: MemberDoc | null): M {
+  const kept = { ...member };
+  delete kept.wearable;
+  if (existing?.member.wearable) kept.wearable = existing.member.wearable;
+  return kept;
 }

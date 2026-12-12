@@ -1533,3 +1533,103 @@ test("Sign in with Apple: the client secret for revoking is an ES256 JWT Apple c
   assert.ok(claims.exp > claims.iat && claims.exp - claims.iat <= 300);
   assert.ok(crypto.verify("sha256", Buffer.from(`${h}.${p}`), { key: publicKey, dsaEncoding: "ieee-p1363" }, Buffer.from(s, "base64url")));
 });
+
+// ------------------------------------------- Apple Health / Health Connect
+// lib/wearable.ts: daily totals from her watch, read into plain sentences by
+// fixed thresholds — no score, no headline, nothing guessed (ADR-001).
+const wear = require("../.test-build/lib/wearable.js");
+const WTODAY = "2026-12-20";
+/** n days ending today, oldest first, each made by fn(daysAgo). */
+const wdays = (n, fn) => Array.from({ length: n }, (_, i) => ({ date: wear.addDays(WTODAY, -(n - 1 - i)), ...fn(n - 1 - i) }));
+const wdata = (days, source = "apple_health") => ({ source, connectedAt: "2026-12-01T00:00:00Z", syncedAt: "2026-12-20T07:00:00Z", days });
+const line = (reading, key) => reading.lines.find((l) => l.key === key);
+
+test("wearable: steady weeks read as steady, in her own numbers, with no score", () => {
+  const r = wear.readWearable(wdata(wdays(14, () => ({ sleepMinutes: 430, restingHr: 62, hrv: 45, steps: 6400, workouts: 0 }))), WTODAY);
+  assert.equal(r.sourceName, "Apple Health");
+  assert.equal(line(r, "sleep").value, "about 7 h 10 m a night");
+  assert.equal(line(r, "sleep").sentence, "Close to your usual.");
+  assert.equal(line(r, "steps").value, "about 6,400 a day");
+  assert.equal(line(r, "steps").sentence, "About the same as the week before.");
+  assert.equal(line(r, "restingHr").value, "around 62 beats a minute");
+  assert.equal(line(r, "restingHr").sentence, "Steady, close to your usual.");
+  assert.equal(r.note, null);
+  assert.equal(r.stale, false);
+  const words = JSON.stringify(r).toLowerCase();
+  for (const banned of ["score", "readiness", "deep sleep", "rem", "recovery", "diagnos"]) assert.ok(!words.includes(banned), `no "${banned}"`);
+});
+
+test("wearable: the thresholds are FitRocks' — 15% less sleep, 8 more beats, 25% lower HRV — over the last 3 days against the 11 before", () => {
+  const usual = (ago) => ago >= 3;
+  const r = wear.readWearable(wdata(wdays(14, (ago) => ({
+    sleepMinutes: usual(ago) ? 420 : 350, // 83%: shorter
+    restingHr: usual(ago) ? 60 : 68, // +8: higher
+    hrv: usual(ago) ? 48 : 37, // 77%: not yet lower
+  }))), WTODAY);
+  assert.equal(line(r, "sleep").trend, "lower");
+  assert.equal(line(r, "sleep").sentence, "Shorter than your usual these last few nights.");
+  assert.equal(line(r, "restingHr").trend, "higher");
+  assert.equal(line(r, "hrv").trend, "usual", "25% is the line, and 23% lower is inside it");
+  assert.match(r.note, /smallest version of today still counts in full/, "two lines off together get one calm sentence, never an alarm");
+  const justInside = wear.readWearable(wdata(wdays(14, (ago) => ({ sleepMinutes: usual(ago) ? 420 : 360, restingHr: usual(ago) ? 60 : 67 }))), WTODAY);
+  assert.equal(line(justInside, "sleep").trend, "usual", "86% is not shorter");
+  assert.equal(line(justInside, "restingHr").trend, "usual", "+7 is not higher");
+});
+
+test("wearable: too few readings say so rather than guess; old data says when it stopped", () => {
+  const fresh = wear.readWearable(wdata(wdays(3, () => ({ sleepMinutes: 400, steps: 5000 }))), WTODAY);
+  assert.equal(line(fresh, "sleep").trend, "learning");
+  assert.equal(line(fresh, "steps").trend, "learning");
+  const old = wear.readWearable(wdata([{ date: "2026-12-10", steps: 3000 }]), WTODAY);
+  assert.equal(old.stale, true);
+  assert.equal(old.note, "Nothing new from Apple Health since 10 Dec.");
+  assert.equal(wear.readWearable(wdata([], "health_connect"), WTODAY).note, "Nothing has come through from Health Connect yet.");
+  assert.equal(wear.readWearable(undefined, WTODAY), null);
+  const workouts = wear.readWearable(wdata(wdays(7, (ago) => (ago % 3 === 0 ? { workouts: 1, workoutMinutes: 40 } : {}))), WTODAY);
+  assert.equal(line(workouts, "workouts").value, "3 this week, 2 h in all");
+});
+
+test("wearable: what the phone sends is cleaned before it is kept, and newer days replace older ones", () => {
+  const ok = wear.cleanDays([
+    { date: "2026-12-19", sleepMinutes: 412.4, steps: 7001.6, restingHr: 300, hrv: 45.67 },
+    { date: "2026-12-18", steps: 5000 },
+    { date: "2026-12-19", steps: 8000 },
+  ]);
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.days, [{ date: "2026-12-18", steps: 5000 }, { date: "2026-12-19", steps: 8000 }], "one row a date, the later one, oldest first");
+  const ranged = wear.cleanDays([{ date: "2026-12-19", sleepMinutes: 412.4, restingHr: 300, hrv: 45.67 }]);
+  assert.deepEqual(ranged.days, [{ date: "2026-12-19", sleepMinutes: 412, hrv: 45.7 }], "a resting heart rate of 300 is a glitch, dropped");
+  assert.equal(wear.cleanDays([{ date: "2026-02-30" }]).ok, false, "not a real date");
+  assert.equal(wear.cleanDays([{ date: "2026-12-19", steps: "lots" }]).ok, false);
+  assert.equal(wear.cleanDays("nope").ok, false);
+  assert.equal(wear.cleanDays(Array.from({ length: 61 }, () => ({ date: "2026-12-19" }))).ok, false);
+  const many = wear.cleanDays(wdays(40, () => ({ steps: 1 }))).days;
+  assert.equal(many.length, wear.KEEP_DAYS, "28 days kept");
+  assert.deepEqual(wear.mergeDays([{ date: "2026-12-18", steps: 1 }, { date: "2026-12-19", steps: 2 }], [{ date: "2026-12-19", steps: 9 }]), [
+    { date: "2026-12-18", steps: 1 },
+    { date: "2026-12-19", steps: 9 },
+  ]);
+});
+
+test("wearable: only the phone's own change writes it; the website's and the console's saves keep what is stored", () => {
+  const parsed = opInput.parseMemberOp({ op: "wearable", source: "apple_health", days: [{ date: "2026-12-19", steps: 4200 }] });
+  assert.equal(parsed.ok, true);
+  assert.equal(opInput.parseMemberOp({ op: "wearable", source: "fitbit", days: [] }).ok, false);
+  assert.deepEqual(opInput.parseMemberOp({ op: "wearable-off" }), { ok: true, op: { op: "wearable-off" } });
+
+  const member = { id: "meera", name: "Meera", activeModuleIds: [] };
+  const state = { members: [member], actions: [], pulses: [], workoutLogs: [], messages: [], reports: [], foodEntries: [] };
+  const once = mops.setWearable(state, "meera", "apple_health", [{ date: "2026-12-18", steps: 4000 }], "2026-12-18T08:00:00Z");
+  const twice = mops.setWearable(once, "meera", "apple_health", [{ date: "2026-12-19", steps: 5000 }], "2026-12-19T08:00:00Z");
+  assert.equal(twice.members[0].wearable.connectedAt, "2026-12-18T08:00:00Z", "connected once");
+  assert.equal(twice.members[0].wearable.syncedAt, "2026-12-19T08:00:00Z");
+  assert.equal(twice.members[0].wearable.days.length, 2);
+  assert.equal(mops.clearWearable(twice, "meera").members[0].wearable, undefined, "turned off: all of it goes");
+
+  const stored = { member: { ...member, wearable: twice.members[0].wearable }, actions: [], pulses: [], workoutLogs: [], messages: [], sessions: [], reports: [], foodEntries: [] };
+  const staleCopy = { ...stored, member: { ...member, wearable: once.members[0].wearable } };
+  assert.deepEqual(privacy.acceptFromMember(staleCopy, stored).member.wearable, stored.member.wearable, "a website save with an older copy keeps the stored one");
+  const forged = { ...stored, member: { ...member, wearable: { source: "apple_health", connectedAt: "x", syncedAt: "x", days: [{ date: "2026-12-19", steps: 99999 }] } } };
+  assert.equal(privacy.acceptFromMember(forged, { ...stored, member }).member.wearable, undefined, "and cannot add one either");
+  assert.deepEqual(privacy.keepWearable(staleCopy.member, stored).wearable, stored.member.wearable, "the console's saves keep it too");
+});

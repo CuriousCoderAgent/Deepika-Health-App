@@ -7,6 +7,7 @@
  */
 import type { EffortLevel } from "./types";
 import type { OnboardingAnswers, PulseValues } from "./memberOps";
+import { cleanDays, type WearableDay, type WearableSource } from "./wearable";
 
 export type MemberOp =
   | { op: "action"; id: string; level: EffortLevel | "rest" | null; reason?: string }
@@ -23,7 +24,11 @@ export type MemberOp =
       painFlag: boolean;
       feltLike?: string;
     }
-  | { op: "onboarding"; answers: OnboardingAnswers };
+  | { op: "onboarding"; answers: OnboardingAnswers }
+  /** Daily totals from Apple Health or Health Connect (lib/wearable.ts). */
+  | { op: "wearable"; source: WearableSource; days: WearableDay[] }
+  /** Turned off on the phone: everything kept from the watch is removed. */
+  | { op: "wearable-off" };
 
 type Parsed = { ok: true; op: MemberOp } | { ok: false; error: string };
 
@@ -64,6 +69,15 @@ export function parseMemberOp(body: unknown): Parsed {
     }
     case "read":
       return { ok: true, op: { op: "read" } };
+    case "wearable": {
+      if (body.source !== "apple_health" && body.source !== "health_connect")
+        return no("wearable: source is apple_health or health_connect.");
+      const cleaned = cleanDays(body.days);
+      if (!cleaned.ok) return no(`wearable: ${cleaned.error}`);
+      return { ok: true, op: { op: "wearable", source: body.source, days: cleaned.days } };
+    }
+    case "wearable-off":
+      return { ok: true, op: { op: "wearable-off" } };
     case "workout": {
       const { workoutId, completedLevel, rpe, painFlag, feltLike, day = 0 } = body;
       if (!str(workoutId, 120, 1)) return no("workout: workoutId is required.");

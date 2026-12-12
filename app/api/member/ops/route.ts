@@ -106,6 +106,12 @@ function apply(doc: MemberDoc, op: MemberOp, now: Date): MemberDoc {
     case "onboarding":
       next = ops.completeOnboarding(state, id, op.answers, today, seed.modules);
       break;
+    case "wearable":
+      next = ops.setWearable(state, id, op.source, op.days, now.toISOString());
+      break;
+    case "wearable-off":
+      next = ops.clearWearable(state, id);
+      break;
   }
   return {
     ...doc,

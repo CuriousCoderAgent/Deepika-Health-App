@@ -14,6 +14,7 @@ import { isSampleMember, reconcileToday, startPlan } from "./dailyPlan";
 import { withSessionLog } from "./workoutLog";
 import type { PersistedState } from "./persist";
 import type { CoachModule, EffortLevel, FoodEntry, Member, Message, PulseEntry, Report, WorkoutLog } from "./types";
+import { mergeDays, type WearableDay, type WearableSource } from "./wearable";
 
 /** The parts of app state these functions touch. The store's State has more. */
 export type MemberState = Pick<
@@ -212,4 +213,41 @@ export function completeOnboarding<T extends MemberState>(
     ];
   }
   return { ...s, members: s.members.map((m) => (m.id === memberId ? member : m)), actions };
+}
+
+/**
+ * Days from Apple Health or Health Connect, sent by the phone (lib/wearable.ts).
+ * They replace what is stored for the same dates; the first send records when
+ * she connected it. `at` is the server's clock.
+ */
+export function setWearable<T extends MemberState>(
+  s: T,
+  memberId: string,
+  source: WearableSource,
+  days: WearableDay[],
+  at: string
+): T {
+  return {
+    ...s,
+    members: s.members.map((member) => {
+      if (member.id !== memberId) return member;
+      const same = member.wearable?.source === source ? member.wearable : undefined;
+      return {
+        ...member,
+        wearable: { source, connectedAt: same?.connectedAt ?? at, syncedAt: at, days: mergeDays(same?.days, days) },
+      };
+    }),
+  };
+}
+
+/** She turned it off on the phone: what was kept from her watch goes, all of it. */
+export function clearWearable<T extends MemberState>(s: T, memberId: string): T {
+  return {
+    ...s,
+    members: s.members.map((member) => {
+      if (member.id !== memberId || !member.wearable) return member;
+      const { wearable: _gone, ...rest } = member;
+      return rest as Member;
+    }),
+  };
 }

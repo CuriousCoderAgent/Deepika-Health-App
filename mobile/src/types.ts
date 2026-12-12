@@ -13,6 +13,7 @@ import type {
   Session,
   WorkoutLog,
 } from "../../lib/types";
+import type { WearableDay, WearableSource } from "../../lib/wearable";
 
 export type { DailyAction, EffortLevel, Member, Message, PulseEntry, Session };
 
@@ -29,6 +30,8 @@ export interface MemberDoc {
 
 /** One change the app asks the server to make (lib/memberOpsInput.ts). */
 export type Change =
+  | { op: "wearable"; source: WearableSource; days: WearableDay[] }
+  | { op: "wearable-off" }
   | { op: "action"; id: string; level: EffortLevel | "rest" | null; reason?: string }
   | { op: "pulse"; energy: number; sleep: number; stress: number; symptoms: string[]; note?: string; partial?: boolean }
   | { op: "message"; body: string }
