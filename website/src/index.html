@@ -59,44 +59,34 @@
 </header>
 
 <main id="main">
-  {{#SURVEY_URL}}<div class="notice">
-    <p class="wrap">What makes it difficult to look after your health? Deepika would love to hear from you. <a href="/survey">Take her two-minute survey</a></p>
+  {{#SURVEY_URL}}<div class="notice notice-compact">
+    <div class="wrap"><a href="/survey">Help shape women's health <span>Take our 2-minute survey <span aria-hidden="true">→</span></span></a></div>
   </div>{{/SURVEY_URL}}
 
-  <!-- ---------------------------------------------------------------- hero -->
-  <section class="hero">
+  <!-- A compact editorial introduction: the programme first, a real coach
+       beside it, and a clear path into the site. -->
+  <section class="hero hero-editorial" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{{#PROGRAMME}}{{PROGRAMME}} · {{/PROGRAMME}}One-to-one health coaching with Deepika</p>
-        <h1>You run a lot of projects. This one is you.</h1>
-        <p class="lede">
-          At the end of a busy day, how much time was left for you? Perhaps your body is changing, or you're tired of starting over. {{#PROGRAMME}}{{PROGRAMME}} is{{/PROGRAMME}}{{^PROGRAMME}}This is{{/PROGRAMME}} one-to-one support for your strength, energy, sleep and eating habits, at a pace that fits your life.
-        </p>
-        <div class="cta-row">
-          {{#ENQUIRY_URL}}<a class="btn" href="{{ENQUIRY_URL}}">Ask for a place</a>{{/ENQUIRY_URL}}
-          {{^ENQUIRY_URL}}<a class="btn" href="{{APP_URL}}">Open the app</a>{{/ENQUIRY_URL}}
-          <a class="btn btn-quiet" href="#how">See how it works</a>
+        <p class="eyebrow">Personal health coaching for women</p>
+        <h1 id="hero-h">You run a lot of projects. <span>This one is you.</span></h1>
+        <p class="lede">When life is full, looking after yourself can be hard. Work on your strength, energy, sleep and nutrition with Deepika, at a pace that fits your life.</p>
+        <p class="hero-stage">Through motherhood, perimenopause and beyond.</p>
+        <div class="cta-row hero-actions">
+          {{#ENQUIRY_URL}}<a class="btn" href="{{ENQUIRY_URL}}">Ask for a place</a><a class="hero-secondary" href="#how">How it works <span aria-hidden="true">↓</span></a>{{/ENQUIRY_URL}}
+          {{^ENQUIRY_URL}}<a class="btn" href="#how">Explore the coaching <span aria-hidden="true">→</span></a>{{/ENQUIRY_URL}}
         </div>
-        <p class="fine">Especially for women navigating life after childbirth, perimenopause and the years that follow.</p>
       </div>
 
-      <!-- Drawn, not photographed: it is the idea behind the name, and it has
-           nobody's data in it. -->
-      <div class="projects" aria-hidden="true">
-        <p class="pj-label">This week's projects</p>
-        <ul class="pj-list">
-          <li><span class="pj-box"></span><span class="pj-name">Work</span><span class="pj-what">Quarter-end review</span></li>
-          <li><span class="pj-box"></span><span class="pj-name">Home</span><span class="pj-what">The plumber, again</span></li>
-          <li><span class="pj-box"></span><span class="pj-name">Family</span><span class="pj-what">Ma's eye appointment</span></li>
-          <li class="pj-you"><span class="pj-box pj-done"></span><span class="pj-name">You</span><span class="pj-what">A ten-minute walk</span></li>
-        </ul>
-        <div class="ramp">
-          <span class="step step-on"><i></i>Minimum</span>
-          <span class="step"><i></i>Target</span>
-          <span class="step"><i></i>Stretch</span>
-        </div>
-        <p class="pj-note">The smallest version counts in full.</p>
-      </div>
+      <a href="#coach" class="hero-coach">
+        {{#COACH_PHOTO}}<span class="hero-photo"><img src="{{COACH_PHOTO}}" alt="" width="640" height="800" decoding="async"></span>{{/COACH_PHOTO}}
+        {{^COACH_PHOTO}}<span class="hero-photo hero-art"><img src="/botanical-study.svg" alt="" width="420" height="450" decoding="async"></span>{{/COACH_PHOTO}}
+        <span class="hero-coach-info">
+          <span class="hero-coach-name">Meet Deepika</span>
+          <span class="hero-coach-role">Health coach, personal trainer and mother</span>
+          <span class="hero-coach-link">Her story <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
     </div>
   </section>
 
