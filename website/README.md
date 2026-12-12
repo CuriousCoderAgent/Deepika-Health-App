@@ -85,6 +85,14 @@ questions about phones, reports and accounts. Every one of these has to be
 true of the app as it is today. If a feature changes, the sentence changes
 with it.
 
+**The order is on purpose.** After the opening come "How it works", then
+"Meet Deepika", then her six lines, then the app. People choose a coach before
+they choose an app, and many never scroll to the bottom of a page: with
+Deepika after the app she began about fourteen screens down on a phone. The
+header links follow the same order. Sections alternate between the page colour
+and a tint (`section-tint`), so moving one means moving the tint too, or two
+of the same colour meet.
+
 ## Things a person should do before launch
 
 - **Deepika reads the page.** All of the first kind of statement above, and the

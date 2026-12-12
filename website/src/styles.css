@@ -298,8 +298,8 @@ details a { text-underline-offset: 3px; }
 .links { display:none; }
 .signin { display:none; }
 @media (min-width: 640px) { .signin { display:inline-flex; } }
-@media (min-width: 1200px) { .links { display:flex; gap:16px; } .top-actions { margin-left:0; } }
-@media (min-width:960px) and (max-width:1199px) { .top-actions { margin-left:auto; } .narrow-only { display:inline-flex; } }
+/* The five section links fit from 960px at 17px (about 90px to spare at 960). */
+@media (min-width: 960px) { .links { display:flex; gap:16px; } .top-actions { margin-left:0; } }
 .notice a { white-space:normal; display:inline-flex; min-height:44px; align-items:center; }
 .foot-links a,.links-row a,.survey-after a { overflow-wrap:anywhere; }
 .survey-after a { display:inline-flex; min-height:44px; align-items:center; }
@@ -343,3 +343,17 @@ details a { text-underline-offset: 3px; }
 .founder-credentials dt { font:500 1.23rem/1.25 var(--display); color:var(--green); overflow-wrap:anywhere; }
 .founder-credentials dd { margin:6px 0 0; color:var(--ink-soft); font-size:17px; line-height:1.5; }
 @media (max-width:359px) { .founder-credentials { grid-template-columns:1fr; } }
+
+/* On a phone the two columns stack, which put Deepika's photograph after her
+   whole story. Here her face comes straight after "Meet Deepika"; the
+   credentials and "Coaching, not medical care" follow the story as before.
+   Two columns from 900px are unchanged. */
+@media (max-width: 899px) {
+  .coach { display:flex; flex-direction:column; gap:0; }
+  .coach-main, .coach-side { display:contents; }
+  .coach-main > .eyebrow, .coach-main > h2 { order:-2; }
+  .coach-side .portrait-mount { order:-1; width:min(100%,300px); margin:4px auto 32px; }
+  .coach-side .founder-credentials { margin-top:36px; }
+  .coach-side .coach-art { margin-top:32px; }
+  .coach-side .scope { margin-top:28px; }
+}

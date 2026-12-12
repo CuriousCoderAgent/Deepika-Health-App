@@ -44,10 +44,10 @@
       <span>{{BRAND}}</span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#promise">Her promise</a>
       <a href="#how">How it works</a>
-      <a href="#app">The app</a>
       <a href="#coach">Deepika</a>
+      <a href="#promise">Her promise</a>
+      <a href="#app">The app</a>
       <a href="#faq">Questions</a>
     </nav>
     <div class="top-actions">
@@ -104,49 +104,10 @@
     </div>
   </section>
 
-  <!-- ------------------------------------------------------------- promise -->
-  <!-- Deepika's own six lines, from the sheet she calls "Project You". The
-       headings are hers, lightly trimmed. The sentences under them say what
-       each means in practice and are hers to reword. Marigold is her colour
-       here, as it is in the app. -->
-  <section id="promise" class="promise" aria-labelledby="promise-h">
-    <div class="wrap">
-      <p class="eyebrow eyebrow-warm">What Deepika holds to</p>
-      <h2 id="promise-h">{{#PROGRAMME}}This is {{PROGRAMME}}{{/PROGRAMME}}{{^PROGRAMME}}Six things you can count on{{/PROGRAMME}}</h2>
-      <p class="section-lede">Six things she works by, with every woman she coaches.</p>
-      <div class="six">
-        <article>
-          <h3>A long, healthy life</h3>
-          <p>The aim is to be strong and independent decades from now. Nobody is chasing a number by a date.</p>
-        </article>
-        <article>
-          <h3>The whole of you</h3>
-          <p>Movement, food, sleep and stress are looked at together, by one person who knows your week.</p>
-        </article>
-        <article>
-          <h3>Slow and sustainable</h3>
-          <p>Change that lasts comes in small pieces. Progress isn't a straight line, and most days is the aim, not every day.</p>
-        </article>
-        <article>
-          <h3>A safe place</h3>
-          <p>No judgement and no blame. A week that went badly is something to understand, never something to apologise for.</p>
-        </article>
-        <article>
-          <h3>You're in the driving seat</h3>
-          <p>You decide where you're going, and what you won't do. Deepika guides, and the plan bends to you.</p>
-        </article>
-        <article>
-          <h3>Where you are as a woman</h3>
-          <p>After a baby, through perimenopause, and after it: what your body is doing right now is part of the plan.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- -------------------------------------------------------- how it works -->
   <!-- Her method, in the order her own worksheet runs. Numbered because it is
        a sequence. -->
-  <section id="how" class="section" aria-labelledby="how-h">
+  <section id="how" class="section section-tint" aria-labelledby="how-h">
     <div class="wrap">
       <h2 id="how-h">How it works</h2>
       <p class="section-lede">It starts with a conversation and goes on in small steps.</p>
@@ -216,85 +177,6 @@
         </ul>
       </aside>
       </div>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------------- app -->
-  <section id="app" class="section section-tint" aria-labelledby="app-h">
-    <div class="wrap">
-      <p class="eyebrow">Between conversations</p>
-      <h2 id="app-h">The app keeps it going</h2>
-      <p class="section-lede">
-        Everything you and Deepika agree lives in one calm place on your phone.
-        It works in your browser today. There is no wearable to buy and no
-        calorie counting.
-      </p>
-
-      <!-- Real screens, photographed by scripts/make-shots.mjs. -->
-      <ul class="shots">
-        <li>
-          <span class="frame"><img src="/shot-today.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Today screen: a greeting that says the minimum is plenty today, a note from Deepika, a one-tap check-in, and a short list of actions."></span>
-          <p><strong>Today.</strong> A short list, and a note from Deepika when there is one.</p>
-        </li>
-        <li>
-          <span class="frame"><img src="/shot-sizes.webp" width="624" height="1350" loading="lazy" decoding="async" alt="One action, protein at lunch, offered as Minimum, Target and Stretch, with a line saying all three count."></span>
-          <p><strong>Three sizes.</strong> Pick the one that fits the day you're having.</p>
-        </li>
-        <li>
-          <span class="frame"><img src="/shot-journey.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Journey screen: week five of a twelve-week journey, the phase it is in, and what this week is for."></span>
-          <p><strong>Your journey.</strong> The phase you're in, and what this week is for.</p>
-        </li>
-        <li>
-          <span class="frame"><img src="/shot-movement.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Movement screen: today's session, the week with its rest days, and a note to stop and tell Deepika if anything hurts."></span>
-          <p><strong>Movement.</strong> Only what Deepika has set for you.</p>
-        </li>
-      </ul>
-      <p class="shots-note">Screens from the app, shown with a sample member.</p>
-
-      <div class="three">
-        <article>
-          <h3>The smallest version counts</h3>
-          <p>
-            Every action comes in three sizes: Minimum, Target and Stretch.
-            Doing the minimum is a full win. A tired Tuesday is not a failed
-            Tuesday.
-          </p>
-        </article>
-        <article>
-          <h3>No streaks to lose</h3>
-          <p>
-            You will never watch a counter fall back to zero. Progress is shown
-            as how many of the last 14 days included at least one healthy
-            action, a number that survives a bad week intact.
-          </p>
-        </article>
-        <article>
-          <h3>A person, not a feed</h3>
-          <p>
-            Deepika reads what you log and adjusts your plan. Nothing is
-            written for you in her name, and the app doesn't pretend to be
-            something it isn't.
-          </p>
-        </article>
-      </div>
-
-      <h3 class="also-h">Also inside</h3>
-      <dl class="also">
-        <div><dt>Daily check-in</dt><dd>How you're feeling, in a tap. Add energy, sleep and stress when you want to.</dd></div>
-        <div><dt>Protein, simply</dt><dd>Type what you ate the way you'd say it. "Do roti aur dal" works. No kitchen scales.</dd></div>
-        <div><dt>Weekly reflection</dt><dd>A few honest questions that Deepika reads before you talk.</dd></div>
-        <div><dt>A record you can read</dt><dd>Your last fortnight day by day, and your own ratings on a simple chart. Nothing is scored.</dd></div>
-        <div><dt>Reading that fits</dt><dd>Short articles chosen to match your goals. There is no feed to scroll.</dd></div>
-        <div><dt>Reports, kept together</dt><dd>Add blood-report values and see how they move. The app records and charts them, and doesn't interpret them.</dd></div>
-        <div><dt>Ask Deepika</dt><dd>Message her from the app. The replies are hers.</dd></div>
-        <div><dt>Reminders, if you want them</dt><dd>Off unless you turn them on. One a day at most, and fewer if you go quiet.</dd></div>
-      </dl>
-
-      <p class="platform">
-        {{#PLAY_URL}}<a class="btn btn-quiet" href="{{PLAY_URL}}">Get it on Google Play</a>{{/PLAY_URL}}
-        {{^PLAY_URL}}<span class="soon">Android app on Google Play: coming soon.</span>{{/PLAY_URL}}
-        <span class="soon">Works in any phone's browser today.</span>
-      </p>
     </div>
   </section>
 
@@ -386,8 +268,126 @@
     </div>
   </section>
 
+  <!-- ------------------------------------------------------------- promise -->
+  <!-- Deepika's own six lines, from the sheet she calls "Project You". The
+       headings are hers, lightly trimmed. The sentences under them say what
+       each means in practice and are hers to reword. Marigold is her colour
+       here, as it is in the app. -->
+  <section id="promise" class="promise" aria-labelledby="promise-h">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-warm">What Deepika holds to</p>
+      <h2 id="promise-h">{{#PROGRAMME}}This is {{PROGRAMME}}{{/PROGRAMME}}{{^PROGRAMME}}Six things you can count on{{/PROGRAMME}}</h2>
+      <p class="section-lede">Six things she works by, with every woman she coaches.</p>
+      <div class="six">
+        <article>
+          <h3>A long, healthy life</h3>
+          <p>The aim is to be strong and independent decades from now. Nobody is chasing a number by a date.</p>
+        </article>
+        <article>
+          <h3>The whole of you</h3>
+          <p>Movement, food, sleep and stress are looked at together, by one person who knows your week.</p>
+        </article>
+        <article>
+          <h3>Slow and sustainable</h3>
+          <p>Change that lasts comes in small pieces. Progress isn't a straight line, and most days is the aim, not every day.</p>
+        </article>
+        <article>
+          <h3>A safe place</h3>
+          <p>No judgement and no blame. A week that went badly is something to understand, never something to apologise for.</p>
+        </article>
+        <article>
+          <h3>You're in the driving seat</h3>
+          <p>You decide where you're going, and what you won't do. Deepika guides, and the plan bends to you.</p>
+        </article>
+        <article>
+          <h3>Where you are as a woman</h3>
+          <p>After a baby, through perimenopause, and after it: what your body is doing right now is part of the plan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- app -->
+  <section id="app" class="section section-tint" aria-labelledby="app-h">
+    <div class="wrap">
+      <p class="eyebrow">Between conversations</p>
+      <h2 id="app-h">The app keeps it going</h2>
+      <p class="section-lede">
+        Everything you and Deepika agree lives in one calm place on your phone.
+        It works in your browser today. There is no wearable to buy and no
+        calorie counting.
+      </p>
+
+      <!-- Real screens, photographed by scripts/make-shots.mjs. -->
+      <ul class="shots">
+        <li>
+          <span class="frame"><img src="/shot-today.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Today screen: a greeting that says the minimum is plenty today, a note from Deepika, a one-tap check-in, and a short list of actions."></span>
+          <p><strong>Today.</strong> A short list, and a note from Deepika when there is one.</p>
+        </li>
+        <li>
+          <span class="frame"><img src="/shot-sizes.webp" width="624" height="1350" loading="lazy" decoding="async" alt="One action, protein at lunch, offered as Minimum, Target and Stretch, with a line saying all three count."></span>
+          <p><strong>Three sizes.</strong> Pick the one that fits the day you're having.</p>
+        </li>
+        <li>
+          <span class="frame"><img src="/shot-journey.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Journey screen: week five of a twelve-week journey, the phase it is in, and what this week is for."></span>
+          <p><strong>Your journey.</strong> The phase you're in, and what this week is for.</p>
+        </li>
+        <li>
+          <span class="frame"><img src="/shot-movement.webp" width="624" height="1350" loading="lazy" decoding="async" alt="The Movement screen: today's session, the week with its rest days, and a note to stop and tell Deepika if anything hurts."></span>
+          <p><strong>Movement.</strong> Only what Deepika has set for you.</p>
+        </li>
+      </ul>
+      <p class="shots-note">Screens from the app, shown with a sample member.</p>
+
+      <div class="three">
+        <article>
+          <h3>The smallest version counts</h3>
+          <p>
+            Every action comes in three sizes: Minimum, Target and Stretch.
+            Doing the minimum is a full win. A tired Tuesday is not a failed
+            Tuesday.
+          </p>
+        </article>
+        <article>
+          <h3>No streaks to lose</h3>
+          <p>
+            You will never watch a counter fall back to zero. Progress is shown
+            as how many of the last 14 days included at least one healthy
+            action, a number that survives a bad week intact.
+          </p>
+        </article>
+        <article>
+          <h3>A person, not a feed</h3>
+          <p>
+            Deepika reads what you log and adjusts your plan. Nothing is
+            written for you in her name, and the app doesn't pretend to be
+            something it isn't.
+          </p>
+        </article>
+      </div>
+
+      <h3 class="also-h">Also inside</h3>
+      <dl class="also">
+        <div><dt>Daily check-in</dt><dd>How you're feeling, in a tap. Add energy, sleep and stress when you want to.</dd></div>
+        <div><dt>Protein, simply</dt><dd>Type what you ate the way you'd say it. "Do roti aur dal" works. No kitchen scales.</dd></div>
+        <div><dt>Weekly reflection</dt><dd>A few honest questions that Deepika reads before you talk.</dd></div>
+        <div><dt>A record you can read</dt><dd>Your last fortnight day by day, and your own ratings on a simple chart. Nothing is scored.</dd></div>
+        <div><dt>Reading that fits</dt><dd>Short articles chosen to match your goals. There is no feed to scroll.</dd></div>
+        <div><dt>Reports, kept together</dt><dd>Add blood-report values and see how they move. The app records and charts them, and doesn't interpret them.</dd></div>
+        <div><dt>Ask Deepika</dt><dd>Message her from the app. The replies are hers.</dd></div>
+        <div><dt>Reminders, if you want them</dt><dd>Off unless you turn them on. One a day at most, and fewer if you go quiet.</dd></div>
+      </dl>
+
+      <p class="platform">
+        {{#PLAY_URL}}<a class="btn btn-quiet" href="{{PLAY_URL}}">Get it on Google Play</a>{{/PLAY_URL}}
+        {{^PLAY_URL}}<span class="soon">Android app on Google Play: coming soon.</span>{{/PLAY_URL}}
+        <span class="soon">Works in any phone's browser today.</span>
+      </p>
+    </div>
+  </section>
+
   <!-- ------------------------------------------------------------ privacy -->
-  <section id="privacy" class="section section-tint" aria-labelledby="privacy-h">
+  <section id="privacy" class="section" aria-labelledby="privacy-h">
     <div class="wrap narrow">
       <h2 id="privacy-h">Your data is yours</h2>
       <p class="section-lede">
@@ -411,7 +411,7 @@
   </section>
 
   <!-- ---------------------------------------------------------------- faq -->
-  <section id="faq" class="section" aria-labelledby="faq-h">
+  <section id="faq" class="section section-tint" aria-labelledby="faq-h">
     <div class="wrap narrow">
       <h2 id="faq-h">Questions people ask</h2>
       <div class="faq">
