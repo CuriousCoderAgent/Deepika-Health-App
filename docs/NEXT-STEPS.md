@@ -266,12 +266,12 @@ what it is for. The phone app's server is the app's address.
    links stay on the Vercel address, where Google sign-in works; password
    sign-in works on both.
 2. **The app ID is settled:** `com.projectyoubydeepika.app` on both stores.
-3. **A support address on the domain**, set up 12 December:
+3. **A support address on the domain: done.** Set up 12 December:
    `support@projectyoubydeepika.com` forwards to the FitRocks inbox (Cloudflare
-   Email Routing, with its MX, SPF and DKIM records; the inbox is confirmed).
-   A test email sent that night had not arrived when this was written; the
-   address goes into the website's footer (`SUPPORT_EMAIL` in
-   `website/site.config.json`) once one has.
+   Email Routing, with its MX, SPF and DKIM records). A test email arrived in
+   that inbox on 12 December, and the address is in the website's footer
+   (`SUPPORT_EMAIL` in `website/site.config.json`). It is the contact address
+   for both store listings.
 4. **Later, an Apple key for Sign in with Apple**, which he makes and keeps.
    It never goes into chat.
 
