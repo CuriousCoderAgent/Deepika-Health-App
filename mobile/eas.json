@@ -8,6 +8,7 @@
     "simulator": {
       "distribution": "internal",
       "environment": "preview",
+      "channel": "preview",
       "ios": {
         "simulator": true,
         "image": "macos-tahoe-26.5-xcode-26.6"
@@ -21,27 +22,30 @@
       "developmentClient": true,
       "distribution": "internal",
       "environment": "development",
+      "channel": "development",
+      "ios": {
+        "image": "macos-tahoe-26.5-xcode-26.6"
+      },
       "android": {
         "buildType": "apk",
         "image": "latest"
-      },
-      "ios": {
-        "image": "macos-tahoe-26.5-xcode-26.6"
       }
     },
     "preview": {
       "distribution": "internal",
       "environment": "preview",
+      "channel": "preview",
+      "ios": {
+        "image": "macos-tahoe-26.5-xcode-26.6"
+      },
       "android": {
         "buildType": "apk",
         "image": "latest"
-      },
-      "ios": {
-        "image": "macos-tahoe-26.5-xcode-26.6"
       }
     },
     "production": {
       "environment": "production",
+      "channel": "production",
       "autoIncrement": true,
       "ios": {
         "image": "macos-tahoe-26.5-xcode-26.6"

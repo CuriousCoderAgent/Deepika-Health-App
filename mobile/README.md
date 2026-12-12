@@ -74,6 +74,25 @@ EAS builds from GitHub, so the Expo project `project-you` (account
 this repository, with `mobile` as its base directory. Its project ID then goes
 into `app.json` under `extra.eas.projectId`.
 
+**The build image is pinned** to `macos-tahoe-26.5-xcode-26.6` for iOS, the
+image of FitRocks' accepted builds. The first simulator build used "latest"
+(Xcode 27.1) and crashed at launch on iOS 27: an app linked against the iOS 27
+SDK must adopt the UIScene lifecycle, which this Expo SDK's app does not yet.
+"default" is no answer either: for builds started from GitHub it means an old
+Xcode 15.4 image. Move the image only with an Expo SDK that supports it, and
+check the new build opens on the newest iOS before it goes to a store.
+
+## Updates over the air
+
+The app has `expo-updates` (12 December 2026), so after the first store build
+a change to the JavaScript reaches phones in minutes, the way FitRocks works:
+`eas update --channel production --message "…"`, then reopening the app.
+`runtimeVersion` follows `expo.version`, so an update only reaches builds of
+the same version. **Bump `expo.version` for every native change** (a new
+native package, an `app.json` change that alters the native project, an SDK
+upgrade) and make a new store build; an update carrying native changes to an
+old build can crash it. Each build profile has its channel in `eas.json`.
+
 Store screenshots are taken on Eshan's own phone, never generated.
 
 The App Store listing, privacy answers, age rating, reviewer account and
