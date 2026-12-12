@@ -1,12 +1,12 @@
 /**
- * Her account: who is signed in, signing out, the privacy policy, and
- * deleting the account and everything in it from inside the app, which both
- * stores require of an app where accounts are made.
+ * Her account: who is signed in, signing out, where to get help, the privacy
+ * policy, and deleting the account and everything in it from inside the app,
+ * which both stores require of an app where accounts are made.
  */
 import { useState } from "react";
-import { Alert, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Linking, Platform, ScrollView, StyleSheet, View } from "react-native";
 import * as WebBrowser from "expo-web-browser";
-import { pages } from "../config";
+import { pages, SUPPORT_EMAIL } from "../config";
 import { color } from "../theme";
 import type { MemberDoc } from "../types";
 import { Button, Card, Txt } from "../ui";
@@ -53,6 +53,23 @@ export function You({ doc, onSignOut, onDelete }: Props) {
             setBusy("out");
             await onSignOut();
           }}
+        />
+      </Card>
+
+      <Card style={{ marginTop: 14 }}>
+        <Txt variant="title">Help with the app</Txt>
+        <Txt style={{ marginTop: 6, color: color.inkSoft }}>
+          Something not working, or a question about your account? Write to {SUPPORT_EMAIL}. For anything about your
+          plan, message Deepika from the Coach tab.
+        </Txt>
+        <Button
+          kind="plain"
+          label="Email for help"
+          onPress={() =>
+            Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Help with Project You")}`).catch(() =>
+              Alert.alert("Email for help", `Write to ${SUPPORT_EMAIL} from any email app.`)
+            )
+          }
         />
       </Card>
 

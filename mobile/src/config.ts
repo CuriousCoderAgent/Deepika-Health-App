@@ -26,3 +26,10 @@ export const pages = {
   privacy: `${ORIGIN}/privacy`,
   deleteAccount: `${ORIGIN}/delete-account`,
 } as const;
+
+/**
+ * Where a member writes for help. It forwards to the inbox that answers for
+ * both store listings (docs/NEXT-STEPS.md, item 3), and it is the contact
+ * address on the website, so the app, the site and the listings agree.
+ */
+export const SUPPORT_EMAIL = "support@projectyoubydeepika.com";
