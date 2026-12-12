@@ -1,0 +1,235 @@
+# App Store submission — Project You for iPhone
+
+Written 12 December 2026 for version 1.0 of the phone app in `mobile/`.
+Everything here has to be true of **that build**, not of the website: Apple's
+reviewer compares the listing with the app in their hand (guideline 2.3.1).
+When the phone app gains a screen, the listing, the privacy answers and
+`ios.privacyManifests` in `mobile/app.json` change with it.
+
+Google Play comes after the iPhone; `docs/PLAY-LISTING.md` has its answers,
+which describe the website's fuller feature set and need the same trimming to
+the phone app before they are used.
+
+**Who does what.** Eshan makes every payment, types every password and says
+yes before anything goes to Apple for review (`docs/decisions/ADR-002-native-apps.md`).
+Store screenshots come from a real phone, never generated or captured by
+Claude. Reviewer sign-in details go into App Store Connect only, never into
+this repository or a chat.
+
+---
+
+## 1. Order of work
+
+| # | Step | Who | State |
+| --- | --- | --- | --- |
+| 1 | Expo project `@curiouscoderagent/project-you`, its ID in `app.json` (`expo.extra.eas.projectId`), GitHub connected with base directory `mobile` | Eshan (his PC's Claude) | In progress 12 Dec |
+| 2 | Bundle ID `com.projectyoubydeepika.app` registered on developer.apple.com (team `QVZT4CXR8L`) | Eshan | In progress 12 Dec |
+| 3 | App Store Connect record: iOS, "Project You by Deepika", English (U.K.), SKU `project-you-ios`; its Apple ID into `eas.json` as `submit.production.ios.ascAppId` | Eshan | In progress 12 Dec |
+| 4 | First signed build from a computer: `npx eas-cli build --platform ios --profile production --auto-submit`, signing in to Apple once, reusing the team's distribution certificate and App Store Connect API key | Eshan (his PC's Claude) | In progress 12 Dec |
+| 5 | TestFlight, internal: Eshan and Deepika install and use it for a day | Eshan, Deepika | — |
+| 6 | Reviewer account made and readied (section 5) | Eshan | — |
+| 7 | TestFlight, external: a "Pilot" group with a public link for the twenty members, after Apple's beta review | Claude prepares, Eshan says yes | — |
+| 8 | Screenshots from a real iPhone (section 4) | Eshan | — |
+| 9 | Listing, privacy answers, age rating filled in (sections 2, 3, 6) | Claude drafts, Eshan's PC fills in | — |
+| 10 | Submit for review, released by hand after approval | Eshan says yes | — |
+
+After step 4 every later build, TestFlight upload and submission can run from
+a cloud session (Expo's build service, triggered from GitHub).
+
+---
+
+## 2. App Store Connect → App Information
+
+- **Name** (30 max): `Project You by Deepika` (22). Apps called "Project You"
+  are already on the App Store; the name under the icon stays "Project You".
+- **Subtitle** (30 max): `One-to-one health coaching` (26).
+- **Bundle ID:** `com.projectyoubydeepika.app`. **SKU:** `project-you-ios`.
+- **Primary language:** English (U.K.): the copy spells "programme".
+- **Category:** Health & Fitness. No secondary category.
+- **Content rights:** the app shows no third-party content.
+- **Age rating:** answer every content question "None" (no violence, sexual
+  content, profanity, drugs, gambling, horror, contests, or unrestricted web
+  access). Say yes where asked about messaging or communication between users:
+  a member writes to her coach inside the app. Say yes to health or wellness
+  topics if asked, and no to medical treatment information: the app gives
+  none. The app is for adults (the privacy policy and sign-up say 18 and
+  over), so choose 18+ if App Store Connect offers a higher rating than the
+  answers produce.
+
+## 3. Version 1.0 → the listing
+
+**Promotional text** (170 max, 125 used):
+
+> A simple plan for today in three sizes, a one-tap check-in, and messages with Deepika, a health coach who reads what you log.
+
+**Description** (4000 max, about 1,500 used). Only what the iPhone app does
+today; the website does more, and none of that is claimed here:
+
+```
+Project You is a health-coaching app built around a real coach. Deepika, a health coach and personal trainer, reads what you log and talks with you about it. The app keeps the plan you agree with her in one calm place on your phone.
+
+It is made for the middle decades of life, when your body, your sleep and your time all change at once.
+
+WHAT IT DOES
+- A few questions when you start, so your first plan fits your life: what you want, what you won't do, and when a check-in suits you.
+- Today: a short list of what's planned. Every action comes in three sizes, Minimum, Target and Stretch, and doing the minimum counts in full. "Not today" is always an option, and nothing resets.
+- A one-tap check-in on how you're feeling.
+- Log a session with how hard it felt, and say if something hurt so Deepika sees it first.
+- Messages with Deepika, your questions for the next session, and the recap of the last one.
+
+YOUR DATA
+- Only what you enter is stored, and only because the coaching needs it.
+- Deepika can see it. No other member can. There are no public profiles, feeds or leaderboards.
+- No ads, no selling your data, and no analytics trackers.
+- Delete your account and everything in it at any time, from inside the app.
+
+COACHING, NOT MEDICAL CARE
+Project You does not diagnose anything, does not interpret test results and does not replace your doctor. If something about your health worries you, please see one.
+
+You do not need a smartwatch or any other device.
+```
+
+Left out on purpose, as on Play: any claim of AI (there is none), any health
+outcome ("lose weight", "balance hormones"), ratings or testimonials, and any
+price.
+
+**Keywords** (100 max, 98 used, commas without spaces):
+
+```
+health coach,women,strength,perimenopause,postpartum,habits,wellness,check-in,energy,sleep,fitness
+```
+
+**URLs**
+
+| Field | Address |
+| --- | --- |
+| Support URL | https://projectyoubydeepika.com (support@projectyoubydeepika.com is in the footer) |
+| Marketing URL | https://projectyoubydeepika.com |
+| Privacy Policy URL | https://app.projectyoubydeepika.com/privacy |
+
+The privacy policy and `/delete-account` show the support address since
+`SUPPORT_EMAIL` was set on the app's Vercel project on 12 December.
+
+**Copyright:** `2026 Eshan Gupta`, the seller on the developer account.
+
+**Price:** free. **In-app purchases:** none. Coaching is arranged with Deepika
+outside the app; the app sells nothing, so guideline 3.1 does not apply.
+
+**Availability: India only for 1.0.** Two reasons beyond the pilot being in
+India: an app holding health data that is offered in the US brings state
+health-privacy laws (Washington's My Health My Data Act among them), and
+offering it in the EU means declaring trader status, which publishes the
+seller's address and phone number on the listing. Widening availability later
+is a setting, not a new review.
+
+**What's new in this version:** `First release.`
+
+## 4. Screenshots
+
+Apple requires one set for the largest iPhones: **6.9-inch (1320 × 2868 or
+1290 × 2796)**, or 6.5-inch (1284 × 2778 or 1242 × 2688); smaller iPhones
+reuse it. A 6.1-inch iPhone's screenshots (1179 × 2556) are **not** accepted
+for the required set, so they need an iPhone Pro Max or Plus.
+
+Three to five, from the TestFlight build on a real phone, signed in as the
+reviewer account (section 5), never a real member's:
+
+1. Today, with actions and the check-in.
+2. An action's three sizes.
+3. Logging a session: how hard it felt.
+4. Coach, with a message from Deepika.
+5. You: help, privacy and deleting the account (optional).
+
+No names other than the reviewer account's, and nothing that reads as
+Deepika's words unless she wrote them.
+
+## 5. App Review Information
+
+**Sign-in required:** yes. A dedicated member account, made for Apple and used
+for nothing else:
+
+1. On the TestFlight build, create an account (for example username
+   `appreview`), with a password used nowhere else.
+2. Go through the first-run questions, so Today has a plan.
+3. Ask Deepika to send it one message from her console, so the Coach tab is
+   not empty.
+4. Type the username and password into App Store Connect's review form. They
+   are not written here or sent in a chat.
+
+Never Deepika's own sign-in: her console holds every member's records. Delete
+the reviewer account after approval and make a fresh one for the next review.
+
+**Notes for the reviewer:**
+
+```
+Project You is a coaching app for the members of one health coach, Deepika. Sign in with the account above; anyone can also create an account from the first screen with a username and password.
+
+Things to try: Today (mark an action done in any of its three sizes, or "Not today"; the check-in at the top), log a session and say how hard it felt, and the Coach tab, where messages go to Deepika, a real person who reads them. Messages you send from this account reach her; she knows this account belongs to App Review.
+
+Account deletion: You > Delete my account. It removes the account and everything in it immediately.
+
+The app does not diagnose, interpret test results or give medical advice; it says so on the You screen. It uses no HealthKit, location, camera or microphone, and has no purchases.
+```
+
+**Contact information:** Eshan's name, phone and email, typed into App Store
+Connect. Not recorded here.
+
+## 6. App Privacy (the "nutrition label")
+
+Answers for the 1.0 phone app. They match `ios.privacyManifests` in
+`mobile/app.json`; change both together.
+
+- **Do you or your third-party partners collect data from this app?** Yes.
+- **Tracking:** no. Nothing is used to track anyone across other companies'
+  apps or websites, and there are no ad or analytics SDKs.
+
+| Apple's data type | What it is here | Linked to the user | Used for |
+| --- | --- | --- | --- |
+| Contact Info → Name | The name on the account | Yes | App Functionality |
+| Identifiers → User ID | The username | Yes | App Functionality |
+| Health & Fitness → Health | How she's feeling (the check-in), pain flagged on a session, where she is in life (for women, where her cycle is) from the first-run questions | Yes | App Functionality |
+| Health & Fitness → Fitness | Actions done, sessions logged and how hard they felt | Yes | App Functionality |
+| Sensitive Info | Life stage can include pregnancy or after a baby | Yes | App Functionality |
+| User Content → Emails or Text Messages | Messages with Deepika | Yes | App Functionality |
+| User Content → Other User Content | What she adds about a session, questions for the next session | Yes | App Functionality |
+
+**Not collected:** email address (the phone app has no Google sign-in),
+location, contacts, photos or videos, audio, browsing or search history,
+purchases, financial information, usage data, and diagnostics (there is no
+analytics or crash reporting).
+
+The privacy policy (`app/privacy/page.tsx`) says the same in words. If the
+two ever disagree, the policy is fixed first, then these answers.
+
+## 7. Export compliance
+
+`ITSAppUsesNonExemptEncryption` is `false` in `mobile/app.json`: the app uses
+only the encryption built into iOS (HTTPS). App Store Connect then asks
+nothing more.
+
+## 8. TestFlight
+
+**Test information** (clears App Store Connect's "Add Test Information"):
+
+- **Beta app description:** "Project You for iPhone: today's plan, the
+  check-in, logging a session, and messages with Deepika. The website keeps
+  everything else for now: Journey, Movement, food, reports and the weekly
+  reflection."
+- **Feedback email:** support@projectyoubydeepika.com.
+- **What to test:** "Sign in with the account you already use on the website.
+  Use Today and Coach as you normally would, and tell us anything that is
+  wrong, slow or confusing."
+- **Sign-in for Beta App Review:** the reviewer account from section 5.
+
+**Groups.** Internal: Eshan and Deepika (App Store Connect users on the
+team). External: "Pilot", for the twenty members, with a public link. The
+first external build goes through Beta App Review, usually within a day;
+later builds of the same version usually do not.
+
+## 9. Not in 1.0, and what each changes here
+
+| Coming | What it changes in this file |
+| --- | --- |
+| Push reminders | Identifiers → Device ID (the push address), Push Notifications capability, a line in the description |
+| Journey, Movement, food, reports, reflection on the phone | The description, Health & Fitness rows, screenshots |
+| Continue with Google on the phone | Sign in with Apple becomes required (guideline 4.8); Contact Info → Email Address |

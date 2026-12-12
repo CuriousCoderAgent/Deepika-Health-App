@@ -279,7 +279,8 @@ what it is for. The phone app's server is the app's address.
 `/privacy`, `/terms` and `/account-deletion`; the day rolled forward on the
 server and the endpoints the phone needs; the Expo app in `mobile/`; EAS builds
 to Play internal testing and TestFlight; and `docs/STORE_SUBMISSION.md`, with a
-reviewer account per store. Then the Claude on Eshan's PC fills in both
+reviewer account per store (the iPhone half written 12 December: listing,
+privacy answers, age rating, review notes, TestFlight, and the order of work). Then the Claude on Eshan's PC fills in both
 consoles, once Eshan says yes.
 
 The App Store already has apps called "Project You", so the App Store title

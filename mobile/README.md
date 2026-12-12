@@ -19,8 +19,9 @@ console stays on the website. Why, and the order of work:
   Writing to her saves the message unread, so it reaches her Radar; opening
   the tab marks what she sent as read, and a marigold dot on the tab says
   something from her is waiting.
-- **You**: sign out, the privacy policy, and deleting the account and
-  everything in it, which both stores require inside the app.
+- **You**: sign out, help by email (support@projectyoubydeepika.com), the
+  privacy policy, and deleting the account and everything in it, which both
+  stores require inside the app.
 
 **Not yet:** Journey, Movement, Insights, food, reports, the weekly reflection,
 reminders by push notification, and Sign in with Apple.
@@ -74,3 +75,7 @@ this repository, with `mobile` as its base directory. Its project ID then goes
 into `app.json` under `extra.eas.projectId`.
 
 Store screenshots are taken on Eshan's own phone, never generated.
+
+The App Store listing, privacy answers, age rating, reviewer account and
+TestFlight details are in `docs/STORE_SUBMISSION.md`; they describe this app,
+so they change when it does, and so does `ios.privacyManifests` in `app.json`.
