@@ -291,9 +291,37 @@ Project You. The domain is projectyoubydeepika.com, bought on 11 December.
 changes for the phone (`POST /api/member/ops`), and `mobile/` has sign-in,
 first-run (the website's six questions), Today, the conversation with Deepika
 and the account screen, checked in a phone-sized browser against a local
-server (`mobile/README.md`). To build it for a cloud iPhone, the Expo project
-`project-you` has to exist on the FitRocks Expo account and be connected to
-this repository, with `mobile` as its base directory.
+server (`mobile/README.md`).
+
+**12 December, on the way to TestFlight:** the Expo project
+`@curiouscoderagent/project-you` exists and builds from GitHub; the bundle ID
+is registered and the App Store Connect record exists (Apple ID 6846293739).
+A simulator build, run on a cloud Mac, crashed at launch on iOS 27 when built
+with Xcode 27; iOS builds are now pinned to the Xcode 26 image FitRocks' accepted
+builds used, and the rebuilt app opens. Over-the-air updates are in, so after
+the first store build JavaScript changes reach phones in minutes. The order of
+work and every store answer: `docs/STORE_SUBMISSION.md`.
+
+**Waiting on Eshan:** the one-time signed build from a computer (pull `main`
+first, then `npx eas-cli build --platform ios --profile production
+--auto-submit` in `mobile/`, signing in to Apple); which iPhone the store
+screenshots come from (Apple needs Pro Max or Plus sizes).
+
+**Decided 12 December:** availability is every country except the EU (some
+first members are friends abroad; the EU needs a trader declaration with a
+public address, see `docs/STORE_SUBMISSION.md` section 3).
+
+**Later, for members outside India (not blocking the first friends):**
+
+- **"Today" in each member's own time zone.** `lib/calendar.ts` makes
+  every "today" India time, so abroad the day turns over at Indian midnight.
+  Deferred by Eshan on 12 December while the only members abroad are close
+  friends. Touches the daily plan, the Radar, reminders and Deepika's week
+  view, so it gets its own change and tests.
+- **The privacy policy for the US and the UK.** It is written for India's
+  DPDP Act. US state consumer health-data laws (Washington's My Health My Data
+  Act among them) and the UK GDPR expect more; draft the additions and have a
+  lawyer check them before members are recruited there.
 
 ---
 

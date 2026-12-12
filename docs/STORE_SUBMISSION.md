@@ -115,12 +115,30 @@ The privacy policy and `/delete-account` show the support address since
 **Price:** free. **In-app purchases:** none. Coaching is arranged with Deepika
 outside the app; the app sells nothing, so guideline 3.1 does not apply.
 
-**Availability: India only for 1.0.** Two reasons beyond the pilot being in
-India: an app holding health data that is offered in the US brings state
-health-privacy laws (Washington's My Health My Data Act among them), and
-offering it in the EU means declaring trader status, which publishes the
-seller's address and phone number on the listing. Widening availability later
-is a setting, not a new review.
+**Availability: every country except the 27 EU member states** (decided by
+Eshan, 12 December 2026). Some of Deepika's first members are friends abroad,
+and availability follows the country of a person's Apple account, not where
+they are, so India only would have shut them out.
+
+- **Why not the EU yet.** Listing an app there means declaring trader status
+  under the Digital Services Act. Apple leaves the assessment to the developer;
+  the test is acting for a trade, business or profession, not only revenue,
+  and this free app serves a paid coaching practice. A trader's address, phone
+  and email are shown on the listing, and the developer account is in Eshan's
+  own name. Friends in the EU use TestFlight or the website. To add the EU
+  later: declare trader status with a business address and phone (not a home
+  one) and support@projectyoubydeepika.com, then tick the EU countries. That is
+  a setting, not a new review. Trader status can be set per app.
+- **The UK is not in the EU** and is included.
+- **Known limit outside India.** The app's "today" is India time
+  (`lib/calendar.ts`), so for someone abroad the day turns over at Indian
+  midnight. Accepted for the first friends; fixing it is in
+  `docs/NEXT-STEPS.md`. Not something App Review tests.
+- **Health-data laws.** Offering the app in the US brings state consumer
+  health-data laws (Washington's My Health My Data Act among them), and the UK
+  GDPR applies to UK users. The privacy policy is written for India's DPDP Act;
+  adding what those laws expect is in `docs/NEXT-STEPS.md`, for a lawyer to
+  check before members are recruited there.
 
 **What's new in this version:** `First release.`
 
