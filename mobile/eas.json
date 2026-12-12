@@ -10,11 +10,11 @@
       "environment": "preview",
       "ios": {
         "simulator": true,
-        "image": "default"
+        "image": "macos-tahoe-26.5-xcode-26.6"
       },
       "android": {
         "buildType": "apk",
-        "image": "default"
+        "image": "latest"
       }
     },
     "development": {
@@ -23,10 +23,10 @@
       "environment": "development",
       "android": {
         "buildType": "apk",
-        "image": "default"
+        "image": "latest"
       },
       "ios": {
-        "image": "default"
+        "image": "macos-tahoe-26.5-xcode-26.6"
       }
     },
     "preview": {
@@ -34,20 +34,20 @@
       "environment": "preview",
       "android": {
         "buildType": "apk",
-        "image": "default"
+        "image": "latest"
       },
       "ios": {
-        "image": "default"
+        "image": "macos-tahoe-26.5-xcode-26.6"
       }
     },
     "production": {
       "environment": "production",
       "autoIncrement": true,
       "ios": {
-        "image": "default"
+        "image": "macos-tahoe-26.5-xcode-26.6"
       },
       "android": {
-        "image": "default"
+        "image": "latest"
       }
     }
   },
